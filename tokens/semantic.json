@@ -1,0 +1,67 @@
+{
+  "$meta": {
+    "name": "kissd-design semantic tokens",
+    "version": "1.0.0",
+    "note": "Role-based rules: what colors mean, what may sit on what, and the conventions agents must validate against."
+  },
+
+  "background": {
+    "default": "black",
+    "comment": "Dark backgrounds are the KISSD default. Light surfaces (offwhite) are the exception, used deliberately."
+  },
+
+  "pairings": {
+    "comment": "Foreground-on-background. From KISSD_BRANDBOOK_V1 Color Pairing / Color Violations. Machine-checkable: brand-check and agents must reject forbidden pairs.",
+    "approved": [
+      ["lime", "black"],
+      ["magenta", "black"],
+      ["red", "black"],
+      ["grey", "black"],
+      ["offwhite", "black"],
+      ["magenta", "red"],
+      ["red", "magenta"],
+      ["grey", "lime"],
+      ["lime", "grey"],
+      ["black", "red"],
+      ["black", "magenta"],
+      ["black", "lime"],
+      ["black", "grey"],
+      ["black", "offwhite"]
+    ],
+    "forbidden": [
+      ["magenta", "lime"],
+      ["grey", "magenta"],
+      ["grey", "red"],
+      ["lime", "magenta"],
+      ["offwhite", "lime"],
+      ["lime", "red"]
+    ]
+  },
+
+  "roles": {
+    "eyebrow": {
+      "default": "red",
+      "comment": "Red is the default eyebrow color sitewide; lime/magenta appear as per-section accents."
+    },
+    "accent": {
+      "comment": "Each section picks ONE accent (red, lime, or magenta) and uses it for eyebrow, rules, hover borders, and stat color within that section."
+    },
+    "mutedText": { "token": "grey", "alphas": [60, 80] },
+    "bodyOnDark": { "token": "offwhite", "alphas": [80, 90, 100] },
+    "hairline": { "token": "grey", "alpha": 15 },
+    "selection": { "background": "red", "text": "white" }
+  },
+
+  "modes": {
+    "web": "Default. Full token set, alpha scale allowed, type follows tokens/core.json.",
+    "poster": "Campaign/deck/social surfaces. Solid colors only (no alpha tints). Display leading may tighten to 0.7-0.75 per the brand book. See modes/poster.json.",
+    "tool": "Dashboards and internal apps. Calmer: grey-dominant, one accent max, no marquee/dithering. See modes/tool.json."
+  },
+
+  "copy": {
+    "headings": "UPPERCASE",
+    "body": "Mixed case",
+    "companyName": "KISSD (all caps) in prose; kssd only as the drawn wordmark",
+    "quotes": "Typographer's quotes always — straight quotes are auto-converted at render (smartQuotes in kissd-website src/lib/typography.ts)"
+  }
+}

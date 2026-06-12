@@ -1,0 +1,14 @@
+{
+  "$meta": {
+    "name": "tool mode",
+    "use": "Dashboards, internal apps, operator UIs, control surfaces — anywhere function beats flash.",
+    "inherits": "core.json with the overrides below"
+  },
+  "overrides": {
+    "temperature": "Calm. KISSD should not become a giant orange poster in a tool context.",
+    "accents": "ONE accent color per surface, used sparingly (active states, primary action). Grey/offwhite carry the UI.",
+    "motion": "Micro only (duration.micro, hover transitions). No marquees, no dithering backgrounds, no scroll-triggered reveals.",
+    "type": "Smaller end of the scale: card-title-sm, body, body-sm, caption, eyebrow. Heroes capped at section-title size.",
+    "density": "cardPad base value (24px), gap.cardTight (16px) acceptable."
+  }
+}

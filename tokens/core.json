@@ -1,0 +1,138 @@
+{
+  "$meta": {
+    "name": "kissd-design core tokens",
+    "version": "1.0.0",
+    "source": "Extracted from kissd-website (canon for type, per Dylan 2026-06-12) and KISSD_BRANDBOOK_V1 (canon for color, icons, pairings).",
+    "note": "Type values follow the live website over the brand book. The book's H1/H2 line-height 0.7 and body 1.0 survive only as poster-mode options (see modes/poster.json)."
+  },
+
+  "color": {
+    "black":    { "hex": "#191919", "rgb": "25, 25, 25" },
+    "red":      { "hex": "#FA4900", "rgb": "250, 73, 0", "officialName": "Red KISSD" },
+    "magenta":  { "hex": "#FB6DFD", "rgb": "251, 109, 253" },
+    "lime":     { "hex": "#E1FF1C", "rgb": "225, 255, 28" },
+    "offwhite": { "hex": "#F7F4EB", "rgb": "247, 244, 235", "officialName": "Off White" },
+    "grey":     { "hex": "#B5ADA8", "rgb": "181, 173, 168" }
+  },
+
+  "alphaScale": {
+    "comment": "Approved opacity steps for brand colors on the web (hairlines, fills, muted text). Poster mode uses solid colors only.",
+    "steps": [10, 15, 20, 40, 60, 80, 90]
+  },
+
+  "font": {
+    "stack": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "bold": 700
+    },
+    "weightRules": {
+      "light": "Default for everything ≥16px and all display sizes.",
+      "regular": "Allowed for small UI text ≤20px (card titles, eyebrows, nav, pills) where Light gets muddy on dark backgrounds.",
+      "bold": "Rare. Headings only, large sizes, for deliberate emphasis (per brand book)."
+    }
+  },
+
+  "type": {
+    "comment": "Sizes in px: [base, md]. Single value = no md step. These mirror src/app/globals.css in kissd-website, which is the reference implementation.",
+    "styles": {
+      "hero":           { "size": [48, 120], "weight": 300, "leading": 0.85, "tracking": "0.01em",  "transform": "uppercase", "color": "offwhite" },
+      "section-title":  { "size": [30, 60],  "weight": 300, "leading": 1,    "tracking": "0.015em", "transform": "uppercase", "color": "offwhite" },
+      "card-title-lg":  { "size": [30, 48],  "weight": 300, "leading": 0.95, "tracking": "0.02em",  "transform": "uppercase", "color": "offwhite" },
+      "card-title":     { "size": [20, 28],  "weight": 400, "leading": 1.1,  "tracking": "0.015em", "transform": "uppercase", "color": "offwhite" },
+      "card-title-sm":  { "size": [16, 18],  "weight": 400, "leading": 1.25, "tracking": "0.015em", "transform": "uppercase", "color": "offwhite" },
+      "stat-display":   { "size": [48, 72],  "weight": 300, "leading": 1,    "tracking": "0.02em",  "transform": "none",      "color": "offwhite" },
+      "eyebrow":        { "size": [12],      "weight": 400, "leading": 1.2,  "tracking": "0.115em", "transform": "uppercase", "color": "red" },
+      "lead":           { "size": [18, 23],  "weight": 300, "leading": 1.55, "tracking": "0em",     "transform": "none",      "color": "offwhite" },
+      "intro":          { "size": [17],      "weight": 300, "leading": 1.6,  "tracking": "0.018em", "transform": "none",      "color": "grey" },
+      "body":           { "size": [16, 17],  "weight": 300, "leading": 1.6,  "tracking": "0.018em", "transform": "none",      "color": "offwhite" },
+      "body-sm":        { "size": [14],      "weight": 300, "leading": 1.6,  "tracking": "0.02em",  "transform": "none",      "color": "grey" },
+      "caption":        { "size": [12, 14],  "weight": 300, "leading": 1.45, "tracking": "0.075em", "transform": "none",      "color": "grey" },
+      "nav-link":       { "size": [13],      "weight": 400, "leading": 1.2,  "tracking": "0.075em", "transform": "uppercase", "color": "grey" },
+      "nav-mobile":     { "size": [36],      "weight": 300, "leading": 1.1,  "tracking": "0em",     "transform": "none",      "color": "offwhite" },
+      "button":         { "size": [14],      "weight": 300, "leading": 1.2,  "tracking": "0.10em",  "transform": "uppercase", "color": "offwhite" },
+      "tag-pill":       { "size": [11],      "weight": 400, "leading": 1.2,  "tracking": "0.031em", "transform": "lowercase", "color": "grey" }
+    },
+    "variants": {
+      "hero-page":        { "of": "hero", "mdSize": 96 },
+      "hero-mid":         { "of": "hero", "mdSize": 88 },
+      "hero-detail":      { "of": "hero", "mdSize": 72 },
+      "hero-work-detail": { "of": "hero", "size": 36, "mdSize": 72 },
+      "hero-compact":     { "of": "hero", "size": 36, "mdSize": 96 },
+      "hero-about":       { "of": "hero", "mdSize": 80, "lgSize": 104, "leading": 0.9 },
+      "hero-404":         { "of": "hero", "size": 120, "mdSize": 200, "leading": 1 },
+      "section-title-compact": { "of": "section-title", "mdSize": 48 },
+      "card-title-lg-xl": { "of": "card-title-lg", "size": 36, "mdSize": 60 },
+      "card-title-sm-tight": { "of": "card-title-sm", "leading": 1.1 },
+      "stat-display-sm":   { "of": "stat-display", "size": 36, "mdSize": 36 },
+      "stat-display-mini": { "of": "stat-display", "size": 30, "mdSize": 36 },
+      "stat-display-static": { "of": "stat-display", "mdSize": 48 },
+      "eyebrow-loose":       { "of": "eyebrow", "tracking": "0.2em" },
+      "eyebrow-extra-loose": { "of": "eyebrow", "size": 11, "tracking": "0.28em" },
+      "button-compact": { "of": "button", "size": 12 },
+      "button-chip":    { "of": "button", "size": 10, "tracking": "0.2em" },
+      "lead-lg":        { "of": "lead", "size": 20, "mdSize": 30, "leading": 1.25 },
+      "caption-xs":     { "of": "caption", "size": 10, "mdSize": 10 },
+      "tag-pill-md":    { "of": "tag-pill", "size": 14, "transform": "none" },
+      "tag-pill-sm":    { "of": "tag-pill", "size": 12, "transform": "none" }
+    }
+  },
+
+  "spacing": {
+    "comment": "Pixel values at [base, md] breakpoint (768px). Derived from the dominant rhythm on kissd-website.",
+    "pagePadX": [24, 64],
+    "sectionPadY": [64, 96],
+    "sectionFeaturePadY": [96, 128],
+    "navOffsetTop": 92,
+    "cardPad": [24, 32],
+    "gap": { "inline": 8, "inlineLoose": 12, "cardTight": 16, "card": 24, "columns": 40 },
+    "eyebrowMarginBottom": 16
+  },
+
+  "radii": {
+    "card": "0.25rem",
+    "pill": "9999px",
+    "comment": "Cards and media use the small radius; pills/buttons/dots are full. (AboutSection's rounded-xl is a known outlier pending normalization.)"
+  },
+
+  "borders": {
+    "hairline": { "color": "grey", "alpha": 15 },
+    "hoverAccent": { "alpha": 40, "comment": "Card hover borders go to the section accent color at /40." }
+  },
+
+  "motion": {
+    "ease": [0.22, 1, 0.36, 1],
+    "easeCss": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "duration": {
+      "micro": 0.3,
+      "base": 0.5,
+      "slow": 0.7,
+      "reveal": 0.9,
+      "comment": "Tailwind equivalents: duration-300 (micro/hover), duration-500 (default), duration-700 (large media)."
+    },
+    "stagger": { "grid": 0.07, "header": 0.12 },
+    "viewport": { "amount": 0.25, "once": true },
+    "fadeUpDistance": 24,
+    "headlineReveal": "y: 110% inside an overflow-hidden wrapper",
+    "imageHoverScale": 1.05,
+    "marqueeDuration": 38,
+    "starburstSpinDuration": 14,
+    "statCounter": { "duration": 1.4, "underlineDelay": 1.2 }
+  },
+
+  "icons": {
+    "set": ["starburst", "lips-fangs", "robot", "rock-hand", "eye", "eggs", "lips", "frog"],
+    "strokeRule": {
+      "small": "thicker line (use the thick cut below ~48px rendered size)",
+      "large": "thinner line (stroke-width 2 within the ~224 viewBox)",
+      "source": "brand book p.15-16"
+    },
+    "typePairing": "Icons share the cap-height of adjacent all-caps type (brand book p.17)."
+  },
+
+  "wordmark": {
+    "company": "KISSD (uppercase) in writing",
+    "logo": "kssd lowercase wordmark; any palette color on black, black on palette-color backgrounds"
+  }
+}

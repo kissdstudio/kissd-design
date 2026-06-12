@@ -1,0 +1,19 @@
+{
+  "$meta": {
+    "name": "poster mode",
+    "use": "Campaign surfaces, decks, social posts, print — anywhere the brand shouts.",
+    "inherits": "core.json with the overrides below"
+  },
+  "overrides": {
+    "color": "Solid brand colors only. No alpha tints, no opacity-modified text.",
+    "displayLeading": {
+      "value": 0.7,
+      "comment": "The brand book's H1/H2 line-height. Optional, poster-only — never on the web. Use for giant single-thought headlines (deck covers, posters)."
+    },
+    "bodyLeading": {
+      "value": 1.0,
+      "comment": "Brand book body leading. Only for short poster copy, never paragraphs."
+    },
+    "fullBleedColor": "Whole-surface fills in red/lime/magenta with black type are encouraged (see brand book section dividers)."
+  }
+}
