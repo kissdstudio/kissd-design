@@ -82,23 +82,34 @@
   </div>
 
   <h3 class="type-card-title sub">APPROVED PAIRINGS</h3>
-  <p class="type-body-sm note">Foreground on background. Anything on black is fine. These are the cross-color pairs the brand allows:</p>
+  <p class="type-body-sm note">
+    Two rules cover everything: on <strong>black</strong>, any brand color works as type.
+    On a <strong>color background</strong>, type is <strong>black or off-white only</strong> —
+    never color-on-color. (Exception: lime backgrounds take black type only — off-white
+    on lime is illegible.)
+  </p>
   <div class="pair-grid">
-    <div class="pair" style="background:#FA4900"><span style="color:#FB6DFD">Aa</span></div>
-    <div class="pair" style="background:#FB6DFD"><span style="color:#FA4900">Aa</span></div>
-    <div class="pair" style="background:#E1FF1C"><span style="color:#B5ADA8">Aa</span></div>
-    <div class="pair" style="background:#B5ADA8"><span style="color:#E1FF1C">Aa</span></div>
+    <div class="pair" style="background:#FA4900"><span style="color:#191919">Aa</span></div>
+    <div class="pair" style="background:#FA4900"><span style="color:#F7F4EB">Aa</span></div>
+    <div class="pair" style="background:#FB6DFD"><span style="color:#191919">Aa</span></div>
+    <div class="pair" style="background:#FB6DFD"><span style="color:#F7F4EB">Aa</span></div>
+    <div class="pair" style="background:#E1FF1C"><span style="color:#191919">Aa</span></div>
+    <div class="pair" style="background:#B5ADA8"><span style="color:#191919">Aa</span></div>
+    <div class="pair" style="background:#B5ADA8"><span style="color:#F7F4EB">Aa</span></div>
+    <div class="pair" style="background:#191919; border:1px solid rgba(181,173,168,.25)"><span style="color:#E1FF1C">Aa</span></div>
   </div>
 
   <h3 class="type-card-title sub red">FORBIDDEN PAIRINGS</h3>
-  <p class="type-body-sm note">Never ship these. <code>tokens/semantic.json</code> encodes the list — agents and /brand-check reject them mechanically.</p>
+  <p class="type-body-sm note">All color-on-color type is out — including pairs the 2025 brand book allowed (magenta-on-red, grey-on-lime, etc.). <code>tokens/semantic.json</code> encodes the full list; agents and /brand-check reject these mechanically.</p>
   <div class="pair-grid">
+    <div class="pair banned" style="background:#FA4900"><span style="color:#FB6DFD">Aa</span></div>
+    <div class="pair banned" style="background:#FB6DFD"><span style="color:#FA4900">Aa</span></div>
+    <div class="pair banned" style="background:#E1FF1C"><span style="color:#B5ADA8">Aa</span></div>
+    <div class="pair banned" style="background:#B5ADA8"><span style="color:#E1FF1C">Aa</span></div>
     <div class="pair banned" style="background:#E1FF1C"><span style="color:#FB6DFD">Aa</span></div>
-    <div class="pair banned" style="background:#FB6DFD"><span style="color:#B5ADA8">Aa</span></div>
-    <div class="pair banned" style="background:#FA4900"><span style="color:#B5ADA8">Aa</span></div>
-    <div class="pair banned" style="background:#FB6DFD"><span style="color:#E1FF1C">Aa</span></div>
-    <div class="pair banned" style="background:#E1FF1C"><span style="color:#F7F4EB">Aa</span></div>
     <div class="pair banned" style="background:#FA4900"><span style="color:#E1FF1C">Aa</span></div>
+    <div class="pair banned" style="background:#E1FF1C"><span style="color:#F7F4EB">Aa</span></div>
+    <div class="pair banned" style="background:#FB6DFD"><span style="color:#B5ADA8">Aa</span></div>
   </div>
 
   <h3 class="type-card-title sub">ALPHA SCALE <span class="type-tag-pill">web only</span></h3>

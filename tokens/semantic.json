@@ -11,22 +11,22 @@
   },
 
   "pairings": {
-    "comment": "Foreground-on-background. From KISSD_BRANDBOOK_V1 Color Pairing / Color Violations. Machine-checkable: brand-check and agents must reject forbidden pairs.",
+    "comment": "Foreground-on-background. RULE (Dylan, June 2026, supersedes the brand book's cross-color pairs): on black, any brand color works as type; on color backgrounds, type is BLACK or OFF-WHITE only — never color-on-color. Machine-checkable: brand-check and agents must reject anything not in the approved list.",
+    "rule": "Type over a color background must be black or off-white. All color-on-color type is forbidden.",
     "approved": [
       ["lime", "black"],
       ["magenta", "black"],
       ["red", "black"],
       ["grey", "black"],
       ["offwhite", "black"],
-      ["magenta", "red"],
-      ["red", "magenta"],
-      ["grey", "lime"],
-      ["lime", "grey"],
       ["black", "red"],
       ["black", "magenta"],
       ["black", "lime"],
       ["black", "grey"],
-      ["black", "offwhite"]
+      ["black", "offwhite"],
+      ["offwhite", "red"],
+      ["offwhite", "magenta"],
+      ["offwhite", "grey"]
     ],
     "forbidden": [
       ["magenta", "lime"],
@@ -34,8 +34,16 @@
       ["grey", "red"],
       ["lime", "magenta"],
       ["offwhite", "lime"],
-      ["lime", "red"]
-    ]
+      ["lime", "red"],
+      ["magenta", "red"],
+      ["red", "magenta"],
+      ["grey", "lime"],
+      ["lime", "grey"],
+      ["red", "lime"],
+      ["magenta", "grey"],
+      ["red", "grey"]
+    ],
+    "note": "offwhite-on-lime stays forbidden even though the rule allows white type on color — the contrast is illegible (the brand book agreed). Lime backgrounds take black type only."
   },
 
   "roles": {

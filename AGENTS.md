@@ -14,7 +14,7 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 - Dark backgrounds (`#191919`) are the default.
 - Helvetica Neue Light; UPPERCASE headings; mixed-case body. Weight 400 only on small UI text (≤20px); Bold only for rare large-headline emphasis.
 - The six brand colors are the entire palette. No new colors, no gradients.
-- Forbidden pairings (fg-on-bg): magenta-on-lime, grey-on-magenta, grey-on-red, lime-on-magenta, offwhite-on-lime, lime-on-red.
+- Pairing rule: on black, any brand color works as type. On a color background, type is **black or off-white only** — color-on-color type is always forbidden. Exception: lime backgrounds take black type only (off-white on lime is illegible). Full lists in `tokens/semantic.json`.
 - Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere. Marquee/spin are linear.
 - One accent color per section/surface.
 - Typographer's quotes in all rendered copy (kissd-website auto-converts via `smartQuotes`).
