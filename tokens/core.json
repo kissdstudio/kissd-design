@@ -87,6 +87,8 @@
     "navOffsetTop": 92,
     "cardPad": [24, 32],
     "gap": { "inline": 8, "inlineLoose": 12, "cardTight": 16, "card": 24, "columns": 40 },
+    "stackGap": 40,
+    "stackGapComment": "Minimum vertical gap between sibling content blocks within a section (text → grid, text → media, etc.). Apply as a global rule (`section > * + * { margin-top: 40px }`) so blocks never crowd the text above them; tighten only for heading→supporting-note pairs (12px).",
     "eyebrowMarginBottom": 16
   },
 

@@ -41,6 +41,16 @@ section, .masthead {
   max-width: 1400px;
 }
 
+/* ── Global vertical rhythm (tokens: spacing.stackGap) ─────────
+   Every sibling block inside a section gets a minimum 40px gap,
+   so grids/media/demos never crowd the text above them. Sibling
+   margins collapse, so blocks with larger explicit margins keep
+   them. Exceptions: specimens stay flush (they're a bordered
+   list) and a heading's supporting note hugs its heading. */
+section > * + * { margin-top: 40px; }
+section > .specimen + .specimen { margin-top: 0; }
+section > h3.sub + .note { margin-top: 12px; }
+
 /* ── Eyebrow row ─────────────────────────────────────────── */
 .eyebrow-row {
   display: flex;
