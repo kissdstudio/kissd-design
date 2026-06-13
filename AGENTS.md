@@ -16,7 +16,7 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 - The six brand colors are the entire palette. No new colors, no gradients.
 - Pairing rule: on black, any brand color works as type. On a color background, type is **black or off-white only** — color-on-color type is always forbidden. Exception: lime backgrounds take black type only (off-white on lime is illegible). Full lists in `tokens/semantic.json`.
 - Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere. Marquee/spin are linear.
-- One accent color per section/surface.
+- One accent color per section/surface, chosen by meaning, not vibes (`tokens/semantic.json → accentLogic`): **interactive/live → lime** · **people/creators/creative-manifesto → magenta** · **everything else → red** (the default). Lime is earned by interactivity — never passive decoration. Max two accents per composition.
 - Typographer's quotes in all rendered copy (kissd-website auto-converts via `smartQuotes`).
 - "KISSD" uppercase in prose; "kssd" only as the drawn wordmark.
 

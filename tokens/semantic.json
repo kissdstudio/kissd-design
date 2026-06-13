@@ -46,13 +46,70 @@
     "note": "offwhite-on-lime stays forbidden even though the rule allows white type on color — the contrast is illegible (the brand book agreed). Lime backgrounds take black type only."
   },
 
+  "accentLogic": {
+    "comment": "The three accents have MEANINGS, not vibes. Pick by asking the decision tree, in order. Ratified from de facto usage on kissd-website (Dylan, June 2026).",
+    "decisionTree": [
+      "1. Is the element interactive or live (button, hover, active state, live indicator, CTA)? → LIME",
+      "2. Is the subject people — creators, roster, culture, community, a creative manifesto moment? → MAGENTA",
+      "3. Everything else — brand structure, wayfinding, work, tech/AI — → RED (the default)"
+    ],
+    "red": {
+      "role": "The brand's voice — identity, structure, wayfinding",
+      "why": "It's the wordmark color. When KISSD itself is speaking (labels, navigation, structure), it speaks in red.",
+      "useFor": [
+        "eyebrows and section labels (sitewide default)",
+        "index numbers and hairline accent rules",
+        "text selection highlight",
+        "the kssd wordmark",
+        "work / case-study / tech & AI surfaces as section accent"
+      ],
+      "neverFor": [
+        "interactive states or success/'go' signals (that's lime's job)",
+        "body text color",
+        "people/creator surfaces (that's magenta's job)"
+      ]
+    },
+    "lime": {
+      "role": "The signal — action, liveness, electricity",
+      "why": "Highest-voltage color in the palette. It means 'this is on / this responds / go'. It is EARNED by interactivity — passive decoration in lime devalues the signal.",
+      "useFor": [
+        "button fills and hover reveals",
+        "active states (nav dot) and live indicators (pulse dot)",
+        "CTA emphasis (the accent word in a call-to-action headline)",
+        "the one stat you most want to pop"
+      ],
+      "neverFor": [
+        "long or body text",
+        "passive decoration when nothing is interactive",
+        "backgrounds behind off-white type (illegible — lime fields take black only)"
+      ],
+      "exception": "Because lime means interaction, it may appear in ANY section regardless of that section's accent — but only in its action role."
+    },
+    "magenta": {
+      "role": "The human spark — people, creators, creativity",
+      "why": "The expressive, playful color. Reserved for humans and acts of creation, which keeps creator surfaces feeling distinct from corporate/brand surfaces.",
+      "useFor": [
+        "creator and roster surfaces as section accent",
+        "creative-manifesto emphasis (the *accent lines* in About: ADVERTISING GOODBYE)",
+        "culture/community content, social stats (e.g. TikTok)"
+      ],
+      "neverFor": [
+        "interactive states (lime's job)",
+        "system chrome, structural labels on non-people surfaces (red's job)",
+        "errors or alerts (KISSD has no error color; use copy, not color)"
+      ]
+    },
+    "composition": {
+      "onePerSection": "A section has ONE dominant accent, chosen by the decision tree. Red may always appear in its structural role (eyebrows/rules); lime may always appear in its action role. Magenta appears only where it is the section accent.",
+      "maxVisible": "Never more than two accent colors in one composition (icon art pairs are the only exception).",
+      "proportion": "Web: neutrals (black/offwhite/grey) carry ~90% of any screen — accents are punctuation, not paint. Poster mode inverts this: full-bleed accent fields with black/offwhite type."
+    }
+  },
+
   "roles": {
     "eyebrow": {
       "default": "red",
-      "comment": "Red is the default eyebrow color sitewide; lime/magenta appear as per-section accents."
-    },
-    "accent": {
-      "comment": "Each section picks ONE accent (red, lime, or magenta) and uses it for eyebrow, rules, hover borders, and stat color within that section."
+      "comment": "Red is the default eyebrow color sitewide; the section accent may replace it per accentLogic."
     },
     "mutedText": { "token": "grey", "alphas": [60, 80] },
     "bodyOnDark": { "token": "offwhite", "alphas": [80, 90, 100] },

@@ -108,6 +108,39 @@ h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
 .swatch-name { font-size: 13px; letter-spacing: 0.075em; text-transform: uppercase; font-weight: 400; }
 .swatch-hex { font-size: 12px; letter-spacing: 0.05em; }
 
+/* ── Accent logic cards ──────────────────────────────────── */
+.accent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.accent-card {
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.accent-list { list-style: none; }
+.accent-list li {
+  padding: 8px 0 8px 24px;
+  border-bottom: 1px solid var(--hairline);
+  position: relative;
+  color: var(--color-kissd-offwhite);
+}
+.accent-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-kissd-lime);
+}
+.accent-list.never li::before {
+  content: "✕";
+  color: var(--color-kissd-red);
+}
+.accent-list.never li { color: var(--color-kissd-grey); }
+
 /* ── Pairings ────────────────────────────────────────────── */
 .pair-grid {
   display: grid;
