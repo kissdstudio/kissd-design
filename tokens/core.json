@@ -28,8 +28,8 @@
       "bold": 700
     },
     "weightRules": {
-      "light": "Default for everything ≥16px and all display sizes.",
-      "regular": "Allowed for small UI text ≤20px (card titles, eyebrows, nav, pills) where Light gets muddy on dark backgrounds.",
+      "light": "Default for everything ≥16px and all display sizes — on dark backgrounds.",
+      "regular": "Required for: (a) small UI text ≤20px (card titles, eyebrows, nav, pills) where Light gets muddy, and (b) ALL body-size text sitting on a solid color background (red/magenta/lime/grey fields) — Light strokes disappear against saturated color. Display sizes may stay Light on color.",
       "bold": "Rare. Headings only, large sizes, for deliberate emphasis (per brand book)."
     }
   },

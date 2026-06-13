@@ -14,6 +14,10 @@
       "value": 1.0,
       "comment": "Brand book body leading. Only for short poster copy, never paragraphs."
     },
-    "fullBleedColor": "Whole-surface fills in red/lime/magenta with black type are encouraged (see brand book section dividers)."
+    "fullBleedColor": "Whole-surface fills in red/lime/magenta with black type are encouraged (see brand book section dividers).",
+    "bodyWeight": {
+      "value": 400,
+      "comment": "Body-size text on solid color fields uses Regular — Light (300) strokes disappear against saturated color. Display-size type may stay Light."
+    }
   }
 }

@@ -270,6 +270,10 @@ h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
   min-height: 220px;
 }
 .poster-card { background: var(--color-kissd-red); }
+/* Weight rule (tokens: font.weightRules.regular): body text on solid
+   color fields uses Regular — Light disappears against saturated color. */
+.poster-card .type-body,
+.poster-card .type-body-sm { font-weight: 400; }
 .tool-card { background: #1f1f1f; border: 1px solid var(--hairline); }
 
 /* ── Rules ───────────────────────────────────────────────── */
