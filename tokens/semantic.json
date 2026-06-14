@@ -7,12 +7,41 @@
 
   "background": {
     "default": "black",
-    "comment": "Dark backgrounds are the KISSD default. Light surfaces (offwhite) are the exception, used deliberately."
+    "comment": "Dark backgrounds are the KISSD default. Light surfaces (offwhite) are the exception, used deliberately. Tool surfaces may use derived warm-dark neutrals from modes/tool.json."
   },
 
   "pairings": {
-    "comment": "Foreground-on-background. RULE (Dylan, June 2026, supersedes the brand book's cross-color pairs): on black, any brand color works as type; on color backgrounds, type is BLACK or OFF-WHITE only — never color-on-color. Machine-checkable: brand-check and agents must reject anything not in the approved list.",
-    "rule": "Type over a color background must be black or off-white. All color-on-color type is forbidden.",
+    "comment": "Foreground-on-background. On black, any brand color works as type. On color backgrounds, body/UI text must be black. Off-white on red is display-only. Off-white on magenta/grey is poster-only/non-UI. All color-on-color type is forbidden.",
+    "rule": "Body/UI text over brand color fields must be black. Display type may use off-white on red only. Never use color-on-color type.",
+    "approvedBody": [
+      ["lime", "black"],
+      ["magenta", "black"],
+      ["red", "black"],
+      ["grey", "black"],
+      ["offwhite", "black"],
+      ["black", "red"],
+      ["black", "magenta"],
+      ["black", "lime"],
+      ["black", "grey"],
+      ["black", "offwhite"]
+    ],
+    "approvedDisplay": [
+      ["lime", "black"],
+      ["magenta", "black"],
+      ["red", "black"],
+      ["grey", "black"],
+      ["offwhite", "black"],
+      ["black", "red"],
+      ["black", "magenta"],
+      ["black", "lime"],
+      ["black", "grey"],
+      ["black", "offwhite"],
+      ["offwhite", "red"]
+    ],
+    "posterOnly": [
+      ["offwhite", "magenta"],
+      ["offwhite", "grey"]
+    ],
     "approved": [
       ["lime", "black"],
       ["magenta", "black"],
@@ -24,9 +53,7 @@
       ["black", "lime"],
       ["black", "grey"],
       ["black", "offwhite"],
-      ["offwhite", "red"],
-      ["offwhite", "magenta"],
-      ["offwhite", "grey"]
+      ["offwhite", "red"]
     ],
     "forbidden": [
       ["magenta", "lime"],
@@ -43,7 +70,7 @@
       ["magenta", "grey"],
       ["red", "grey"]
     ],
-    "note": "offwhite-on-lime stays forbidden even though the rule allows white type on color — the contrast is illegible (the brand book agreed). Lime backgrounds take black type only."
+    "note": "Use approvedBody for normal text and UI. approvedDisplay adds off-white on red for large display only. posterOnly pairs are brand-expression exceptions, not accessible UI text. Off-white-on-lime stays forbidden."
   },
 
   "accentLogic": {
@@ -55,12 +82,13 @@
     ],
     "red": {
       "role": "The brand's voice — identity, structure, wayfinding",
-      "why": "It's the wordmark color. When KISSD itself is speaking (labels, navigation, structure), it speaks in red.",
+      "aliases": ["orange"],
+      "why": "It's the wordmark color. When KISSD itself is speaking (labels, navigation, structure), it speaks in red/orange.",
       "useFor": [
         "eyebrows and section labels (sitewide default)",
         "index numbers and hairline accent rules",
         "text selection highlight",
-        "the kssd wordmark",
+        "the kissd wordmark",
         "work / case-study / tech & AI surfaces as section accent"
       ],
       "neverFor": [
@@ -71,7 +99,8 @@
     },
     "lime": {
       "role": "The signal — action, liveness, electricity",
-      "why": "Highest-voltage color in the palette. It means 'this is on / this responds / go'. It is EARNED by interactivity — passive decoration in lime devalues the signal.",
+      "aliases": ["acid"],
+      "why": "Highest-voltage color in the palette. It means 'this is on / this responds / go'. It is EARNED by interactivity — passive lime devalues the signal.",
       "useFor": [
         "button fills and hover reveals",
         "active states (nav dot) and live indicators (pulse dot)",
@@ -87,10 +116,11 @@
     },
     "magenta": {
       "role": "The human spark — people, creators, creativity",
+      "aliases": ["pink"],
       "why": "The expressive, playful color. Reserved for humans and acts of creation, which keeps creator surfaces feeling distinct from corporate/brand surfaces.",
       "useFor": [
         "creator and roster surfaces as section accent",
-        "creative-manifesto emphasis (the *accent lines* in About: ADVERTISING GOODBYE)",
+        "creative-manifesto emphasis (the accent lines in About: ADVERTISING GOODBYE)",
         "culture/community content, social stats (e.g. TikTok)"
       ],
       "neverFor": [
@@ -114,19 +144,24 @@
     "mutedText": { "token": "grey", "alphas": [60, 80] },
     "bodyOnDark": { "token": "offwhite", "alphas": [80, 90, 100] },
     "hairline": { "token": "grey", "alpha": 15 },
-    "selection": { "background": "red", "text": "white" }
+    "selection": { "background": "red", "text": "offwhite" }
   },
 
   "modes": {
-    "web": "Default. Full token set, alpha scale allowed, type follows tokens/core.json.",
+    "web": "Default website/display mode. Full token set, alpha scale allowed, type follows tokens/core.json.",
     "poster": "Campaign/deck/social surfaces. Solid colors only (no alpha tints). Display leading may tighten to 0.7-0.75 per the brand book. See modes/poster.json.",
-    "tool": "Dashboards and internal apps. Calmer: grey-dominant, one accent max, no marquee/dithering. See modes/tool.json."
+    "tool": "Dashboards and internal apps. Calmer: derived warm-dark panels, sentence-case headings, one accent max, no marquee/dithering. See modes/tool.json."
   },
 
   "copy": {
-    "headings": "UPPERCASE",
+    "headings": "Surface-based: brand/display surfaces may use uppercase; tool/system surfaces default to sentence case.",
+    "headingRules": {
+      "brandDisplay": "Uppercase/light display type is allowed for website hero, campaign, deck-cover, social, and poster surfaces.",
+      "toolSystem": "Dashboards, forms, internal apps, documentation, and agent-generated workspaces default to sentence case.",
+      "agentDefault": "If the surface is ambiguous, choose sentence case and reserve uppercase for small eyebrows or explicit display moments."
+    },
     "body": "Mixed case",
-    "companyName": "KISSD (all caps) in prose; kssd only as the drawn wordmark",
+    "companyName": "KISSD uppercase in prose; lowercase kissd for wordmark/domain contexts unless using a verified drawn-logo asset.",
     "quotes": "Typographer's quotes always — straight quotes are auto-converted at render (smartQuotes in kissd-website src/lib/typography.ts)"
   }
 }

@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
+const core = readJson("tokens/core.json");
+const semantic = readJson("tokens/semantic.json");
+const poster = readJson("tokens/modes/poster.json");
+const tool = readJson("tokens/modes/tool.json");
+const errors = [];
+
+const fail = (msg) => errors.push(msg);
+const colorNames = new Set(Object.keys(core.color || {}));
+const hex = /^#[0-9a-fA-F]{6}$/;
+
+for (const [name, value] of Object.entries(core.color || {})) {
+  if (!hex.test(value.hex || "")) fail(`core.color.${name}.hex must be a 6-digit hex`);
+  for (const alias of value.aliases || []) {
+    if (colorNames.has(alias)) fail(`core.color.${name}.aliases contains existing token name ${alias}`);
+    if (!/^[a-z][a-z0-9-]*$/.test(alias)) fail(`core.color.${name}.aliases contains invalid alias ${alias}`);
+  }
+}
+
+function checkPairList(name, pairs) {
+  if (!Array.isArray(pairs)) return fail(`semantic.pairings.${name} must be an array`);
+  pairs.forEach((pair, index) => {
+    if (!Array.isArray(pair) || pair.length !== 2) return fail(`semantic.pairings.${name}[${index}] must be [foreground, background]`);
+    const [fg, bg] = pair;
+    if (!colorNames.has(fg)) fail(`semantic.pairings.${name}[${index}] foreground '${fg}' is not a core color token`);
+    if (!colorNames.has(bg)) fail(`semantic.pairings.${name}[${index}] background '${bg}' is not a core color token`);
+  });
+}
+
+for (const name of ["approved", "approvedBody", "approvedDisplay", "posterOnly", "forbidden"]) {
+  checkPairList(name, semantic.pairings?.[name]);
+}
+
+const approved = JSON.stringify(semantic.pairings.approved);
+const display = JSON.stringify(semantic.pairings.approvedDisplay);
+if (approved !== display) fail("semantic.pairings.approved must stay a backwards-compatible alias of approvedDisplay");
+
+for (const [role, value] of Object.entries(semantic.roles || {})) {
+  if (value && typeof value === "object") {
+    for (const key of ["token", "background", "text", "default"]) {
+      if (value[key] && !colorNames.has(value[key])) fail(`semantic.roles.${role}.${key} references undefined token '${value[key]}'`);
+    }
+  }
+}
+
+const badWordmark = "ks" + "sd";
+if (JSON.stringify({ core, semantic, poster, tool }).includes(badWordmark)) {
+  fail(`Token files must not reference '${badWordmark}'; use 'kissd' unless a verified asset-specific exception is added.`);
+}
+
+const requiredToolVars = [
+  "bg", "bg-deep", "panel", "panel-2", "ink", "muted", "line", "line-strong", "accent",
+  "radius-card", "radius-control", "body-size", "h1-size", "control-height", "card-padding"
+];
+for (const name of requiredToolVars) {
+  if (!tool.cssVariables?.[name]) fail(`tokens/modes/tool.json missing cssVariables.${name}`);
+}
+
+if (!semantic.copy?.headingRules?.toolSystem) fail("semantic.copy.headingRules.toolSystem is required");
+if (!semantic.copy?.companyName?.includes("kissd")) fail("semantic.copy.companyName must mention lowercase kissd wordmark/domain usage");
+
+if (errors.length) {
+  console.error(`✕ token validation failed (${errors.length})`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
+}
+console.log("✓ tokens valid");

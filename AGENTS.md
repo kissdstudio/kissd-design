@@ -4,31 +4,32 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 
 ## Read order
 
-1. `tokens/core.json` — colors, type scale, spacing, radii, motion, icons. Type values are canon (they follow the live website, not the brand book PDF).
+1. `tokens/core.json` — brand/display colors, type scale, spacing, radii, motion, icons. Type values are canon for kissd-website-style brand surfaces.
 2. `tokens/semantic.json` — color roles, **approved/forbidden pairings** (machine-checkable: never emit a forbidden foreground/background pair), copy rules.
-3. `tokens/modes/poster.json` or `tool.json` — pick the temperature for the surface you're building. Marketing/campaign → poster. Dashboard/internal → tool. Website-like → core defaults.
-4. `patterns/*.md` — before inventing a UI pattern, check whether one exists. Each file links to the canonical implementation in kissd-website.
+3. `tokens/modes/poster.json` or `tokens/modes/tool.json` — pick the temperature for the surface you're building. Marketing/campaign/deck cover → poster. Dashboard/internal/docs/operator UI → tool. Website-like brand pages → core defaults.
+4. `patterns/*.md` — before inventing a UI pattern, check whether one exists. Each pattern describes anatomy, tokens, states, accessibility, and canonical code references.
 
 ## Hard rules
 
-- Dark backgrounds (`#191919`) are the default.
-- Helvetica Neue Light; UPPERCASE headings; mixed-case body. Weight 400 only on small UI text (≤20px); Bold only for rare large-headline emphasis.
-- The six brand colors are the entire palette. No new colors, no gradients.
-- Pairing rule: on black, any brand color works as type. On a color background, type is **black or off-white only** — color-on-color type is always forbidden. Exception: lime backgrounds take black type only (off-white on lime is illegible). Full lists in `tokens/semantic.json`.
-- Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere. Marquee/spin are linear.
+- Dark backgrounds (`#191919`) are the brand/display default. Tool surfaces may use derived warm-dark neutrals from `tokens/modes/tool.json`.
+- Surface decides type. Brand/display surfaces may use uppercase Helvetica Neue Light. Tool/system surfaces default to sentence case, regular-weight body/control text, and generated `.tool-*` classes.
+- The six brand colors are the expressive palette. Tool-mode panel neutrals are functional surfaces, not new brand colors.
+- Pairing rule: on black, any brand color works as type. On a color background, body/UI text is **black**. Off-white on red is display-only. Off-white on magenta/grey is poster-only/non-UI. Lime backgrounds take black type only. Full lists in `tokens/semantic.json`.
+- Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere. Marquee/spin are linear. Tool mode uses micro-motion only.
 - One accent color per section/surface, chosen by meaning, not vibes (`tokens/semantic.json → accentLogic`): **interactive/live → lime** · **people/creators/creative-manifesto → magenta** · **everything else → red** (the default). Lime is earned by interactivity — never passive decoration. Max two accents per composition.
 - Typographer's quotes in all rendered copy (kissd-website auto-converts via `smartQuotes`).
-- "KISSD" uppercase in prose; "kssd" only as the drawn wordmark.
+- "KISSD" uppercase in prose; lowercase "kissd" for wordmark/domain contexts unless a verified drawn-logo asset says otherwise.
 
 ## Building UI
 
 Prefer the generated artifacts over hand-rolling values:
 
-- CSS variables + `.type-*` classes: `css/kissd.css`
-- Tailwind: `tailwind/preset.ts`, or use the `kissd-*` color names that kissd-website already defines
+- CSS variables + `.type-*` + `.tool-*` classes: `css/kissd.css`
+- Tailwind: `tailwind/preset.ts`, or use the `kissd-*` / `kissd-tool-*` token names the preset defines
+- Package exports: `@kissd/design/css`, `@kissd/design/tailwind`, `@kissd/design/tokens/core`, `@kissd/design/tokens/semantic`
 
-If you must inline a value (e.g. in a non-Tailwind context), copy it from `tokens/core.json` and cite the token name in a comment.
+If you must inline a value (e.g. in a non-Tailwind context), copy it from `tokens/` and cite the token name in a comment.
 
 ## Changing the system
 
-Propose changes by PR to this repo: edit `tokens/*.json`, run `node scripts/build.mjs`, include a visual example. Dylan reviews. Never change generated files directly, and never change kissd-website's type block without changing the tokens here to match.
+Propose changes by PR to this repo: edit `tokens/*.json`, run `npm run build`, run `npm run validate`, include a visual example. Dylan reviews. Never change generated files directly, and never change kissd-website's type block without changing the tokens here to match.

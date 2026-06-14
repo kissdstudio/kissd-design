@@ -8,32 +8,37 @@
 2. **Type follows the website.** Where the 2025 brand book PDF and the site diverged on typography (line-heights, weights, tracking), the site won (decision: Dylan, June 2026). The book's tighter poster values survive only in `tokens/modes/poster.json`.
 3. **Color, icons, and pairings follow the brand book.** Six colors, exact hexes, approved/forbidden pairings — encoded in `tokens/semantic.json` and machine-checkable.
 4. **Who changes it.** Anyone proposes via PR. Dylan has final taste authority. Agents never freestyle KISSD from memory when this repo exists.
-5. **Two temperatures.** *Poster mode* shouts (campaigns, decks, social). *Tool mode* stays calm (dashboards, internal apps). Without this split, everything KISSD becomes a giant orange poster. See `tokens/modes/`.
-6. **What KISSD never becomes.** AI-SaaS gradient sludge. Brutalist crowding. Light-grey-on-white minimalism. Magenta on lime.
+5. **Two temperatures.** *Poster mode* performs (campaigns, deck covers, social). *Tool mode* stays calm (dashboards, internal apps, docs, operator surfaces). Without this split, everything KISSD becomes a giant orange poster. See `tokens/modes/`.
+6. **Surface decides type.** Brand/display surfaces may use uppercase light display type. Tool/system surfaces default to sentence case and clearer regular-weight UI text.
+7. **What KISSD never becomes.** AI-SaaS gradient sludge. Brutalist crowding. Light-grey-on-white minimalism. Magenta on lime.
 
 ## Layout
 
 ```
 tokens/            the canon (core.json, semantic.json, modes/)
-css/kissd.css      GENERATED — CSS variables + .type-* classes
+css/kissd.css      GENERATED — CSS variables + .type-* + .tool-* classes
 tailwind/preset.ts GENERATED — Tailwind preset
+patterns/          self-contained recurring pattern specs
 docs/              human-readable design guide (deployed on Vercel)
-patterns/          recurring patterns, each linking to canonical code
-scripts/build.mjs  tokens → css + preset + docs assets
+scripts/           build + validation scripts
 AGENTS.md          how agents consume this repo
+package.json       private @kissd/design export contract
 ```
 
 ## Workflow
 
 1. Edit `tokens/*.json` (or `docs/*.html` for guide copy).
-2. `node scripts/build.mjs` — regenerates CSS/preset/docs assets.
-3. Commit + push. Vercel redeploys the docs automatically.
+2. `npm run build` — regenerates CSS/preset/docs assets.
+3. `npm run validate` — checks tokens, contrast, docs affordances, and generated output drift.
+4. Commit + push. Vercel redeploys the docs automatically.
 
-Never edit `css/kissd.css` or `tailwind/preset.ts` by hand — they are build output.
+Never edit `css/kissd.css`, `docs/kissd.css`, or `tailwind/preset.ts` by hand — they are build output.
 
 ## Consumers
 
-- **kissd-website** — reference implementation (its `globals.css` type block mirrors these tokens)
+- **kissd-website** — reference implementation for brand/display web surfaces
+- **Internal tools / dashboards** — use generated `.tool-*` classes from `css/kissd.css`
+- **Tailwind projects** — import `@kissd/design/tailwind`
 - **The design guide** — human-browsable docs, deployed from `docs/` via Vercel
 - **Agents** — see [AGENTS.md](AGENTS.md)
 - **`/brand-check`** — validates work against `tokens/semantic.json`

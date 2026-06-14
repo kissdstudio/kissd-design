@@ -8,9 +8,9 @@
 
   "color": {
     "black":    { "hex": "#191919", "rgb": "25, 25, 25" },
-    "red":      { "hex": "#FA4900", "rgb": "250, 73, 0", "officialName": "Red KISSD" },
-    "magenta":  { "hex": "#FB6DFD", "rgb": "251, 109, 253" },
-    "lime":     { "hex": "#E1FF1C", "rgb": "225, 255, 28" },
+    "red":      { "hex": "#FA4900", "rgb": "250, 73, 0", "officialName": "Red KISSD", "aliases": ["orange"] },
+    "magenta":  { "hex": "#FB6DFD", "rgb": "251, 109, 253", "aliases": ["pink"] },
+    "lime":     { "hex": "#E1FF1C", "rgb": "225, 255, 28", "aliases": ["acid"] },
     "offwhite": { "hex": "#F7F4EB", "rgb": "247, 244, 235", "officialName": "Off White" },
     "grey":     { "hex": "#B5ADA8", "rgb": "181, 173, 168" }
   },
@@ -28,14 +28,14 @@
       "bold": 700
     },
     "weightRules": {
-      "light": "Default for everything ≥16px and all display sizes — on dark backgrounds.",
-      "regular": "Required for: (a) small UI text ≤20px (card titles, eyebrows, nav, pills) where Light gets muddy, and (b) ALL body-size text sitting on a solid color background (red/magenta/lime/grey fields) — Light strokes disappear against saturated color. Display sizes may stay Light on color.",
+      "light": "Default for brand/display type ≥16px on dark backgrounds.",
+      "regular": "Required for: (a) small UI text ≤20px (card titles, eyebrows, nav, pills) where Light gets muddy, (b) ALL body-size text sitting on a solid color background (red/magenta/lime/grey fields), and (c) tool-mode body/control text.",
       "bold": "Rare. Headings only, large sizes, for deliberate emphasis (per brand book)."
     }
   },
 
   "type": {
-    "comment": "Sizes in px: [base, md]. Single value = no md step. These mirror src/app/globals.css in kissd-website, which is the reference implementation.",
+    "comment": "Sizes in px: [base, md]. Single value = no md step. These mirror src/app/globals.css in kissd-website, which is the reference implementation for brand/display web surfaces. Tool surfaces use tokens/modes/tool.json.",
     "styles": {
       "hero":           { "size": [48, 120], "weight": 300, "leading": 0.85, "tracking": "0.01em",  "transform": "uppercase", "color": "offwhite" },
       "section-title":  { "size": [30, 60],  "weight": 300, "leading": 1,    "tracking": "0.015em", "transform": "uppercase", "color": "offwhite" },
@@ -95,7 +95,7 @@
   "radii": {
     "card": "0.25rem",
     "pill": "9999px",
-    "comment": "Cards and media use the small radius; pills/buttons/dots are full. (AboutSection's rounded-xl is a known outlier pending normalization.)"
+    "comment": "Brand/display cards and media use the small radius; pills/buttons/dots are full. Tool surfaces use the larger functional radii in tokens/modes/tool.json."
   },
 
   "borders": {
@@ -130,11 +130,11 @@
       "large": "thinner line (stroke-width 2 within the ~224 viewBox)",
       "source": "brand book p.15-16"
     },
-    "typePairing": "Icons share the cap-height of adjacent all-caps type (brand book p.17)."
+    "typePairing": "Icons share the cap-height of adjacent all-caps type on brand/display surfaces (brand book p.17)."
   },
 
   "wordmark": {
     "company": "KISSD (uppercase) in writing",
-    "logo": "kssd lowercase wordmark; any palette color on black, black on palette-color backgrounds"
+    "logo": "kissd lowercase wordmark; any palette color on black, black on palette-color backgrounds"
   }
 }

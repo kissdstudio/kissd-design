@@ -24,6 +24,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-kissd-lime);
+  outline-offset: 4px;
+}
+
+[hidden] { display: none !important; }
+
+.note,
+.token-table,
+.accent-list,
+.pattern-card p,
+.rules-list,
+.demo-label,
+.spec-meta {
+  font-weight: 400;
+}
+
 code {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.9em;
@@ -74,15 +91,47 @@ section > h3.sub + .note { margin-top: 12px; }
   display: flex;
   flex-wrap: wrap;
   gap: 28px;
-  margin-top: 48px;
-  padding-top: 24px;
+  padding: 18px var(--pad-x);
   border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(25, 25, 25, 0.92);
+  backdrop-filter: blur(14px);
+}
+.sticky-toc {
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 .toc a {
   text-decoration: none;
   transition: color 0.3s var(--kissd-ease);
 }
-.toc a:hover { color: var(--color-kissd-offwhite); }
+.toc a:hover,
+.toc a:focus-visible { color: var(--color-kissd-offwhite); }
+
+.guide-tools {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+.token-search-label {
+  display: grid;
+  gap: 10px;
+}
+.token-search {
+  width: min(100%, 520px);
+  height: 44px;
+  border: 1px solid var(--hairline);
+  border-radius: 9999px;
+  background: rgba(247, 244, 235, 0.06);
+  color: var(--color-kissd-offwhite);
+  font: 400 15px/1.2 var(--kissd-font-stack);
+  padding: 0 18px;
+}
+.token-search::placeholder { color: rgba(181, 173, 168, 0.8); }
 
 /* ── Section headers ─────────────────────────────────────── */
 .type-section-title { margin-bottom: 40px; }
@@ -94,8 +143,11 @@ h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
 /* ── Color swatches ──────────────────────────────────────── */
 .swatch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 16px;
+}
+@media (min-width: 1100px) {
+  .swatch-grid { grid-template-columns: repeat(6, 1fr); }
 }
 .swatch {
   border-radius: 4px;
@@ -104,9 +156,28 @@ h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative;
 }
 .swatch-name { font-size: 13px; letter-spacing: 0.075em; text-transform: uppercase; font-weight: 400; }
+.swatch-name em { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.03em; opacity: 0.72; text-transform: lowercase; }
 .swatch-hex { font-size: 12px; letter-spacing: 0.05em; }
+.copy-token {
+  align-self: flex-start;
+  border: 1px solid rgba(247, 244, 235, 0.35);
+  border-radius: 9999px;
+  background: rgba(25, 25, 25, 0.35);
+  color: var(--color-kissd-offwhite);
+  cursor: pointer;
+  font: 400 10px/1 var(--kissd-font-stack);
+  letter-spacing: 0.10em;
+  padding: 8px 10px;
+  text-transform: uppercase;
+}
+.copy-token.dark {
+  border-color: rgba(25, 25, 25, 0.28);
+  background: rgba(25, 25, 25, 0.10);
+  color: var(--color-kissd-black);
+}
 
 /* ── Accent logic cards ──────────────────────────────────── */
 .accent-grid {
@@ -154,11 +225,28 @@ h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
+  gap: 8px;
   font-size: 36px;
   font-weight: 300;
   position: relative;
   overflow: hidden;
 }
+.pair small {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.pair.display-only::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px dashed rgba(25, 25, 25, 0.35);
+  pointer-events: none;
+}
+.contrast-note { max-width: 760px; }
 .pair.banned::after {
   content: "";
   position: absolute;
@@ -307,7 +395,22 @@ h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
    color fields uses Regular — Light disappears against saturated color. */
 .poster-card .type-body,
 .poster-card .type-body-sm { font-weight: 400; }
-.tool-card { background: #1f1f1f; border: 1px solid var(--hairline); }
+.tool-mode-card { background: #1f1f1f; border: 1px solid var(--hairline); }
+.tool-preview {
+  border-radius: var(--tool-radius-card);
+  max-width: 840px;
+  padding: 1px;
+}
+.tool-preview .tool-card {
+  display: grid;
+  gap: 16px;
+}
+.tool-preview .tool-heading { max-width: 720px; }
+.tool-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
 /* ── Rules ───────────────────────────────────────────────── */
 .rules-grid {

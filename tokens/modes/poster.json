@@ -1,7 +1,7 @@
 {
   "$meta": {
     "name": "poster mode",
-    "use": "Campaign surfaces, decks, social posts, print — anywhere the brand shouts.",
+    "use": "Campaign surfaces, deck covers, social posts, print — anywhere the brand performs rather than operates.",
     "inherits": "core.json with the overrides below"
   },
   "overrides": {
@@ -14,10 +14,10 @@
       "value": 1.0,
       "comment": "Brand book body leading. Only for short poster copy, never paragraphs."
     },
-    "fullBleedColor": "Whole-surface fills in red/lime/magenta with black type are encouraged (see brand book section dividers).",
+    "fullBleedColor": "Whole-surface fills in red/lime/magenta with black type are encouraged for poster/display surfaces. Use off-white on red only for large display; avoid off-white on magenta/grey for UI text.",
     "bodyWeight": {
       "value": 400,
-      "comment": "Body-size text on solid color fields uses Regular — Light (300) strokes disappear against saturated color. Display-size type may stay Light."
+      "comment": "Body-size text on solid color fields uses Regular — Light (300) strokes disappear against saturated color. Display-size type may stay Light when contrast allows."
     }
   }
 }

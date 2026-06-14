@@ -9,6 +9,9 @@
   --color-kissd-lime: #E1FF1C;
   --color-kissd-offwhite: #F7F4EB;
   --color-kissd-grey: #B5ADA8;
+  --color-kissd-orange: #FA4900;
+  --color-kissd-pink: #FB6DFD;
+  --color-kissd-acid: #E1FF1C;
 
   --kissd-font-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --kissd-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -133,6 +136,45 @@
   --type-tag-pill-tracking: 0.031em;
   --type-tag-pill-transform: lowercase;
   --type-tag-pill-color: #B5ADA8;
+  --tool-bg: #161513;
+  --tool-bg-deep: #0e0d0c;
+  --tool-panel: #1d1c1a;
+  --tool-panel-2: #232220;
+  --tool-ink: #F7F4EB;
+  --tool-paper: #F7F4EB;
+  --tool-muted: #B5ADA8;
+  --tool-faint: #8c867f;
+  --tool-line: rgba(247, 244, 235, 0.10);
+  --tool-line-strong: rgba(247, 244, 235, 0.20);
+  --tool-accent: #FA4900;
+  --tool-accent-hover: #ff5b18;
+  --tool-accent-soft: rgba(250, 73, 0, 0.16);
+  --tool-radius-card: 14px;
+  --tool-radius-control: 10px;
+  --tool-radius-pill: 9999px;
+  --tool-body-size: 15px;
+  --tool-body-leading: 1.45;
+  --tool-body-weight: 400;
+  --tool-h1-size: clamp(34px, 4.2vw, 52px);
+  --tool-h1-leading: 1.08;
+  --tool-h1-weight: 400;
+  --tool-h1-tracking: -0.018em;
+  --tool-h2-size: 18px;
+  --tool-h2-leading: 1.25;
+  --tool-h2-weight: 500;
+  --tool-h2-tracking: -0.01em;
+  --tool-label-size: 12px;
+  --tool-label-leading: 1.2;
+  --tool-label-weight: 500;
+  --tool-label-tracking: 0.01em;
+  --tool-eyebrow-size: 11px;
+  --tool-eyebrow-tracking: 0.18em;
+  --tool-control-height: 42px;
+  --tool-control-padding-x: 13px;
+  --tool-control-padding-y: 11px;
+  --tool-card-padding: 24px;
+  --tool-gap-tight: 16px;
+  --tool-gap-card: 24px;
 }
 
 .type-hero {
@@ -372,4 +414,160 @@
 .type-tag-pill-sm {
   --type-tag-pill-size: 12px;
   --type-tag-pill-transform: none;
+}
+
+.tool-surface {
+  background: var(--tool-bg);
+  color: var(--tool-ink);
+  font-family: var(--kissd-font-stack);
+  font-size: var(--tool-body-size);
+  font-weight: var(--tool-body-weight);
+  line-height: var(--tool-body-leading);
+}
+
+.tool-card {
+  background: var(--tool-panel);
+  border: 1px solid var(--tool-line);
+  border-radius: var(--tool-radius-card);
+  color: var(--tool-ink);
+  padding: var(--tool-card-padding);
+}
+
+.tool-heading {
+  color: var(--tool-ink);
+  font-family: var(--kissd-font-stack);
+  font-size: var(--tool-h1-size);
+  font-weight: var(--tool-h1-weight);
+  line-height: var(--tool-h1-leading);
+  letter-spacing: var(--tool-h1-tracking);
+  text-transform: none;
+}
+
+.tool-subheading {
+  color: var(--tool-ink);
+  font-family: var(--kissd-font-stack);
+  font-size: var(--tool-h2-size);
+  font-weight: var(--tool-h2-weight);
+  line-height: var(--tool-h2-leading);
+  letter-spacing: var(--tool-h2-tracking);
+  text-transform: none;
+}
+
+.tool-body {
+  color: var(--tool-ink);
+  font-size: var(--tool-body-size);
+  font-weight: var(--tool-body-weight);
+  line-height: var(--tool-body-leading);
+}
+
+.tool-muted { color: var(--tool-muted); }
+.tool-faint { color: var(--tool-faint); }
+
+.tool-label {
+  color: var(--tool-muted);
+  display: block;
+  font-size: var(--tool-label-size);
+  font-weight: var(--tool-label-weight);
+  line-height: var(--tool-label-leading);
+  letter-spacing: var(--tool-label-tracking);
+  text-transform: none;
+}
+
+.tool-eyebrow {
+  color: var(--tool-accent);
+  display: block;
+  font-size: var(--tool-eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--tool-eyebrow-tracking);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tool-button-primary,
+.tool-button-secondary,
+.tool-chip {
+  font-family: var(--kissd-font-stack);
+  transition: background-color 0.3s var(--kissd-ease), border-color 0.3s var(--kissd-ease), color 0.3s var(--kissd-ease), box-shadow 0.3s var(--kissd-ease);
+}
+
+.tool-button-primary {
+  align-items: center;
+  background: var(--tool-accent);
+  border: 0;
+  border-radius: var(--tool-radius-control);
+  color: var(--tool-paper);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  justify-content: center;
+  min-height: var(--tool-control-height);
+  padding: 0 16px;
+}
+.tool-button-primary:hover:not(:disabled) { background: var(--tool-accent-hover); }
+.tool-button-primary:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.tool-button-secondary,
+.tool-chip {
+  align-items: center;
+  background: var(--tool-panel-2);
+  border: 1px solid var(--tool-line-strong);
+  border-radius: var(--tool-radius-control);
+  color: var(--tool-paper);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 13px;
+}
+.tool-button-secondary:hover,
+.tool-chip:hover { border-color: rgba(250, 73, 0, 0.55); }
+.tool-chip-active,
+.tool-chip[aria-pressed="true"] {
+  background: rgba(250, 73, 0, 0.12);
+  border-color: var(--tool-accent);
+  color: var(--tool-paper);
+}
+
+.tool-input,
+select.tool-input,
+textarea.tool-input {
+  background: var(--tool-bg-deep);
+  border: 1px solid var(--tool-line);
+  border-radius: var(--tool-radius-control);
+  color: var(--tool-ink);
+  font-family: var(--kissd-font-stack);
+  font-size: 14px;
+  height: var(--tool-control-height);
+  min-width: 0;
+  padding: var(--tool-control-padding-y) var(--tool-control-padding-x);
+  transition: background-color 0.15s var(--kissd-ease), border-color 0.15s var(--kissd-ease), box-shadow 0.15s var(--kissd-ease);
+  width: 100%;
+}
+textarea.tool-input { height: auto; line-height: 1.5; min-height: 160px; resize: vertical; }
+select.tool-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23B5ADA8' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+.tool-input:focus {
+  border-color: rgba(250, 73, 0, 0.55);
+  box-shadow: 0 0 0 3px var(--tool-accent-soft);
+  outline: none;
+}
+.tool-input::placeholder { color: var(--tool-faint); }
+.tool-input[type="file"]::file-selector-button {
+  background: var(--tool-panel-2);
+  border: 1px solid var(--tool-line-strong);
+  border-radius: 8px;
+  color: var(--tool-paper);
+  cursor: pointer;
+  font-size: 12px;
+  margin-right: 10px;
+  padding: 6px 11px;
 }

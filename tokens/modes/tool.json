@@ -1,14 +1,68 @@
 {
   "$meta": {
     "name": "tool mode",
-    "use": "Dashboards, internal apps, operator UIs, control surfaces — anywhere function beats flash.",
-    "inherits": "core.json with the overrides below"
+    "use": "Dashboards, internal apps, operator UIs, control surfaces, documentation, and agent-generated workspaces — anywhere function beats flash.",
+    "inherits": "core.json with the enforceable tokens/classes below",
+    "note": "Tool neutrals are derived functional surfaces, not new brand colors. The six-color palette still owns brand expression."
   },
   "overrides": {
     "temperature": "Calm. KISSD should not become a giant orange poster in a tool context.",
-    "accents": "ONE accent color per surface, used sparingly (active states, primary action). Grey/offwhite carry the UI.",
+    "accents": "ONE accent color per surface, used sparingly for active states and primary action. Grey/offwhite carry the UI.",
     "motion": "Micro only (duration.micro, hover transitions). No marquees, no dithering backgrounds, no scroll-triggered reveals.",
-    "type": "Smaller end of the scale: card-title-sm, body, body-sm, caption, eyebrow. Heroes capped at section-title size.",
-    "density": "cardPad base value (24px), gap.cardTight (16px) acceptable."
+    "type": "Sentence case by default. Heroes capped at tool h1 size; uppercase reserved for small eyebrows.",
+    "density": "Card padding 24px, tight grid gap 16px acceptable. Maintain clear control spacing."
+  },
+  "cssVariables": {
+    "bg": "#161513",
+    "bg-deep": "#0e0d0c",
+    "panel": "#1d1c1a",
+    "panel-2": "#232220",
+    "ink": "#F7F4EB",
+    "paper": "#F7F4EB",
+    "muted": "#B5ADA8",
+    "faint": "#8c867f",
+    "line": "rgba(247, 244, 235, 0.10)",
+    "line-strong": "rgba(247, 244, 235, 0.20)",
+    "accent": "#FA4900",
+    "accent-hover": "#ff5b18",
+    "accent-soft": "rgba(250, 73, 0, 0.16)",
+    "radius-card": "14px",
+    "radius-control": "10px",
+    "radius-pill": "9999px",
+    "body-size": "15px",
+    "body-leading": "1.45",
+    "body-weight": "400",
+    "h1-size": "clamp(34px, 4.2vw, 52px)",
+    "h1-leading": "1.08",
+    "h1-weight": "400",
+    "h1-tracking": "-0.018em",
+    "h2-size": "18px",
+    "h2-leading": "1.25",
+    "h2-weight": "500",
+    "h2-tracking": "-0.01em",
+    "label-size": "12px",
+    "label-leading": "1.2",
+    "label-weight": "500",
+    "label-tracking": "0.01em",
+    "eyebrow-size": "11px",
+    "eyebrow-tracking": "0.18em",
+    "control-height": "42px",
+    "control-padding-x": "13px",
+    "control-padding-y": "11px",
+    "card-padding": "24px",
+    "gap-tight": "16px",
+    "gap-card": "24px"
+  },
+  "classes": {
+    "tool-surface": "Root class for calm KISSD tools and operator surfaces.",
+    "tool-card": "Panel/card surface with subdued border and 14px radius.",
+    "tool-heading": "Sentence-case page or major-section heading.",
+    "tool-subheading": "Small section title.",
+    "tool-label": "Readable form/control label; not uppercase.",
+    "tool-eyebrow": "Rare uppercase micro-label.",
+    "tool-button-primary": "Single primary action per view.",
+    "tool-button-secondary": "Secondary action or utility control.",
+    "tool-input": "Shared input/select/textarea styling.",
+    "tool-chip": "Filter/preset selector; add tool-chip-active for selected state."
   }
 }
