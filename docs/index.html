@@ -157,23 +157,31 @@
     punctuation, not paint. Poster mode inverts this with full-bleed color fields.
   </p>
 
-  <h3 class="type-card-title sub">APPROVED PAIRINGS</h3>
+  <h3 class="type-card-title sub">APPROVED BODY / UI PAIRINGS</h3>
   <p class="type-body-sm note">
-    Accessibility is part of the system. Use <strong>body/UI-safe</strong> pairs for normal text.
-    <strong>Display-only</strong> means large brand type, never dense UI copy. On color fields,
-    black is the default text color.
+    Accessibility is part of the system. If the label says <strong>body</strong>, every bit of text in the card uses the actual body-safe foreground. No decorative pale labels. On color fields, body/UI text is <strong>black</strong>. On black, body/UI text is <strong>off-white or grey</strong>.
   </p>
-  <div class="pair-grid token-searchable" data-search="approved pairings contrast body ui display">
-    <div class="pair" style="background:#FA4900"><span style="color:#191919">Aa</span><small>body</small></div>
-    <div class="pair" style="background:#FB6DFD"><span style="color:#191919">Aa</span><small>body</small></div>
-    <div class="pair" style="background:#E1FF1C"><span style="color:#191919">Aa</span><small>body</small></div>
-    <div class="pair" style="background:#B5ADA8"><span style="color:#191919">Aa</span><small>body</small></div>
-    <div class="pair" style="background:#F7F4EB"><span style="color:#191919">Aa</span><small>body</small></div>
-    <div class="pair" style="background:#191919; border:1px solid rgba(181,173,168,.25)"><span style="color:#E1FF1C">Aa</span><small>body</small></div>
-    <div class="pair" style="background:#191919; border:1px solid rgba(181,173,168,.25)"><span style="color:#FB6DFD">Aa</span><small>body</small></div>
-    <div class="pair display-only" style="background:#FA4900"><span style="color:#F7F4EB">Aa</span><small>display only</small></div>
+  <div class="pair-grid token-searchable" data-search="approved pairings contrast body ui">
+    <div class="pair" style="background:#FA4900;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#FB6DFD;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#E1FF1C;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#B5ADA8;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#F7F4EB;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#191919;color:#F7F4EB; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#191919;color:#B5ADA8; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>muted body</small></div>
   </div>
-  <p class="type-caption contrast-note">Contrast guardrail: <code>approvedBody</code> passes 4.5:1; <code>approvedDisplay</code> passes 3:1. Off-white on magenta/grey is poster-only/non-UI and intentionally excluded from these approved grids.</p>
+
+  <h3 class="type-card-title sub">ACCENT TYPE ON DARK</h3>
+  <p class="type-body-sm note">
+    Red, magenta, and lime may sit on black for labels, emphasis, and display moments. They are <strong>not</strong> approved long body-copy colors.
+  </p>
+  <div class="pair-grid compact token-searchable" data-search="approved accent on dark label emphasis display">
+    <div class="pair accent-only" style="background:#191919;color:#FA4900; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>accent</small></div>
+    <div class="pair accent-only" style="background:#191919;color:#FB6DFD; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>accent</small></div>
+    <div class="pair accent-only" style="background:#191919;color:#E1FF1C; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>accent</small></div>
+    <div class="pair display-only" style="background:#FA4900;color:#F7F4EB"><span>Aa</span><small>display only</small></div>
+  </div>
+  <p class="type-caption contrast-note">Contrast guardrail: <code>approvedBody</code> passes 4.5:1 and only contains true body/UI pairs. <code>approvedAccentOnDark</code> is for emphasis on black. <code>approvedDisplay</code> passes 3:1. Off-white on magenta/grey is poster-only/non-UI and intentionally excluded from these approved grids.</p>
 
   <h3 class="type-card-title sub red">FORBIDDEN PAIRINGS</h3>
   <p class="type-body-sm note">All color-on-color type is out — including pairs the 2025 brand book allowed (magenta-on-red, grey-on-lime, etc.). <code>tokens/semantic.json</code> encodes the full list; agents and /brand-check reject these mechanically.</p>

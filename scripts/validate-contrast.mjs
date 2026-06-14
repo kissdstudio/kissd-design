@@ -33,7 +33,13 @@ function checkPairs(name, pairs, threshold) {
 }
 
 checkPairs("approvedBody", semantic.pairings.approvedBody, 4.5);
+checkPairs("approvedAccentOnDark", semantic.pairings.approvedAccentOnDark, 4.5);
 checkPairs("approvedDisplay", semantic.pairings.approvedDisplay, 3.0);
+
+const bodyPairs = new Set((semantic.pairings.approvedBody || []).map(([fg, bg]) => `${fg}/${bg}`));
+for (const accent of ["red", "magenta", "lime"]) {
+  if (bodyPairs.has(`${accent}/black`)) errors.push(`approvedBody must not include ${accent} on black; accent colors on dark are emphasis/display, not body copy`);
+}
 
 for (const [fg, bg] of semantic.pairings.posterOnly || []) {
   const ratio = contrast(fg, bg);

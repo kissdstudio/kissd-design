@@ -26,6 +26,33 @@ if (!css.includes("position: sticky")) errors.push("docs/guide.css should includ
 if (!css.includes(":focus-visible")) errors.push("docs/guide.css should include visible focus states");
 if (!generatedCss.includes(".tool-surface")) errors.push("docs/kissd.css missing generated tool-mode classes");
 
+const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.replace("#", "").slice(i, i + 2), 16) / 255);
+const lin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const luminance = (hex) => {
+  const [r, g, b] = rgb(hex).map(lin);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (fg, bg) => {
+  const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+const bodyPairCards = [...html.matchAll(/<div class="pair" style="([^"]*)">[\s\S]*?<small>(?:muted )?body<\/small><\/div>/g)];
+for (const [, style] of bodyPairCards) {
+  const bg = style.match(/background:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+  const fg = style.match(/color:\s*(#[0-9A-Fa-f]{6})/)?.[1];
+  if (!bg || !fg) {
+    errors.push(`BODY pairing card must declare both background and foreground color on the card: ${style}`);
+    continue;
+  }
+  const ratio = contrast(fg, bg);
+  if (ratio < 4.5) errors.push(`BODY pairing card ${fg} on ${bg} is ${ratio.toFixed(2)}:1, below 4.5:1`);
+}
+const pairSmallRule = css.match(/\.pair small\s*\{([^}]*)\}/)?.[1] || "";
+if (/opacity:\s*0\.[0-9]/.test(pairSmallRule)) {
+  errors.push("docs BODY/label samples must not reduce contrast with opacity");
+}
+
 if (errors.length) {
   console.error(`✕ docs validation failed (${errors.length})`);
   for (const error of errors) console.error(`- ${error}`);

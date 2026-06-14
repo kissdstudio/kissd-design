@@ -14,7 +14,7 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 - Dark backgrounds (`#191919`) are the brand/display default. Tool surfaces may use derived warm-dark neutrals from `tokens/modes/tool.json`.
 - Surface decides type. Brand/display surfaces may use uppercase Helvetica Neue Light. Tool/system surfaces default to sentence case, regular-weight body/control text, and generated `.tool-*` classes.
 - The six brand colors are the expressive palette. Tool-mode panel neutrals are functional surfaces, not new brand colors.
-- Pairing rule: on black, any brand color works as type. On a color background, body/UI text is **black**. Off-white on red is display-only. Off-white on magenta/grey is poster-only/non-UI. Lime backgrounds take black type only. Full lists in `tokens/semantic.json`.
+- Pairing rule: body/UI text over color fields is **black**; body/UI text on black is **off-white or grey**. Red/magenta/lime on black are for labels, emphasis, and display — not long body copy. Off-white on red is display-only. Off-white on magenta/grey is poster-only/non-UI. Lime backgrounds take black type only. Full lists in `tokens/semantic.json`.
 - Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere. Marquee/spin are linear. Tool mode uses micro-motion only.
 - One accent color per section/surface, chosen by meaning, not vibes (`tokens/semantic.json → accentLogic`): **interactive/live → lime** · **people/creators/creative-manifesto → magenta** · **everything else → red** (the default). Lime is earned by interactivity — never passive decoration. Max two accents per composition.
 - Typographer's quotes in all rendered copy (kissd-website auto-converts via `smartQuotes`).

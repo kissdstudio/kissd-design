@@ -11,31 +11,33 @@
   },
 
   "pairings": {
-    "comment": "Foreground-on-background. On black, any brand color works as type. On color backgrounds, body/UI text must be black. Off-white on red is display-only. Off-white on magenta/grey is poster-only/non-UI. All color-on-color type is forbidden.",
-    "rule": "Body/UI text over brand color fields must be black. Display type may use off-white on red only. Never use color-on-color type.",
+    "comment": "Foreground-on-background. Body/UI copy has its own stricter list. Accent colors on black are allowed for labels, emphasis, and display, but not long body copy. On color backgrounds, body/UI text must be black. Off-white on red is display-only. Off-white on magenta/grey is poster-only/non-UI. All color-on-color type is forbidden.",
+    "rule": "Normal body/UI text over brand color fields must be black. Normal body/UI text on black must be off-white or grey. Accent colors on black are emphasis/display, not body copy. Display type may use off-white on red only. Never use color-on-color type.",
     "approvedBody": [
-      ["lime", "black"],
-      ["magenta", "black"],
-      ["red", "black"],
-      ["grey", "black"],
-      ["offwhite", "black"],
-      ["black", "red"],
-      ["black", "magenta"],
-      ["black", "lime"],
-      ["black", "grey"],
-      ["black", "offwhite"]
-    ],
-    "approvedDisplay": [
-      ["lime", "black"],
-      ["magenta", "black"],
-      ["red", "black"],
-      ["grey", "black"],
-      ["offwhite", "black"],
       ["black", "red"],
       ["black", "magenta"],
       ["black", "lime"],
       ["black", "grey"],
       ["black", "offwhite"],
+      ["offwhite", "black"],
+      ["grey", "black"]
+    ],
+    "approvedAccentOnDark": [
+      ["red", "black"],
+      ["magenta", "black"],
+      ["lime", "black"]
+    ],
+    "approvedDisplay": [
+      ["black", "red"],
+      ["black", "magenta"],
+      ["black", "lime"],
+      ["black", "grey"],
+      ["black", "offwhite"],
+      ["offwhite", "black"],
+      ["grey", "black"],
+      ["red", "black"],
+      ["magenta", "black"],
+      ["lime", "black"],
       ["offwhite", "red"]
     ],
     "posterOnly": [
@@ -43,16 +45,16 @@
       ["offwhite", "grey"]
     ],
     "approved": [
-      ["lime", "black"],
-      ["magenta", "black"],
-      ["red", "black"],
-      ["grey", "black"],
-      ["offwhite", "black"],
       ["black", "red"],
       ["black", "magenta"],
       ["black", "lime"],
       ["black", "grey"],
       ["black", "offwhite"],
+      ["offwhite", "black"],
+      ["grey", "black"],
+      ["red", "black"],
+      ["magenta", "black"],
+      ["lime", "black"],
       ["offwhite", "red"]
     ],
     "forbidden": [
@@ -70,7 +72,7 @@
       ["magenta", "grey"],
       ["red", "grey"]
     ],
-    "note": "Use approvedBody for normal text and UI. approvedDisplay adds off-white on red for large display only. posterOnly pairs are brand-expression exceptions, not accessible UI text. Off-white-on-lime stays forbidden."
+    "note": "Use approvedBody for normal text and UI only. approvedAccentOnDark covers accent labels/emphasis on black, not long copy. approvedDisplay adds accent-on-dark and off-white on red for large display. posterOnly pairs are brand-expression exceptions, not accessible UI text. Off-white-on-lime stays forbidden."
   },
 
   "accentLogic": {

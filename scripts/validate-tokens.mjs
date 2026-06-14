@@ -33,7 +33,7 @@ function checkPairList(name, pairs) {
   });
 }
 
-for (const name of ["approved", "approvedBody", "approvedDisplay", "posterOnly", "forbidden"]) {
+for (const name of ["approved", "approvedBody", "approvedAccentOnDark", "approvedDisplay", "posterOnly", "forbidden"]) {
   checkPairList(name, semantic.pairings?.[name]);
 }
 
