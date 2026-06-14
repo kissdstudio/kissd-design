@@ -12,6 +12,7 @@ Recurring KISSD UI patterns. This repo defines the reusable rule; canonical prod
 | **Tool card** | Internal apps/dashboards | [`tool-card.md`](tool-card.md) | generated `.tool-card` in `css/kissd.css` |
 | **Tool form** | Forms, filters, operator inputs | [`tool-form.md`](tool-form.md) | generated `.tool-input` / `.tool-label` |
 | **Stat card** | Numeric proof moment | [`stat-card.md`](stat-card.md) | `src/components/ui/StatCard.tsx` |
+| **Action placement** | Copy buttons, chips, badges, metadata | [`action-placement.md`](action-placement.md) | docs swatches + generated `.tool-*` action rows |
 | **Smart quotes** | CMS/user-authored copy | [`smart-quotes.md`](smart-quotes.md) | `src/lib/typography.ts` |
 
 ## Rule

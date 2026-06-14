@@ -165,5 +165,10 @@
     "body": "Mixed case",
     "companyName": "KISSD uppercase in prose; lowercase kissd for wordmark/domain contexts unless using a verified drawn-logo asset.",
     "quotes": "Typographer's quotes always — straight quotes are auto-converted at render (smartQuotes in kissd-website src/lib/typography.ts)"
+  },
+
+  "layout": {
+    "bodyPairingExamples": "If a specimen/card is labeled body, every visible text element inside it must use the body-safe foreground/background pairing. Do not use pale decorative annotation text inside body-safe cards.",
+    "pillPlacement": "Pill-shaped buttons, chips, and metadata labels do not sit inline with headings, prose, or token text. Place them in card corners, side rails, or dedicated action/meta rows so the pill baseline does not fight adjacent typography."
   }
 }

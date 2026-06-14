@@ -67,6 +67,7 @@ section, .masthead {
 section > * + * { margin-top: 40px; }
 section > .specimen + .specimen { margin-top: 0; }
 section > h3.sub + .note { margin-top: 12px; }
+section > .section-context + .note { margin-top: 12px; }
 
 /* ── Eyebrow row ─────────────────────────────────────────── */
 .eyebrow-row {
@@ -137,7 +138,11 @@ section > h3.sub + .note { margin-top: 12px; }
 .type-section-title { margin-bottom: 40px; }
 h3.sub { margin: 64px 0 12px; }
 h3.sub.red { color: var(--color-kissd-red); }
-h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
+.section-context {
+  display: block;
+  margin-top: -4px;
+  max-width: 640px;
+}
 .note { max-width: 640px; margin-bottom: 24px; }
 
 /* ── Color swatches ──────────────────────────────────────── */
@@ -155,14 +160,22 @@ h3.sub .type-tag-pill { margin-left: 12px; vertical-align: middle; }
   padding: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 8px;
+  justify-content: flex-start;
   position: relative;
 }
 .swatch-name { font-size: 13px; letter-spacing: 0.075em; text-transform: uppercase; font-weight: 400; }
 .swatch-name em { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.03em; opacity: 0.72; text-transform: lowercase; }
-.swatch-hex { font-size: 12px; letter-spacing: 0.05em; }
+.swatch-hex {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  margin-top: auto;
+  padding-right: 64px;
+}
 .copy-token {
-  align-self: flex-start;
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
   border: 1px solid rgba(247, 244, 235, 0.35);
   border-radius: 9999px;
   background: rgba(25, 25, 25, 0.35);

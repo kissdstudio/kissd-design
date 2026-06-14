@@ -10,7 +10,8 @@
 4. **Who changes it.** Anyone proposes via PR. Dylan has final taste authority. Agents never freestyle KISSD from memory when this repo exists.
 5. **Two temperatures.** *Poster mode* performs (campaigns, deck covers, social). *Tool mode* stays calm (dashboards, internal apps, docs, operator surfaces). Without this split, everything KISSD becomes a giant orange poster. See `tokens/modes/`.
 6. **Surface decides type.** Brand/display surfaces may use uppercase light display type. Tool/system surfaces default to sentence case and clearer regular-weight UI text.
-7. **What KISSD never becomes.** AI-SaaS gradient sludge. Brutalist crowding. Light-grey-on-white minimalism. Magenta on lime.
+7. **Actions have zones.** Pill buttons/chips do not sit inline with headings, prose, or token text. Place them in corners, side rails, or dedicated action rows.
+8. **What KISSD never becomes.** AI-SaaS gradient sludge. Brutalist crowding. Light-grey-on-white minimalism. Magenta on lime.
 
 ## Layout
 

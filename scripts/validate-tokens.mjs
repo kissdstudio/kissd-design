@@ -64,6 +64,8 @@ for (const name of requiredToolVars) {
 
 if (!semantic.copy?.headingRules?.toolSystem) fail("semantic.copy.headingRules.toolSystem is required");
 if (!semantic.copy?.companyName?.includes("kissd")) fail("semantic.copy.companyName must mention lowercase kissd wordmark/domain usage");
+if (!semantic.layout?.bodyPairingExamples?.includes("body-safe")) fail("semantic.layout.bodyPairingExamples must preserve the body-safe card rule");
+if (!semantic.layout?.pillPlacement?.includes("inline")) fail("semantic.layout.pillPlacement must prohibit inline pill placement");
 
 if (errors.length) {
   console.error(`✕ token validation failed (${errors.length})`);

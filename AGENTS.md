@@ -15,6 +15,8 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 - Surface decides type. Brand/display surfaces may use uppercase Helvetica Neue Light. Tool/system surfaces default to sentence case, regular-weight body/control text, and generated `.tool-*` classes.
 - The six brand colors are the expressive palette. Tool-mode panel neutrals are functional surfaces, not new brand colors.
 - Pairing rule: body/UI text over color fields is **black**; body/UI text on black is **off-white or grey**. Red/magenta/lime on black are for labels, emphasis, and display — not long body copy. Off-white on red is display-only. Off-white on magenta/grey is poster-only/non-UI. Lime backgrounds take black type only. Full lists in `tokens/semantic.json`.
+- If a card says **body**, every visible text element in that card must use a body-safe foreground/background pair. Do not annotate body-safe examples with low-contrast decorative labels.
+- Pill-shaped controls/labels never sit inline with headings, prose, or token text. Put pills in a corner, side rail, or dedicated action/meta zone so their type is not optically compared against adjacent text.
 - Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere. Marquee/spin are linear. Tool mode uses micro-motion only.
 - One accent color per section/surface, chosen by meaning, not vibes (`tokens/semantic.json → accentLogic`): **interactive/live → lime** · **people/creators/creative-manifesto → magenta** · **everything else → red** (the default). Lime is earned by interactivity — never passive decoration. Max two accents per composition.
 - Typographer's quotes in all rendered copy (kissd-website auto-converts via `smartQuotes`).

@@ -24,6 +24,12 @@ if (!html.includes("data-copy")) errors.push("docs/index.html should expose copy
 if (!html.includes("token-search")) errors.push("docs/index.html should include token search/filter input");
 if (!css.includes("position: sticky")) errors.push("docs/guide.css should include sticky navigation");
 if (!css.includes(":focus-visible")) errors.push("docs/guide.css should include visible focus states");
+if (!/\.copy-token\s*\{[\s\S]*?position:\s*absolute/.test(css)) {
+  errors.push("copy-token controls must be positioned in a card corner/side zone, not inline with swatch text");
+}
+if (html.includes("type-tag-pill")) {
+  errors.push("docs/index.html must not place pill labels inline with headings/prose; use section-context or an action/meta zone");
+}
 if (!generatedCss.includes(".tool-surface")) errors.push("docs/kissd.css missing generated tool-mode classes");
 
 const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.replace("#", "").slice(i, i + 2), 16) / 255);
