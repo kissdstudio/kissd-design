@@ -6,7 +6,7 @@
   <title>KISSD Design — Source of Truth</title>
   <meta name="description" content="The KISSD design system: colors, typography, spacing, motion, icons, and patterns." />
   <meta name="robots" content="noindex" />
-  <!-- kissd.css is GENERATED from tokens/ — don't edit it here. Edit tokens/*.json and run scripts/build.mjs. -->
+  <!-- kissd.css is GENERATED from tokens/ — don’t edit it here. Edit tokens/*.json and run scripts/build.mjs. -->
   <link rel="stylesheet" href="kissd.css" />
   <!-- guide.css styles this guide itself — safe to edit by hand. -->
   <link rel="stylesheet" href="guide.css" />
@@ -32,16 +32,24 @@
     <strong>kissd-design</strong> repo — the website is the reference
     implementation, this page is the human projection.
   </p>
-  <nav class="toc type-nav-link">
-    <a href="#color">01 Color</a>
-    <a href="#type">02 Typography</a>
-    <a href="#spacing">03 Spacing</a>
-    <a href="#motion">04 Motion</a>
-    <a href="#icons">05 Icons</a>
-    <a href="#patterns">06 Patterns</a>
-    <a href="#rules">07 Rules</a>
-  </nav>
+  <div class="guide-tools">
+    <label class="token-search-label" for="token-search">
+      <span class="type-caption">Search tokens and patterns</span>
+      <input id="token-search" class="token-search" type="search" placeholder="Try color, tool, motion, button..." autocomplete="off" />
+    </label>
+    <p class="type-body-sm note">Use this like a working reference: search, copy tokens, then build from generated CSS instead of memory.</p>
+  </div>
 </header>
+
+<nav class="toc sticky-toc type-nav-link" aria-label="Design guide sections">
+  <a href="#color">01 Color</a>
+  <a href="#type">02 Typography</a>
+  <a href="#spacing">03 Spacing</a>
+  <a href="#motion">04 Motion</a>
+  <a href="#icons">05 Icons</a>
+  <a href="#patterns">06 Patterns</a>
+  <a href="#rules">07 Rules</a>
+</nav>
 
 <!-- ============================================================
      01 COLOR
@@ -52,32 +60,38 @@
     <span class="rule"></span>
     <span class="type-eyebrow dim">01</span>
   </div>
-  <h2 class="type-section-title">SIX COLORS.<br />THAT'S THE WHOLE PALETTE.</h2>
+  <h2 class="type-section-title">SIX COLORS.<br />THAT’S THE WHOLE PALETTE.</h2>
 
   <div class="swatch-grid">
-    <div class="swatch" style="background:#191919; border:1px solid rgba(181,173,168,.25)">
+    <div class="swatch token-searchable" data-search="black #191919" style="background:#191919; border:1px solid rgba(181,173,168,.25)">
       <span class="swatch-name" style="color:#F7F4EB">Black</span>
       <span class="swatch-hex" style="color:#B5ADA8">#191919</span>
+      <button class="copy-token" type="button" data-copy="#191919" aria-label="Copy black hex">Copy</button>
     </div>
-    <div class="swatch" style="background:#FA4900">
-      <span class="swatch-name" style="color:#191919">Red KISSD</span>
+    <div class="swatch token-searchable" data-search="red orange kissd #FA4900" style="background:#FA4900">
+      <span class="swatch-name" style="color:#191919">Red KISSD <em>orange</em></span>
       <span class="swatch-hex" style="color:#191919">#FA4900</span>
+      <button class="copy-token dark" type="button" data-copy="#FA4900" aria-label="Copy red KISSD hex">Copy</button>
     </div>
-    <div class="swatch" style="background:#FB6DFD">
-      <span class="swatch-name" style="color:#191919">Magenta</span>
+    <div class="swatch token-searchable" data-search="magenta pink #FB6DFD" style="background:#FB6DFD">
+      <span class="swatch-name" style="color:#191919">Magenta <em>pink</em></span>
       <span class="swatch-hex" style="color:#191919">#FB6DFD</span>
+      <button class="copy-token dark" type="button" data-copy="#FB6DFD" aria-label="Copy magenta hex">Copy</button>
     </div>
-    <div class="swatch" style="background:#E1FF1C">
-      <span class="swatch-name" style="color:#191919">Lime</span>
+    <div class="swatch token-searchable" data-search="lime acid #E1FF1C" style="background:#E1FF1C">
+      <span class="swatch-name" style="color:#191919">Lime <em>acid</em></span>
       <span class="swatch-hex" style="color:#191919">#E1FF1C</span>
+      <button class="copy-token dark" type="button" data-copy="#E1FF1C" aria-label="Copy lime hex">Copy</button>
     </div>
-    <div class="swatch" style="background:#F7F4EB">
+    <div class="swatch token-searchable" data-search="off white offwhite #F7F4EB" style="background:#F7F4EB">
       <span class="swatch-name" style="color:#191919">Off White</span>
       <span class="swatch-hex" style="color:#191919">#F7F4EB</span>
+      <button class="copy-token dark" type="button" data-copy="#F7F4EB" aria-label="Copy off white hex">Copy</button>
     </div>
-    <div class="swatch" style="background:#B5ADA8">
+    <div class="swatch token-searchable" data-search="grey gray #B5ADA8" style="background:#B5ADA8">
       <span class="swatch-name" style="color:#191919">Grey</span>
       <span class="swatch-hex" style="color:#191919">#B5ADA8</span>
+      <button class="copy-token dark" type="button" data-copy="#B5ADA8" aria-label="Copy grey hex">Copy</button>
     </div>
   </div>
 
@@ -91,8 +105,8 @@
   <div class="accent-grid">
     <div class="accent-card" style="border-top: 3px solid #FA4900">
       <span class="type-card-title" style="color:#FA4900">RED</span>
-      <span class="type-eyebrow" style="color:#B5ADA8">The Brand's Voice</span>
-      <p class="type-body-sm">It's the wordmark color — when KISSD itself speaks, it speaks in red. Identity, structure, wayfinding.</p>
+      <span class="type-eyebrow" style="color:#B5ADA8">The Brand’s Voice</span>
+      <p class="type-body-sm">It’s the wordmark color — when KISSD itself speaks, it speaks in red. Identity, structure, wayfinding.</p>
       <ul class="type-body-sm accent-list">
         <li>Eyebrows &amp; labels (sitewide default)</li>
         <li>Index numbers &amp; accent rules</li>
@@ -130,7 +144,7 @@
         <li>Culture &amp; social stats (TikTok)</li>
       </ul>
       <ul class="type-body-sm accent-list never">
-        <li>Interactive states (lime's job)</li>
+        <li>Interactive states (lime’s job)</li>
         <li>Structural labels off people surfaces</li>
         <li>Errors/alerts — KISSD has no error color</li>
       </ul>
@@ -143,23 +157,31 @@
     punctuation, not paint. Poster mode inverts this with full-bleed color fields.
   </p>
 
-  <h3 class="type-card-title sub">APPROVED PAIRINGS</h3>
+  <h3 class="type-card-title sub">APPROVED BODY / UI PAIRINGS</h3>
   <p class="type-body-sm note">
-    Two rules cover everything: on <strong>black</strong>, any brand color works as type.
-    On a <strong>color background</strong>, type is <strong>black or off-white only</strong> —
-    never color-on-color. (Exception: lime backgrounds take black type only — off-white
-    on lime is illegible.)
+    Accessibility is part of the system. If the label says <strong>body</strong>, every bit of text in the card uses the actual body-safe foreground. No decorative pale labels. On color fields, body/UI text is <strong>black</strong>. On black, body/UI text is <strong>off-white or grey</strong>.
   </p>
-  <div class="pair-grid">
-    <div class="pair" style="background:#FA4900"><span style="color:#191919">Aa</span></div>
-    <div class="pair" style="background:#FA4900"><span style="color:#F7F4EB">Aa</span></div>
-    <div class="pair" style="background:#FB6DFD"><span style="color:#191919">Aa</span></div>
-    <div class="pair" style="background:#FB6DFD"><span style="color:#F7F4EB">Aa</span></div>
-    <div class="pair" style="background:#E1FF1C"><span style="color:#191919">Aa</span></div>
-    <div class="pair" style="background:#B5ADA8"><span style="color:#191919">Aa</span></div>
-    <div class="pair" style="background:#B5ADA8"><span style="color:#F7F4EB">Aa</span></div>
-    <div class="pair" style="background:#191919; border:1px solid rgba(181,173,168,.25)"><span style="color:#E1FF1C">Aa</span></div>
+  <div class="pair-grid token-searchable" data-search="approved pairings contrast body ui">
+    <div class="pair" style="background:#FA4900;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#FB6DFD;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#E1FF1C;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#B5ADA8;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#F7F4EB;color:#191919"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#191919;color:#F7F4EB; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>body</small></div>
+    <div class="pair" style="background:#191919;color:#B5ADA8; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>muted body</small></div>
   </div>
+
+  <h3 class="type-card-title sub">ACCENT TYPE ON DARK</h3>
+  <p class="type-body-sm note">
+    Red, magenta, and lime may sit on black for labels, emphasis, and display moments. They are <strong>not</strong> approved long body-copy colors.
+  </p>
+  <div class="pair-grid compact token-searchable" data-search="approved accent on dark label emphasis display">
+    <div class="pair accent-only" style="background:#191919;color:#FA4900; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>accent</small></div>
+    <div class="pair accent-only" style="background:#191919;color:#FB6DFD; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>accent</small></div>
+    <div class="pair accent-only" style="background:#191919;color:#E1FF1C; border:1px solid rgba(181,173,168,.25)"><span>Aa</span><small>accent</small></div>
+    <div class="pair display-only" style="background:#FA4900;color:#F7F4EB"><span>Aa</span><small>display only</small></div>
+  </div>
+  <p class="type-caption contrast-note">Contrast guardrail: <code>approvedBody</code> passes 4.5:1 and only contains true body/UI pairs. <code>approvedAccentOnDark</code> is for emphasis on black. <code>approvedDisplay</code> passes 3:1. Off-white on magenta/grey is poster-only/non-UI and intentionally excluded from these approved grids.</p>
 
   <h3 class="type-card-title sub red">FORBIDDEN PAIRINGS</h3>
   <p class="type-body-sm note">All color-on-color type is out — including pairs the 2025 brand book allowed (magenta-on-red, grey-on-lime, etc.). <code>tokens/semantic.json</code> encodes the full list; agents and /brand-check reject these mechanically.</p>
@@ -174,7 +196,8 @@
     <div class="pair banned" style="background:#FB6DFD"><span style="color:#B5ADA8">Aa</span></div>
   </div>
 
-  <h3 class="type-card-title sub">ALPHA SCALE <span class="type-tag-pill">web only</span></h3>
+  <h3 class="type-card-title sub">ALPHA SCALE</h3>
+  <p class="type-caption section-context">Web only</p>
   <p class="type-body-sm note">Brand colors may be tinted on the web at these steps only: 10 · 15 · 20 · 40 · 60 · 80 · 90. Hairlines are grey/15. Poster mode uses solid color, no tints.</p>
   <div class="alpha-row">
     <div class="alpha" style="background:rgba(250,73,0,.10)">10</div>
@@ -196,21 +219,20 @@
     <span class="rule"></span>
     <span class="type-eyebrow dim">02</span>
   </div>
-  <h2 class="type-section-title">HELVETICA NEUE.<br />MOSTLY LIGHT. ALWAYS LOUD.</h2>
+  <h2 class="type-section-title">HELVETICA NEUE.<br />LIGHT DISPLAY. CLEAR HIERARCHY.</h2>
   <p class="type-intro" style="max-width:680px">
-    UPPERCASE headings, mixed-case body. Light (300) everywhere except:
-    small UI text uses Regular (400) for legibility, and <strong>body-size text on a
-    solid color background always uses Regular</strong> — Light strokes disappear
-    against saturated color. Bold is rare and only for large-headline emphasis. <strong>These values follow the live website</strong> —
-    where the 2025 brand book disagreed (line-height 0.7), the site won; the book's
-    tighter leading survives only in poster mode.
+    Surface decides type. Brand/display surfaces can use uppercase Light (300) at scale.
+    Tool surfaces, docs, dashboards, and agent-generated workspaces default to sentence case,
+    clearer Regular (400) UI text, and the generated <code>.tool-*</code> classes.
+    <strong>Body-size text on solid color backgrounds always uses Regular</strong> — Light strokes disappear
+    against saturated color. The website type scale remains canon for brand/display web surfaces.
   </p>
 
   <!-- Each specimen renders with the real .type-* class from kissd.css,
        so this page can never drift from the tokens. -->
   <div class="specimen">
     <div class="spec-meta type-caption">type-hero · 48/120px · 300 · lh 0.85 · ls 0.01em</div>
-    <div class="type-hero">MAKE NOISE</div>
+    <div class="type-hero">DISPLAY HEADLINE</div>
   </div>
   <div class="specimen">
     <div class="spec-meta type-caption">type-section-title · 30/60px · 300 · lh 1 · ls 0.015em</div>
@@ -238,7 +260,7 @@
   </div>
   <div class="specimen">
     <div class="spec-meta type-caption">type-body · 16/17px · 300 · lh 1.6</div>
-    <div class="type-body" style="max-width:640px">We're not for every brand. We're for the ones that are tired of safe, slow, and forgettable. If that sounds like you, we should probably talk.</div>
+    <div class="type-body" style="max-width:640px">We’re not for every brand. We’re for the ones that are tired of safe, slow, and forgettable. If that sounds like you, we should probably talk.</div>
   </div>
   <div class="specimen">
     <div class="spec-meta type-caption">type-caption · 12/14px · 300 · ls 0.075em · grey</div>
@@ -354,7 +376,7 @@
     <span class="rule"></span>
     <span class="type-eyebrow dim">06</span>
   </div>
-  <h2 class="type-section-title">DON'T REINVENT THESE</h2>
+  <h2 class="type-section-title">USE THESE<br />PATTERNS FIRST</h2>
   <div class="pattern-grid">
     <div class="pattern-card"><span class="type-card-title-sm">EYEBROW ROW</span><p class="type-body-sm">LABEL — rule — 01. Accent color, hairline rule at /40, numbered index.</p></div>
     <div class="pattern-card"><span class="type-card-title-sm">EDITORIAL SPINE</span><p class="type-body-sm">One left edge anchors eyebrow → headline → rule → deck → divider. No floating columns.</p></div>
@@ -363,7 +385,7 @@
     <div class="pattern-card"><span class="type-card-title-sm">LOGO MARQUEE</span><p class="type-body-sm">Duplicated list, 38s linear loop, edge fades, equal slots + per-logo optical scale.</p></div>
     <div class="pattern-card"><span class="type-card-title-sm">DITHERING BG</span><p class="type-body-sm">Animated Bayer-dither canvas behind feature sections. Poster energy only.</p></div>
     <div class="pattern-card"><span class="type-card-title-sm">STAT CARD</span><p class="type-body-sm">Spring count-up 1.4s, underline draws at 1.2s, grey eyebrow label.</p></div>
-    <div class="pattern-card"><span class="type-card-title-sm">SMART QUOTES</span><p class="type-body-sm">All CMS copy auto-converts straight quotes to typographer's marks at render.</p></div>
+    <div class="pattern-card"><span class="type-card-title-sm">SMART QUOTES</span><p class="type-body-sm">All CMS copy auto-converts straight quotes to typographer’s marks at render.</p></div>
   </div>
   <p class="type-body-sm note">Canonical implementations linked in <code>patterns/README.md</code>.</p>
 </section>
@@ -383,25 +405,42 @@
       <span class="type-eyebrow" style="color:#191919">Poster Mode</span>
       <p class="type-body" style="color:#191919">Campaigns, decks, social. Full volume: solid color fields, giant type (leading may tighten to 0.7), icons as heroes. No alpha tints.</p>
     </div>
-    <div class="mode-card tool-card">
+    <div class="mode-card tool-mode-card">
       <span class="type-eyebrow" style="color:#B5ADA8">Tool Mode</span>
       <p class="type-body">Dashboards &amp; internal apps. Calm: grey/offwhite carry the UI, one accent max, micro-motion only. KISSD without the megaphone.</p>
     </div>
   </div>
 
-  <h3 class="type-card-title sub">ALWAYS / NEVER</h3>
+  <div class="tool-surface tool-preview token-searchable" data-search="tool mode tool-card tool-input tool-button sentence case">
+    <div class="tool-card">
+      <span class="tool-eyebrow">Tool mode preview</span>
+      <h3 class="tool-heading">Generate campaign copy, then compare it clearly</h3>
+      <p class="tool-body tool-muted">This uses generated <code>.tool-*</code> classes: sentence case, warm panels, one orange accent, readable form controls.</p>
+      <label class="tool-label" for="tool-preview-input">Brief</label>
+      <input id="tool-preview-input" class="tool-input" value="Launch copy for a social-first creative system" />
+      <div class="tool-preview-actions">
+        <button class="tool-button-primary" type="button">Generate</button>
+        <button class="tool-button-secondary" type="button">Save preset</button>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="type-card-title sub">USE / AVOID</h3>
   <div class="rules-grid">
     <ul class="type-body rules-list">
       <li>Dark backgrounds by default</li>
-      <li>UPPERCASE headings, mixed-case body</li>
+      <li>Surface decides type: uppercase for display, sentence case for tools</li>
       <li>One accent color per section</li>
-      <li>The kissd ease on every transition</li>
-      <li>"KISSD" in prose, "kssd" as the wordmark</li>
-      <li>Typographer's quotes, always</li>
+      <li>If a card says body, every visible text element must be body-safe</li>
+      <li>Pill controls live in corners, side rails, or action rows — never inline</li>
+      <li>"KISSD" in prose, "kissd" for wordmark/domain contexts</li>
+      <li>Curly apostrophes: use THAT’S / U+2019, not ASCII or prime marks</li>
     </ul>
     <ul class="type-body rules-list never">
       <li>New colors or gradients</li>
       <li>Forbidden pairings (see 01)</li>
+      <li>Pale decorative labels inside body-safe cards</li>
+      <li>Inline pill buttons or tags in heading/prose text</li>
       <li>AI-SaaS gradient sludge</li>
       <li>Brutalist crowding / tight tracking</li>
       <li>Line-height 0.7 on the web</li>
@@ -414,6 +453,31 @@
   <span class="type-caption">KISSD Design · generated from <a href="https://github.com/kissdstudio/kissd-design">kissdstudio/kissd-design</a></span>
   <span class="type-caption">Edit docs/index.html → push → auto-deploys</span>
 </footer>
+
+<script>
+  const searchInput = document.querySelector('#token-search');
+  const searchable = [...document.querySelectorAll('.token-searchable, .specimen, .pattern-card, .token-table tr')];
+  searchInput?.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    searchable.forEach((node) => {
+      const haystack = `${node.textContent || ''} ${node.dataset.search || ''}`.toLowerCase();
+      node.hidden = query && !haystack.includes(query);
+    });
+  });
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-copy]');
+    if (!button) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      const old = button.textContent;
+      button.textContent = 'Copied';
+      window.setTimeout(() => { button.textContent = old; }, 900);
+    } catch {
+      button.textContent = 'Copy failed';
+    }
+  });
+</script>
 
 </body>
 </html>

@@ -1,0 +1,37 @@
+{
+  "name": "@kissd/design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Machine-readable KISSD design system tokens, CSS utilities, Tailwind preset, and pattern specs.",
+  "type": "module",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "css/",
+    "docs/",
+    "patterns/",
+    "scripts/",
+    "tailwind/",
+    "tokens/"
+  ],
+  "exports": {
+    "./css": "./css/kissd.css",
+    "./tailwind": "./tailwind/preset.ts",
+    "./tokens/core": "./tokens/core.json",
+    "./tokens/semantic": "./tokens/semantic.json",
+    "./tokens/modes/poster": "./tokens/modes/poster.json",
+    "./tokens/modes/tool": "./tokens/modes/tool.json",
+    "./patterns": "./patterns/README.md"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate:tokens": "node scripts/validate-tokens.mjs",
+    "validate:contrast": "node scripts/validate-contrast.mjs",
+    "validate:docs": "node scripts/validate-docs.mjs",
+    "validate:generated": "node scripts/validate-generated.mjs",
+    "validate": "npm run validate:tokens && npm run validate:contrast && npm run validate:docs && npm run validate:generated"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
