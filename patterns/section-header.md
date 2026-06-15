@@ -31,8 +31,8 @@ A page section needs a repeatable intro block: eyebrow, title, optional deck, op
 - Exactly one semantic heading level per section.
 - Keep optional action links keyboard-focusable with visible focus states.
 
-## Do / don't
+## Do / don’t
 
-- Do make the section title explain the section's job.
-- Don't use vague manifesto copy in tool or docs surfaces.
-- Don't stack multiple competing accent lines in the header.
+- Do make the section title explain the section’s job.
+- Don’t use vague manifesto copy in tool or docs surfaces.
+- Don’t stack multiple competing accent lines in the header.

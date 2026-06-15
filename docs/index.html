@@ -6,7 +6,7 @@
   <title>KISSD Design — Source of Truth</title>
   <meta name="description" content="The KISSD design system: colors, typography, spacing, motion, icons, and patterns." />
   <meta name="robots" content="noindex" />
-  <!-- kissd.css is GENERATED from tokens/ — don't edit it here. Edit tokens/*.json and run scripts/build.mjs. -->
+  <!-- kissd.css is GENERATED from tokens/ — don’t edit it here. Edit tokens/*.json and run scripts/build.mjs. -->
   <link rel="stylesheet" href="kissd.css" />
   <!-- guide.css styles this guide itself — safe to edit by hand. -->
   <link rel="stylesheet" href="guide.css" />
@@ -60,7 +60,7 @@
     <span class="rule"></span>
     <span class="type-eyebrow dim">01</span>
   </div>
-  <h2 class="type-section-title">SIX COLORS.<br />THAT'S THE WHOLE PALETTE.</h2>
+  <h2 class="type-section-title">SIX COLORS.<br />THAT’S THE WHOLE PALETTE.</h2>
 
   <div class="swatch-grid">
     <div class="swatch token-searchable" data-search="black #191919" style="background:#191919; border:1px solid rgba(181,173,168,.25)">
@@ -105,8 +105,8 @@
   <div class="accent-grid">
     <div class="accent-card" style="border-top: 3px solid #FA4900">
       <span class="type-card-title" style="color:#FA4900">RED</span>
-      <span class="type-eyebrow" style="color:#B5ADA8">The Brand's Voice</span>
-      <p class="type-body-sm">It's the wordmark color — when KISSD itself speaks, it speaks in red. Identity, structure, wayfinding.</p>
+      <span class="type-eyebrow" style="color:#B5ADA8">The Brand’s Voice</span>
+      <p class="type-body-sm">It’s the wordmark color — when KISSD itself speaks, it speaks in red. Identity, structure, wayfinding.</p>
       <ul class="type-body-sm accent-list">
         <li>Eyebrows &amp; labels (sitewide default)</li>
         <li>Index numbers &amp; accent rules</li>
@@ -144,7 +144,7 @@
         <li>Culture &amp; social stats (TikTok)</li>
       </ul>
       <ul class="type-body-sm accent-list never">
-        <li>Interactive states (lime's job)</li>
+        <li>Interactive states (lime’s job)</li>
         <li>Structural labels off people surfaces</li>
         <li>Errors/alerts — KISSD has no error color</li>
       </ul>
@@ -260,7 +260,7 @@
   </div>
   <div class="specimen">
     <div class="spec-meta type-caption">type-body · 16/17px · 300 · lh 1.6</div>
-    <div class="type-body" style="max-width:640px">We're not for every brand. We're for the ones that are tired of safe, slow, and forgettable. If that sounds like you, we should probably talk.</div>
+    <div class="type-body" style="max-width:640px">We’re not for every brand. We’re for the ones that are tired of safe, slow, and forgettable. If that sounds like you, we should probably talk.</div>
   </div>
   <div class="specimen">
     <div class="spec-meta type-caption">type-caption · 12/14px · 300 · ls 0.075em · grey</div>
@@ -385,7 +385,7 @@
     <div class="pattern-card"><span class="type-card-title-sm">LOGO MARQUEE</span><p class="type-body-sm">Duplicated list, 38s linear loop, edge fades, equal slots + per-logo optical scale.</p></div>
     <div class="pattern-card"><span class="type-card-title-sm">DITHERING BG</span><p class="type-body-sm">Animated Bayer-dither canvas behind feature sections. Poster energy only.</p></div>
     <div class="pattern-card"><span class="type-card-title-sm">STAT CARD</span><p class="type-body-sm">Spring count-up 1.4s, underline draws at 1.2s, grey eyebrow label.</p></div>
-    <div class="pattern-card"><span class="type-card-title-sm">SMART QUOTES</span><p class="type-body-sm">All CMS copy auto-converts straight quotes to typographer's marks at render.</p></div>
+    <div class="pattern-card"><span class="type-card-title-sm">SMART QUOTES</span><p class="type-body-sm">All CMS copy auto-converts straight quotes to typographer’s marks at render.</p></div>
   </div>
   <p class="type-body-sm note">Canonical implementations linked in <code>patterns/README.md</code>.</p>
 </section>
@@ -434,7 +434,7 @@
       <li>If a card says body, every visible text element must be body-safe</li>
       <li>Pill controls live in corners, side rails, or action rows — never inline</li>
       <li>"KISSD" in prose, "kissd" for wordmark/domain contexts</li>
-      <li>Typographer's quotes, always</li>
+      <li>Curly apostrophes: use THAT’S (`U+2019`), not ASCII or prime marks</li>
     </ul>
     <ul class="type-body rules-list never">
       <li>New colors or gradients</li>

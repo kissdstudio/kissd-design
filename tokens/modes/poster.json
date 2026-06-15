@@ -8,7 +8,7 @@
     "color": "Solid brand colors only. No alpha tints, no opacity-modified text.",
     "displayLeading": {
       "value": 0.7,
-      "comment": "The brand book's H1/H2 line-height. Optional, poster-only — never on the web. Use for giant single-thought headlines (deck covers, posters)."
+      "comment": "The brand book’s H1/H2 line-height. Optional, poster-only — never on the web. Use for giant single-thought headlines (deck covers, posters)."
     },
     "bodyLeading": {
       "value": 1.0,

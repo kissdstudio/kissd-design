@@ -32,9 +32,9 @@ A section needs a compact label, orientation rule, and optional index.
 - The rule is decorative: `aria-hidden="true"`.
 - The index is orientation only; do not rely on it as the only heading.
 
-## Do / don't
+## Do / don’t
 
 - Do keep it one line when possible.
 - Do use the section accent with restraint.
-- Don't make the index compete with the heading.
-- Don't use lime unless the row indicates live/interactive state.
+- Don’t make the index compete with the heading.
+- Don’t use lime unless the row indicates live/interactive state.

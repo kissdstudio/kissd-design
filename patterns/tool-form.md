@@ -33,8 +33,8 @@ A KISSD tool needs inputs, selects, textareas, file uploads, chips, or action bu
 - Focus state uses orange border + soft ring.
 - Disabled controls keep text legible and cursor explicit.
 
-## Don't
+## Don’t
 
-- Don't use cryptic labels.
-- Don't leave native file inputs visually raw.
-- Don't hide the selected chip state in color alone; use `aria-pressed` where applicable.
+- Don’t use cryptic labels.
+- Don’t leave native file inputs visually raw.
+- Don’t hide the selected chip state in color alone; use `aria-pressed` where applicable.

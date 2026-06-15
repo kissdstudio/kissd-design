@@ -27,7 +27,7 @@ A brand/display CTA needs a distinctive KISSD motion signature.
 - Keep contrast body-safe: black text on lime fill if the label sits on the fill.
 - Respect `prefers-reduced-motion`; fall back to instant fill or border change.
 
-## Don't
+## Don’t
 
-- Don't use lime for passive decoration.
-- Don't use this as the default control style in tools; use `.tool-button-primary`.
+- Don’t use lime for passive decoration.
+- Don’t use this as the default control style in tools; use `.tool-button-primary`.

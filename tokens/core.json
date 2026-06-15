@@ -3,7 +3,7 @@
     "name": "kissd-design core tokens",
     "version": "1.0.0",
     "source": "Extracted from kissd-website (canon for type, per Dylan 2026-06-12) and KISSD_BRANDBOOK_V1 (canon for color, icons, pairings).",
-    "note": "Type values follow the live website over the brand book. The book's H1/H2 line-height 0.7 and body 1.0 survive only as poster-mode options (see modes/poster.json)."
+    "note": "Type values follow the live website over the brand book. The book’s H1/H2 line-height 0.7 and body 1.0 survive only as poster-mode options (see modes/poster.json)."
   },
 
   "color": {

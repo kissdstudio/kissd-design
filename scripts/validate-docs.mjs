@@ -32,6 +32,21 @@ if (html.includes("type-tag-pill")) {
 }
 if (!generatedCss.includes(".tool-surface")) errors.push("docs/kissd.css missing generated tool-mode classes");
 
+const badApostrophePattern = /[A-Za-z](?:'|′|´|`)[A-Za-z]/;
+const textOnlyHtml = html
+  .replace(/<!--[\s\S]*?-->/g, "")
+  .replace(/<script[\s\S]*?<\/script>/gi, "")
+  .replace(/<style[\s\S]*?<\/style>/gi, "")
+  .replace(/<code[\s\S]*?<\/code>/gi, "");
+for (const match of textOnlyHtml.matchAll(/>([^<>]+)</g)) {
+  const text = match[1].replace(/\s+/g, " ").trim();
+  if (!text) continue;
+  const bad = text.match(badApostrophePattern)?.[0];
+  if (bad || /&apos;/.test(text)) {
+    errors.push(`Rendered docs text uses a straight/prime apostrophe near "${bad || "&apos;"}"; use curly U+2019 (’) instead: ${text}`);
+  }
+}
+
 const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.replace("#", "").slice(i, i + 2), 16) / 255);
 const lin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 const luminance = (hex) => {

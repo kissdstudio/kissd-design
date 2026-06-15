@@ -6,7 +6,7 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 
 1. `tokens/core.json` — brand/display colors, type scale, spacing, radii, motion, icons. Type values are canon for kissd-website-style brand surfaces.
 2. `tokens/semantic.json` — color roles, **approved/forbidden pairings** (machine-checkable: never emit a forbidden foreground/background pair), copy rules.
-3. `tokens/modes/poster.json` or `tokens/modes/tool.json` — pick the temperature for the surface you're building. Marketing/campaign/deck cover → poster. Dashboard/internal/docs/operator UI → tool. Website-like brand pages → core defaults.
+3. `tokens/modes/poster.json` or `tokens/modes/tool.json` — pick the temperature for the surface you’re building. Marketing/campaign/deck cover → poster. Dashboard/internal/docs/operator UI → tool. Website-like brand pages → core defaults.
 4. `patterns/*.md` — before inventing a UI pattern, check whether one exists. Each pattern describes anatomy, tokens, states, accessibility, and canonical code references.
 
 ## Hard rules
@@ -19,7 +19,7 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 - Pill-shaped controls/labels never sit inline with headings, prose, or token text. Put pills in a corner, side rail, or dedicated action/meta zone so their type is not optically compared against adjacent text.
 - Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere. Marquee/spin are linear. Tool mode uses micro-motion only.
 - One accent color per section/surface, chosen by meaning, not vibes (`tokens/semantic.json → accentLogic`): **interactive/live → lime** · **people/creators/creative-manifesto → magenta** · **everything else → red** (the default). Lime is earned by interactivity — never passive decoration. Max two accents per composition.
-- Typographer's quotes in all rendered copy (kissd-website auto-converts via `smartQuotes`).
+- Typographer’s quotes in all rendered copy. Word apostrophes use `’` / `U+2019`, not straight ASCII `'` or prime `′` marks. kissd-website auto-converts via `smartQuotes`, but human-facing docs/tokens should use the correct mark directly.
 - "KISSD" uppercase in prose; lowercase "kissd" for wordmark/domain contexts unless a verified drawn-logo asset says otherwise.
 
 ## Building UI
@@ -34,4 +34,4 @@ If you must inline a value (e.g. in a non-Tailwind context), copy it from `token
 
 ## Changing the system
 
-Propose changes by PR to this repo: edit `tokens/*.json`, run `npm run build`, run `npm run validate`, include a visual example. Dylan reviews. Never change generated files directly, and never change kissd-website's type block without changing the tokens here to match.
+Propose changes by PR to this repo: edit `tokens/*.json`, run `npm run build`, run `npm run validate`, include a visual example. Dylan reviews. Never change generated files directly, and never change kissd-website’s type block without changing the tokens here to match.

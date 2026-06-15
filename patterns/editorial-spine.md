@@ -23,8 +23,8 @@ Eyebrow → headline → accent rule → deck paragraph → labeled divider → 
 - Keep one dominant accent per section.
 - Use proof/artifacts instead of abstract claims.
 
-## Don't
+## Don’t
 
-- Don't float unrelated right columns just to fill space.
-- Don't center-safe every block; controlled crop/off-grid details are allowed on brand surfaces.
-- Don't use this pattern for dense tools or admin workflows; use tool cards/forms instead.
+- Don’t float unrelated right columns just to fill space.
+- Don’t center-safe every block; controlled crop/off-grid details are allowed on brand surfaces.
+- Don’t use this pattern for dense tools or admin workflows; use tool cards/forms instead.

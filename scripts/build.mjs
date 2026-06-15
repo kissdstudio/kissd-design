@@ -78,7 +78,7 @@ for (const [name, s] of Object.entries(styles)) {
 }
 css += `}\n\n`;
 
-// Variants override the parent's variables. Use with the parent class, e.g. class="type-hero type-hero-page".
+// Variants override the parent’s variables. Use with the parent class, e.g. class="type-hero type-hero-page".
 for (const [name, v] of Object.entries(core.type.variants)) {
   const parent = v.of;
   css += `.type-${name} {\n`;

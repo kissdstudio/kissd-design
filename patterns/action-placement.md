@@ -23,7 +23,7 @@ Pills are controls or metadata zones, not inline punctuation. They must not sit 
 <p>#FA4900 <button class="pill">Copy</button></p>
 ```
 
-Both create sloppy optical alignment: the pill's text baseline, padding, and border compete with adjacent typography.
+Both create sloppy optical alignment: the pill’s text baseline, padding, and border compete with adjacent typography.
 
 ## Do
 

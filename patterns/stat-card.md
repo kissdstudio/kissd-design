@@ -29,8 +29,8 @@ A number proves scale, traction, or impact and deserves a visual moment.
 - Animated count-up must render the final number in text.
 - Respect reduced motion by skipping the count animation.
 
-## Don't
+## Don’t
 
-- Don't use fake precision.
-- Don't make every number neon.
-- Don't put body-size stat context on low-contrast accent fields.
+- Don’t use fake precision.
+- Don’t make every number neon.
+- Don’t put body-size stat context on low-contrast accent fields.

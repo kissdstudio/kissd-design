@@ -29,8 +29,8 @@ A dashboard, internal app, operator UI, docs panel, or agent-generated workspace
 - Rounded 14px cards, subtle line, warm dark panel.
 - Empty states explain the workflow, not a vibe.
 
-## Don't
+## Don’t
 
-- Don't use poster-sized uppercase type.
-- Don't mix orange, pink, and lime in one working view.
-- Don't place dense body copy on accent fields.
+- Don’t use poster-sized uppercase type.
+- Don’t mix orange, pink, and lime in one working view.
+- Don’t place dense body copy on accent fields.

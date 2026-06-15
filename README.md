@@ -4,8 +4,8 @@
 
 ## The Constitution
 
-1. **What is canonical.** The token files in `tokens/` and the rules in this repo. The live website ([kissdstudio/kissd-website](https://github.com/kissdstudio/kissd-website)) is the reference implementation — when this repo and the site disagree, that's a bug in one of them, and Dylan decides which.
-2. **Type follows the website.** Where the 2025 brand book PDF and the site diverged on typography (line-heights, weights, tracking), the site won (decision: Dylan, June 2026). The book's tighter poster values survive only in `tokens/modes/poster.json`.
+1. **What is canonical.** The token files in `tokens/` and the rules in this repo. The live website ([kissdstudio/kissd-website](https://github.com/kissdstudio/kissd-website)) is the reference implementation — when this repo and the site disagree, that’s a bug in one of them, and Dylan decides which.
+2. **Type follows the website.** Where the 2025 brand book PDF and the site diverged on typography (line-heights, weights, tracking), the site won (decision: Dylan, June 2026). The book’s tighter poster values survive only in `tokens/modes/poster.json`.
 3. **Color, icons, and pairings follow the brand book.** Six colors, exact hexes, approved/forbidden pairings — encoded in `tokens/semantic.json` and machine-checkable.
 4. **Who changes it.** Anyone proposes via PR. Dylan has final taste authority. Agents never freestyle KISSD from memory when this repo exists.
 5. **Two temperatures.** *Poster mode* performs (campaigns, deck covers, social). *Tool mode* stays calm (dashboards, internal apps, docs, operator surfaces). Without this split, everything KISSD becomes a giant orange poster. See `tokens/modes/`.

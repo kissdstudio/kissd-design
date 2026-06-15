@@ -54,6 +54,23 @@ if (JSON.stringify({ core, semantic, poster, tool }).includes(badWordmark)) {
   fail(`Token files must not reference '${badWordmark}'; use 'kissd' unless a verified asset-specific exception is added.`);
 }
 
+const badApostrophePattern = /[A-Za-z](?:'|′|´|`)[A-Za-z]/;
+function scanStringValues(value, path) {
+  if (typeof value === "string") {
+    const bad = value.match(badApostrophePattern)?.[0];
+    if (bad) fail(`${path} uses a straight/prime apostrophe near "${bad}"; use curly U+2019 (’) instead`);
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => scanStringValues(item, `${path}[${index}]`));
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) scanStringValues(item, `${path}.${key}`);
+  }
+}
+scanStringValues({ core, semantic, poster, tool }, "tokens");
+
 const requiredToolVars = [
   "bg", "bg-deep", "panel", "panel-2", "ink", "muted", "line", "line-strong", "accent",
   "radius-card", "radius-control", "body-size", "h1-size", "control-height", "card-padding"
@@ -64,6 +81,8 @@ for (const name of requiredToolVars) {
 
 if (!semantic.copy?.headingRules?.toolSystem) fail("semantic.copy.headingRules.toolSystem is required");
 if (!semantic.copy?.companyName?.includes("kissd")) fail("semantic.copy.companyName must mention lowercase kissd wordmark/domain usage");
+if (!semantic.copy?.quotes?.includes("U+2019")) fail("semantic.copy.quotes must specify curly apostrophe U+2019");
+if (!semantic.copy?.quotes?.includes("U+0027") || !semantic.copy?.quotes?.includes("U+2032")) fail("semantic.copy.quotes must forbid ASCII and prime apostrophe marks");
 if (!semantic.layout?.bodyPairingExamples?.includes("body-safe")) fail("semantic.layout.bodyPairingExamples must preserve the body-safe card rule");
 if (!semantic.layout?.pillPlacement?.includes("inline")) fail("semantic.layout.pillPlacement must prohibit inline pill placement");
 
