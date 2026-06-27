@@ -9,12 +9,11 @@
 .guide-root {
   --pad-x: 24px;
   --hairline: rgba(181, 173, 168, 0.15);
+  scroll-behavior: smooth;
 }
 @media (min-width: 768px) {
   .guide-root { --pad-x: 64px; }
 }
-
-html { scroll-behavior: smooth; }
 
 /* The guide owns its own scroll region inside the hub's flex shell, so the
    sticky hub header stays put and the long guide scrolls beneath it. Its
@@ -37,13 +36,13 @@ html { scroll-behavior: smooth; }
 
 .guide-root [hidden] { display: none !important; }
 
-.note,
-.token-table,
-.accent-list,
-.pattern-card p,
-.rules-list,
-.demo-label,
-.spec-meta {
+.guide-root .note,
+.guide-root .token-table,
+.guide-root .accent-list,
+.guide-root .pattern-card p,
+.guide-root .rules-list,
+.guide-root .demo-label,
+.guide-root .spec-meta {
   font-weight: 400;
 }
 
@@ -76,25 +75,25 @@ html { scroll-behavior: smooth; }
 .guide-root section > .section-context + .note { margin-top: 12px; }
 
 /* ── Eyebrow row ─────────────────────────────────────────── */
-.eyebrow-row {
+.guide-root .eyebrow-row {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 32px;
 }
-.eyebrow-row .rule {
+.guide-root .eyebrow-row .rule {
   height: 1px;
   width: 48px;
   background: rgba(250, 73, 0, 0.4);
 }
-.eyebrow-row .dim { opacity: 0.5; }
+.guide-root .eyebrow-row .dim { opacity: 0.5; }
 
 /* ── Masthead ────────────────────────────────────────────── */
-.masthead { padding-top: 72px; }
-.masthead-title { max-width: 1100px; }
-.masthead-title .magenta { color: var(--color-kissd-magenta); }
-.masthead-deck { margin-top: 40px; max-width: 720px; color: rgba(247, 244, 235, 0.9); }
-.toc {
+.guide-root .masthead { padding-top: 72px; }
+.guide-root .masthead-title { max-width: 1100px; }
+.guide-root .masthead-title .magenta { color: var(--color-kissd-magenta); }
+.guide-root .masthead-deck { margin-top: 40px; max-width: 720px; color: rgba(247, 244, 235, 0.9); }
+.guide-root .toc {
   display: flex;
   flex-wrap: wrap;
   gap: 28px;
@@ -104,19 +103,19 @@ html { scroll-behavior: smooth; }
   background: rgba(25, 25, 25, 0.92);
   backdrop-filter: blur(14px);
 }
-.sticky-toc {
+.guide-root .sticky-toc {
   position: sticky;
   top: 0;
   z-index: 20;
 }
-.toc a {
+.guide-root .toc a {
   text-decoration: none;
   transition: color 0.3s var(--kissd-ease);
 }
-.toc a:hover,
-.toc a:focus-visible { color: var(--color-kissd-offwhite); }
+.guide-root .toc a:hover,
+.guide-root .toc a:focus-visible { color: var(--color-kissd-offwhite); }
 
-.guide-tools {
+.guide-root .guide-tools {
   display: grid;
   gap: 12px;
   max-width: 720px;
@@ -124,11 +123,11 @@ html { scroll-behavior: smooth; }
   padding-top: 24px;
   border-top: 1px solid var(--hairline);
 }
-.token-search-label {
+.guide-root .token-search-label {
   display: grid;
   gap: 10px;
 }
-.token-search {
+.guide-root .token-search {
   width: min(100%, 520px);
   height: 44px;
   border: 1px solid var(--hairline);
@@ -138,29 +137,29 @@ html { scroll-behavior: smooth; }
   font: 400 15px/1.2 var(--kissd-font-stack);
   padding: 0 18px;
 }
-.token-search::placeholder { color: rgba(181, 173, 168, 0.8); }
+.guide-root .token-search::placeholder { color: rgba(181, 173, 168, 0.8); }
 
 /* ── Section headers ─────────────────────────────────────── */
-.type-section-title { margin-bottom: 40px; }
+.guide-root .type-section-title { margin-bottom: 40px; }
 .guide-root h3.sub { margin: 64px 0 12px; }
 .guide-root h3.sub.red { color: var(--color-kissd-red); }
-.section-context {
+.guide-root .section-context {
   display: block;
   margin-top: -4px;
   max-width: 640px;
 }
-.note { max-width: 640px; margin-bottom: 24px; }
+.guide-root .note { max-width: 640px; margin-bottom: 24px; }
 
 /* ── Color swatches ──────────────────────────────────────── */
-.swatch-grid {
+.guide-root .swatch-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 16px;
 }
 @media (min-width: 1100px) {
-  .swatch-grid { grid-template-columns: repeat(6, 1fr); }
+  .guide-root .swatch-grid { grid-template-columns: repeat(6, 1fr); }
 }
-.swatch {
+.guide-root .swatch {
   border-radius: 4px;
   aspect-ratio: 16 / 10;
   padding: 20px;
@@ -170,15 +169,15 @@ html { scroll-behavior: smooth; }
   justify-content: flex-start;
   position: relative;
 }
-.swatch-name { font-size: 13px; letter-spacing: 0.075em; text-transform: uppercase; font-weight: 400; }
-.swatch-name em { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.03em; opacity: 0.72; text-transform: lowercase; }
-.swatch-hex {
+.guide-root .swatch-name { font-size: 13px; letter-spacing: 0.075em; text-transform: uppercase; font-weight: 400; }
+.guide-root .swatch-name em { display: block; font-style: normal; font-size: 10px; letter-spacing: 0.03em; opacity: 0.72; text-transform: lowercase; }
+.guide-root .swatch-hex {
   font-size: 12px;
   letter-spacing: 0.05em;
   margin-top: auto;
   padding-right: 64px;
 }
-.copy-token {
+.guide-root .copy-token {
   position: absolute;
   right: 16px;
   bottom: 16px;
@@ -192,19 +191,19 @@ html { scroll-behavior: smooth; }
   padding: 8px 10px;
   text-transform: uppercase;
 }
-.copy-token.dark {
+.guide-root .copy-token.dark {
   border-color: rgba(25, 25, 25, 0.28);
   background: rgba(25, 25, 25, 0.10);
   color: var(--color-kissd-black);
 }
 
 /* ── Accent logic cards ──────────────────────────────────── */
-.accent-grid {
+.guide-root .accent-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
 }
-.accent-card {
+.guide-root .accent-card {
   border: 1px solid var(--hairline);
   border-radius: 4px;
   padding: 32px 28px;
@@ -212,33 +211,33 @@ html { scroll-behavior: smooth; }
   flex-direction: column;
   gap: 14px;
 }
-.accent-list { list-style: none; }
-.accent-list li {
+.guide-root .accent-list { list-style: none; }
+.guide-root .accent-list li {
   padding: 8px 0 8px 24px;
   border-bottom: 1px solid var(--hairline);
   position: relative;
   color: var(--color-kissd-offwhite);
 }
-.accent-list li::before {
+.guide-root .accent-list li::before {
   content: "✓";
   position: absolute;
   left: 0;
   color: var(--color-kissd-lime);
 }
-.accent-list.never li::before {
+.guide-root .accent-list.never li::before {
   content: "✕";
   color: var(--color-kissd-red);
 }
-.accent-list.never li { color: var(--color-kissd-grey); }
+.guide-root .accent-list.never li { color: var(--color-kissd-grey); }
 
 /* ── Pairings ────────────────────────────────────────────── */
-.pair-grid {
+.guide-root .pair-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 12px;
   max-width: 900px;
 }
-.pair {
+.guide-root .pair {
   border-radius: 4px;
   aspect-ratio: 4 / 3;
   display: flex;
@@ -251,23 +250,23 @@ html { scroll-behavior: smooth; }
   position: relative;
   overflow: hidden;
 }
-.pair small {
+.guide-root .pair small {
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 1;
 }
-.pair.display-only::before {
+.guide-root .pair.display-only::before {
   content: "";
   position: absolute;
   inset: 0;
   border: 2px dashed rgba(25, 25, 25, 0.35);
   pointer-events: none;
 }
-.pair.display-only small { color: var(--color-kissd-black); }
-.contrast-note { max-width: 760px; }
-.pair.banned::after {
+.guide-root .pair.display-only small { color: var(--color-kissd-black); }
+.guide-root .contrast-note { max-width: 760px; }
+.guide-root .pair.banned::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -275,8 +274,8 @@ html { scroll-behavior: smooth; }
 }
 
 /* ── Alpha scale ─────────────────────────────────────────── */
-.alpha-row { display: flex; gap: 8px; max-width: 700px; }
-.alpha {
+.guide-root .alpha-row { display: flex; gap: 8px; max-width: 700px; }
+.guide-root .alpha {
   flex: 1;
   aspect-ratio: 1;
   border-radius: 4px;
@@ -289,28 +288,28 @@ html { scroll-behavior: smooth; }
 }
 
 /* ── Type specimens ──────────────────────────────────────── */
-.specimen {
+.guide-root .specimen {
   padding: 32px 0;
   border-bottom: 1px solid var(--hairline);
 }
-.spec-meta { margin-bottom: 16px; opacity: 0.7; }
+.guide-root .spec-meta { margin-bottom: 16px; opacity: 0.7; }
 
 /* ── Token table ─────────────────────────────────────────── */
-.token-table { border-collapse: collapse; width: 100%; max-width: 900px; }
-.token-table td {
+.guide-root .token-table { border-collapse: collapse; width: 100%; max-width: 900px; }
+.guide-root .token-table td {
   padding: 14px 24px 14px 0;
   border-bottom: 1px solid var(--hairline);
   vertical-align: top;
 }
-.token-table td:nth-child(2) { color: var(--color-kissd-offwhite); white-space: nowrap; }
+.guide-root .token-table td:nth-child(2) { color: var(--color-kissd-offwhite); white-space: nowrap; }
 
 /* ── Motion demos ────────────────────────────────────────── */
-.demo-grid {
+.guide-root .demo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
 }
-.demo-card {
+.guide-root .demo-card {
   border: 1px solid var(--hairline);
   border-radius: 4px;
   padding: 32px 24px;
@@ -319,14 +318,14 @@ html { scroll-behavior: smooth; }
   gap: 20px;
   min-height: 140px;
 }
-.demo-label { opacity: 0.7; }
+.guide-root .demo-label { opacity: 0.7; }
 
-.demo-underline {
+.guide-root .demo-underline {
   text-decoration: none;
   position: relative;
   align-self: flex-start;
 }
-.demo-underline::after {
+.guide-root .demo-underline::after {
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: -4px;
@@ -336,9 +335,9 @@ html { scroll-behavior: smooth; }
   transform-origin: left;
   transition: transform 0.5s var(--kissd-ease);
 }
-.demo-underline:hover::after { transform: scaleX(1); }
+.guide-root .demo-underline:hover::after { transform: scaleX(1); }
 
-.demo-fill {
+.guide-root .demo-fill {
   position: relative;
   overflow: hidden;
   background: transparent;
@@ -348,7 +347,7 @@ html { scroll-behavior: smooth; }
   cursor: pointer;
   align-self: flex-start;
 }
-.demo-fill::before {
+.guide-root .demo-fill::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -356,35 +355,35 @@ html { scroll-behavior: smooth; }
   transform: translateY(100%);
   transition: transform 0.5s var(--kissd-ease);
 }
-.demo-fill:hover::before { transform: translateY(0); }
-.demo-fill span { position: relative; transition: color 0.5s var(--kissd-ease); }
-.demo-fill:hover span { color: var(--color-kissd-black); }
+.guide-root .demo-fill:hover::before { transform: translateY(0); }
+.guide-root .demo-fill span { position: relative; transition: color 0.5s var(--kissd-ease); }
+.guide-root .demo-fill:hover span { color: var(--color-kissd-black); }
 
-.demo-mini-card {
+.guide-root .demo-mini-card {
   border: 1px solid var(--hairline);
   border-radius: 4px;
   padding: 24px;
   transition: border-color 0.5s var(--kissd-ease), transform 0.5s var(--kissd-ease);
 }
-.demo-mini-card:hover {
+.guide-root .demo-mini-card:hover {
   border-color: rgba(225, 255, 28, 0.4);
   transform: translateY(-4px);
 }
 
 /* ── Icons ───────────────────────────────────────────────── */
-.icon-row { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
-.guide-icon { width: 96px; height: 96px; }
-.guide-icon.spin { animation: spin 14s linear infinite; }
+.guide-root .icon-row { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+.guide-root .guide-icon { width: 96px; height: 96px; }
+.guide-root .guide-icon.spin { animation: spin 14s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ── Patterns ────────────────────────────────────────────── */
-.pattern-grid {
+.guide-root .pattern-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
-.pattern-card {
+.guide-root .pattern-card {
   border: 1px solid var(--hairline);
   border-radius: 4px;
   padding: 24px;
@@ -393,16 +392,16 @@ html { scroll-behavior: smooth; }
   gap: 12px;
   transition: border-color 0.5s var(--kissd-ease);
 }
-.pattern-card:hover { border-color: rgba(251, 109, 253, 0.4); }
+.guide-root .pattern-card:hover { border-color: rgba(251, 109, 253, 0.4); }
 
 /* ── Modes ───────────────────────────────────────────────── */
-.mode-grid {
+.guide-root .mode-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
-.mode-card {
+.guide-root .mode-card {
   border-radius: 4px;
   padding: 40px 32px;
   display: flex;
@@ -410,54 +409,54 @@ html { scroll-behavior: smooth; }
   gap: 16px;
   min-height: 220px;
 }
-.poster-card { background: var(--color-kissd-red); }
+.guide-root .poster-card { background: var(--color-kissd-red); }
 /* Weight rule (tokens: font.weightRules.regular): body text on solid
    color fields uses Regular — Light disappears against saturated color. */
-.poster-card .type-body,
-.poster-card .type-body-sm { font-weight: 400; }
-.tool-mode-card { background: #1f1f1f; border: 1px solid var(--hairline); }
-.tool-preview {
+.guide-root .poster-card .type-body,
+.guide-root .poster-card .type-body-sm { font-weight: 400; }
+.guide-root .tool-mode-card { background: var(--tool-panel); border: 1px solid var(--hairline); }
+.guide-root .tool-preview {
   border-radius: var(--tool-radius-card);
   max-width: 840px;
   padding: 1px;
 }
-.tool-preview .tool-card {
+.guide-root .tool-preview .tool-card {
   display: grid;
   gap: 16px;
 }
-.tool-preview .tool-heading { max-width: 720px; }
-.tool-preview-actions {
+.guide-root .tool-preview .tool-heading { max-width: 720px; }
+.guide-root .tool-preview-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
 /* ── Rules ───────────────────────────────────────────────── */
-.rules-grid {
+.guide-root .rules-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 32px;
   max-width: 900px;
 }
-.rules-list { list-style: none; }
-.rules-list li {
+.guide-root .rules-list { list-style: none; }
+.guide-root .rules-list li {
   padding: 12px 0 12px 28px;
   border-bottom: 1px solid var(--hairline);
   position: relative;
 }
-.rules-list li::before {
+.guide-root .rules-list li::before {
   content: "✓";
   position: absolute;
   left: 0;
   color: var(--color-kissd-lime);
 }
-.rules-list.never li::before {
+.guide-root .rules-list.never li::before {
   content: "✕";
   color: var(--color-kissd-red);
 }
 
 /* ── Footer ──────────────────────────────────────────────── */
-.guide-footer {
+.guide-root .guide-footer {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
