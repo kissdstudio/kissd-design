@@ -24,14 +24,38 @@
     "./patterns": "./patterns/README.md"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build.mjs",
+    "build": "next build",
+    "start": "next start",
+    "build:tokens": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "validate:tokens": "node scripts/validate-tokens.mjs",
     "validate:contrast": "node scripts/validate-contrast.mjs",
     "validate:docs": "node scripts/validate-docs.mjs",
     "validate:generated": "node scripts/validate-generated.mjs",
-    "validate": "npm run validate:tokens && npm run validate:contrast && npm run validate:docs && npm run validate:generated"
+    "validate": "npm run build:tokens && npm run validate:tokens && npm run validate:contrast && npm run validate:docs && npm run validate:generated"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.11.0",
+    "next": "^16.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5",
+    "vitest": "^4.1.5"
   }
 }
