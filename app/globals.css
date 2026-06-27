@@ -35,6 +35,11 @@ body {
 .tool-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--tool-accent-soft); }
 .tool-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--tool-accent-soft); }
 
+[data-dropzone]:focus-visible {
+  outline: 2px solid var(--tool-accent);
+  outline-offset: 2px;
+}
+
 .checker {
   background-image:
     linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),

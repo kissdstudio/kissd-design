@@ -25,8 +25,8 @@ export function GuideClient() {
       const button = (event.target as HTMLElement).closest<HTMLElement>('[data-copy]')
       if (!button) return
       try {
-        await navigator.clipboard.writeText(button.dataset.copy ?? '')
         const old = button.textContent
+        await navigator.clipboard.writeText(button.dataset.copy ?? '')
         button.textContent = 'Copied'
         window.setTimeout(() => {
           button.textContent = old

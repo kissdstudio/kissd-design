@@ -133,6 +133,7 @@ export function Controls() {
                 type="color"
                 value={accentHex}
                 onChange={(e) => commitHex(e.target.value)}
+                aria-label="Custom accent color"
                 className="h-5 w-5 cursor-pointer rounded border-0 bg-transparent p-0"
                 style={{ appearance: 'none' }}
               />
