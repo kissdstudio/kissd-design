@@ -1,0 +1,47 @@
+'use client'
+
+import { useEffect } from 'react'
+
+export function GuideClient() {
+  useEffect(() => {
+    const searchInput = document.querySelector<HTMLInputElement>('#token-search')
+    const searchable = [
+      ...document.querySelectorAll<HTMLElement>(
+        '.token-searchable, .specimen, .pattern-card, .token-table tr',
+      ),
+    ]
+
+    const onSearch = () => {
+      const query = (searchInput?.value ?? '').trim().toLowerCase()
+      for (const node of searchable) {
+        const haystack =
+          `${node.textContent || ''} ${node.dataset.search || ''}`.toLowerCase()
+        node.hidden = Boolean(query && !haystack.includes(query))
+      }
+    }
+    searchInput?.addEventListener('input', onSearch)
+
+    const onClick = async (event: MouseEvent) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-copy]')
+      if (!button) return
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '')
+        const old = button.textContent
+        button.textContent = 'Copied'
+        window.setTimeout(() => {
+          button.textContent = old
+        }, 900)
+      } catch {
+        button.textContent = 'Copy failed'
+      }
+    }
+    document.addEventListener('click', onClick)
+
+    return () => {
+      searchInput?.removeEventListener('input', onSearch)
+      document.removeEventListener('click', onClick)
+    }
+  }, [])
+
+  return null
+}
