@@ -208,6 +208,12 @@ css += `\n.tool-surface {
   border-color: var(--tool-accent);
   color: var(--tool-paper);
 }
+.tool-button-primary:focus-visible,
+.tool-button-secondary:focus-visible,
+.tool-chip:focus-visible {
+  outline: 2px solid var(--tool-accent);
+  outline-offset: 2px;
+}
 
 .tool-input,
 select.tool-input,
