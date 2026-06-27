@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/build.mjs",
-  "outputDirectory": "docs",
+  "buildCommand": "npm run build",
   "cleanUrls": true
 }

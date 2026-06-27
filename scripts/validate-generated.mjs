@@ -5,7 +5,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const generated = ["css/kissd.css", "docs/kissd.css", "tailwind/preset.ts"];
+const generated = ["css/kissd.css", "tailwind/preset.ts"];
 const before = new Map(generated.map((file) => [file, readFileSync(join(root, file), "utf8")]));
 const result = spawnSync(process.execPath, [join(root, "scripts/build.mjs")], { cwd: root, stdio: "inherit" });
 if (result.status !== 0) process.exit(result.status ?? 1);

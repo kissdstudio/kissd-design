@@ -4,8 +4,6 @@
  *
  *   css/kissd.css        CSS variables + .type-* + .tool-* utility classes
  *   tailwind/preset.ts   Tailwind preset (colors, font stack, easing, tool tokens)
- *   docs/kissd.css       copy of css/kissd.css so the docs site always
- *                        reflects the current tokens
  *
  * Run: node scripts/build.mjs
  * No dependencies. Keep it that way.
@@ -258,7 +256,6 @@ select.tool-input {
 `;
 
 writeFileSync(join(root, "css/kissd.css"), css);
-copyFileSync(join(root, "css/kissd.css"), join(root, "docs/kissd.css"));
 
 // ── Tailwind preset ──────────────────────────────────────────────────
 const tailwindColors = allColorEntries
@@ -314,4 +311,4 @@ export default preset;
 `;
 writeFileSync(join(root, "tailwind/preset.ts"), preset);
 
-console.log("✓ css/kissd.css, docs/kissd.css, tailwind/preset.ts generated");
+console.log("✓ css/kissd.css, tailwind/preset.ts generated");
