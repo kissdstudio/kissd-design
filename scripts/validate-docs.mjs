@@ -4,9 +4,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(join(root, "docs/index.html"), "utf8");
-const css = readFileSync(join(root, "docs/guide.css"), "utf8");
-const generatedCss = readFileSync(join(root, "docs/kissd.css"), "utf8");
+const html = readFileSync(join(root, "app/system/guide-markup.ts"), "utf8");
+const css = readFileSync(join(root, "app/system/guide.css"), "utf8");
+const generatedCss = readFileSync(join(root, "css/kissd.css"), "utf8");
 const errors = [];
 
 const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
