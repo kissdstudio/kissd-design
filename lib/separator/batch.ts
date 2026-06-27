@@ -23,7 +23,10 @@ export function batchZipName(w: number, h: number): string {
   return `kissd-separators_${w}x${h}.zip`
 }
 
-/** Render the base across all six brand colors at the current settings → a single zip. */
+/**
+ * Render the base across all six brand colors at the current settings → a single zip.
+ * @throws If any per-color render fails, the whole batch rejects (no partial zip is returned).
+ */
 export async function renderBatchZip(
   p: BatchParams,
 ): Promise<{ blob: Blob; filename: string }> {

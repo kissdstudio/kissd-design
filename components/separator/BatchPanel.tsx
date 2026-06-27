@@ -9,9 +9,11 @@ import { useSeparatorStore } from '@/store/useSeparatorStore'
 export function BatchPanel() {
   const store = useSeparatorStore()
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const run = async () => {
     if (!store.image || busy) return
+    setError(null)
     setBusy(true)
     try {
       const stats = store.ensureStats(store.aspect)
@@ -29,6 +31,8 @@ export function BatchPanel() {
         exportFormat: store.exportFormat,
       })
       downloadBlob(blob, filename)
+    } catch (e) {
+      setError((e as Error).message)
     } finally {
       setBusy(false)
     }
@@ -48,6 +52,7 @@ export function BatchPanel() {
         {busy ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
         {busy ? 'Rendering set…' : 'Generate set → .zip'}
       </button>
+      {error ? <span className="text-[10px] text-[var(--tool-accent)]">{error}</span> : null}
     </div>
   )
 }
