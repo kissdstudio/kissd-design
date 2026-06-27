@@ -69,7 +69,7 @@ export function Controls() {
       )
       downloadBlob(blob, separatorFilename(selectColorSlug(store), w, h, ext))
     } catch (e) {
-      setError((e as Error).message)
+      setError(e instanceof Error ? e.message : String(e))
     } finally {
       setBusy(false)
     }
@@ -108,6 +108,8 @@ export function Controls() {
                   type="button"
                   onClick={() => store.setColorKey(key)}
                   title={`${PALETTE_LABEL[key]} ${PALETTE[key]}`}
+                  aria-label={`${PALETTE_LABEL[key]} ${PALETTE[key]}`}
+                  aria-pressed={active}
                   className={`aspect-square rounded transition ${
                     active
                       ? 'ring-2 ring-[var(--tool-ink)] ring-offset-2 ring-offset-[var(--tool-panel)]'
@@ -147,6 +149,7 @@ export function Controls() {
                 if (e.key === 'Enter') commitHex((e.target as HTMLInputElement).value)
               }}
               spellCheck={false}
+              aria-label="Custom hex color"
               className="tool-input font-mono text-xs"
               placeholder="#FB6DFD"
             />

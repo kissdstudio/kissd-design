@@ -32,7 +32,7 @@ export function BatchPanel() {
       })
       downloadBlob(blob, filename)
     } catch (e) {
-      setError((e as Error).message)
+      setError(e instanceof Error ? e.message : String(e))
     } finally {
       setBusy(false)
     }
