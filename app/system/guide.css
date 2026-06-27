@@ -4,19 +4,25 @@
    (generated — never edit that one here).
    ============================================================ */
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+.guide-root * { box-sizing: border-box; margin: 0; padding: 0; }
 
-:root {
+.guide-root {
   --pad-x: 24px;
   --hairline: rgba(181, 173, 168, 0.15);
 }
 @media (min-width: 768px) {
-  :root { --pad-x: 64px; }
+  .guide-root { --pad-x: 64px; }
 }
 
 html { scroll-behavior: smooth; }
 
-body {
+/* The guide owns its own scroll region inside the hub's flex shell, so the
+   sticky hub header stays put and the long guide scrolls beneath it. Its
+   styling is scoped to this subtree so it never leaks into the rest of the app. */
+.guide-root {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
   background: var(--color-kissd-black);
   color: var(--color-kissd-offwhite);
   font-family: var(--kissd-font-stack);
@@ -24,12 +30,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-:focus-visible {
+.guide-root :focus-visible {
   outline: 2px solid var(--color-kissd-lime);
   outline-offset: 4px;
 }
 
-[hidden] { display: none !important; }
+.guide-root [hidden] { display: none !important; }
 
 .note,
 .token-table,
@@ -41,7 +47,7 @@ body {
   font-weight: 400;
 }
 
-code {
+.guide-root code {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.9em;
   color: var(--color-kissd-lime);
@@ -50,9 +56,9 @@ code {
   border-radius: 3px;
 }
 
-a { color: inherit; }
+.guide-root a { color: inherit; }
 
-section, .masthead {
+.guide-root section, .guide-root .masthead {
   padding: 96px var(--pad-x);
   border-bottom: 1px solid var(--hairline);
   max-width: 1400px;
@@ -64,10 +70,10 @@ section, .masthead {
    margins collapse, so blocks with larger explicit margins keep
    them. Exceptions: specimens stay flush (they're a bordered
    list) and a heading's supporting note hugs its heading. */
-section > * + * { margin-top: 40px; }
-section > .specimen + .specimen { margin-top: 0; }
-section > h3.sub + .note { margin-top: 12px; }
-section > .section-context + .note { margin-top: 12px; }
+.guide-root section > * + * { margin-top: 40px; }
+.guide-root section > .specimen + .specimen { margin-top: 0; }
+.guide-root section > h3.sub + .note { margin-top: 12px; }
+.guide-root section > .section-context + .note { margin-top: 12px; }
 
 /* ── Eyebrow row ─────────────────────────────────────────── */
 .eyebrow-row {
@@ -136,8 +142,8 @@ section > .section-context + .note { margin-top: 12px; }
 
 /* ── Section headers ─────────────────────────────────────── */
 .type-section-title { margin-bottom: 40px; }
-h3.sub { margin: 64px 0 12px; }
-h3.sub.red { color: var(--color-kissd-red); }
+.guide-root h3.sub { margin: 64px 0 12px; }
+.guide-root h3.sub.red { color: var(--color-kissd-red); }
 .section-context {
   display: block;
   margin-top: -4px;

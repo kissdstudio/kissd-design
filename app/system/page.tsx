@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function SystemPage() {
   return (
-    <div className="guide-root" style={{ background: 'var(--color-kissd-black)', minHeight: 'calc(100vh - 57px)' }}>
+    <div className="guide-root">
       <div dangerouslySetInnerHTML={{ __html: GUIDE_HTML }} />
       <GuideClient />
     </div>
