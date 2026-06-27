@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "../css/kissd.css";
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--kissd-font-stack);
+}
+
+.tool-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 22px;
+  width: 100%;
+  cursor: pointer;
+}
+.tool-range::-webkit-slider-runnable-track { height: 2px; background: var(--tool-line-strong); border-radius: 2px; }
+.tool-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: var(--tool-accent);
+  border: 2px solid var(--tool-bg);
+  transition: transform 0.12s var(--kissd-ease);
+}
+.tool-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.tool-range::-moz-range-track { height: 2px; background: var(--tool-line-strong); border-radius: 2px; }
+.tool-range::-moz-range-thumb { height: 14px; width: 14px; border: 2px solid var(--tool-bg); border-radius: 9999px; background: var(--tool-accent); }
+.tool-range:disabled { opacity: 0.4; }
+
+.checker {
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.04) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
