@@ -72,6 +72,7 @@ export function Dropzone() {
         }}
         onClick={() => inputRef.current?.click()}
         role="button"
+        aria-label="Upload base photo"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click()

@@ -65,13 +65,15 @@ export function LabeledSlider({
   onChange: (v: number) => void
   disabled?: boolean
 }) {
+  const id = 'slider-' + label.toLowerCase().replace(/\s+/g, '-')
   return (
     <div className={`flex flex-col gap-1 ${disabled ? 'opacity-40' : ''}`}>
       <div className="flex items-baseline justify-between text-xs">
-        <span className="text-[var(--tool-muted)]">{label}</span>
+        <label htmlFor={id} className="text-[var(--tool-muted)]">{label}</label>
         <span className="text-[11px] tabular-nums text-[var(--tool-faint)]">{display}</span>
       </div>
       <input
+        id={id}
         className="tool-range"
         type="range"
         min={min}
@@ -100,7 +102,8 @@ export function Toggle({
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      aria-pressed={checked}
+      role="switch"
+      aria-checked={checked}
       className="flex w-full items-center justify-between gap-3 text-left"
     >
       <span className="flex flex-col">

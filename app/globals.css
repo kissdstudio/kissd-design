@@ -31,6 +31,9 @@ body {
 .tool-range::-moz-range-track { height: 2px; background: var(--tool-line-strong); border-radius: 2px; }
 .tool-range::-moz-range-thumb { height: 14px; width: 14px; border: 2px solid var(--tool-bg); border-radius: 9999px; background: var(--tool-accent); }
 .tool-range:disabled { opacity: 0.4; }
+.tool-range:focus-visible { outline: none; }
+.tool-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--tool-accent-soft); }
+.tool-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--tool-accent-soft); }
 
 .checker {
   background-image:
