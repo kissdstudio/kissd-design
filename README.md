@@ -16,30 +16,32 @@
 ## Layout
 
 ```
-tokens/            the canon (core.json, semantic.json, modes/)
-css/kissd.css      GENERATED — CSS variables + .type-* + .tool-* classes
-tailwind/preset.ts GENERATED — Tailwind preset
-patterns/          self-contained recurring pattern specs
-docs/              human-readable design guide (deployed on Vercel)
-scripts/           build + validation scripts
-AGENTS.md          how agents consume this repo
-package.json       private @kissd/design export contract
+tokens/                  the canon (core.json, semantic.json, modes/)
+css/kissd.css            GENERATED — CSS variables + .type-* + .tool-* classes
+tailwind/preset.ts       GENERATED — Tailwind preset
+app/                     Next.js hub (design system guide + tools)
+app/system/guide-markup.ts  guide copy/HTML source
+patterns/                self-contained recurring pattern specs
+docs/superpowers/        internal agent specs (not shipped in package)
+scripts/                 build + validation scripts
+AGENTS.md                how agents consume this repo
+package.json             private @kissd/design export contract
 ```
 
 ## Workflow
 
-1. Edit `tokens/*.json` (or `docs/*.html` for guide copy).
-2. `npm run build` — regenerates CSS/preset/docs assets.
+1. Edit `tokens/*.json` (or `app/system/guide-markup.ts` for guide copy).
+2. `npm run build` — regenerates CSS/preset and builds the Next.js hub.
 3. `npm run validate` — checks tokens, contrast, docs affordances, and generated output drift.
-4. Commit + push. Vercel redeploys the docs automatically.
+4. Commit + push. Vercel redeploys the Next.js hub automatically.
 
-Never edit `css/kissd.css`, `docs/kissd.css`, or `tailwind/preset.ts` by hand — they are build output.
+Never edit `css/kissd.css` or `tailwind/preset.ts` by hand — they are build output.
 
 ## Consumers
 
 - **kissd-website** — reference implementation for brand/display web surfaces
 - **Internal tools / dashboards** — use generated `.tool-*` classes from `css/kissd.css`
 - **Tailwind projects** — import `@kissd/design/tailwind`
-- **The design guide** — human-browsable docs, deployed from `docs/` via Vercel
+- **The design guide** — human-browsable, served from the Next.js hub at `/system`
 - **Agents** — see [AGENTS.md](AGENTS.md)
 - **`/brand-check`** — validates work against `tokens/semantic.json`

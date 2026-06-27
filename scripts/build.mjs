@@ -8,7 +8,7 @@
  * Run: node scripts/build.mjs
  * No dependencies. Keep it that way.
  */
-import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
