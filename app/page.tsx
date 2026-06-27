@@ -7,7 +7,7 @@ const CARDS = [
 
 export default function HomePage() {
   return (
-    <main className="tool-surface min-h-[calc(100vh-57px)] px-6 py-12 md:px-10">
+    <main className="tool-surface flex-1 px-6 py-12 md:px-10">
       <div className="mx-auto max-w-3xl">
         <h1 className="tool-heading">kissd design hub</h1>
         <p className="tool-body tool-muted mt-3 max-w-xl">

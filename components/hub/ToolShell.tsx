@@ -8,8 +8,8 @@ export function ToolShell({
   children: ReactNode
 }) {
   return (
-    <div className="tool-surface min-h-[calc(100vh-57px)]">
-      <div className="border-b border-[var(--tool-line)] px-5 py-2 text-[11px] text-[var(--tool-faint)]">
+    <div className="tool-surface flex min-h-0 flex-1 flex-col">
+      <div className="shrink-0 border-b border-[var(--tool-line)] px-5 py-2 text-[11px] text-[var(--tool-faint)]">
         {breadcrumb}
       </div>
       {children}

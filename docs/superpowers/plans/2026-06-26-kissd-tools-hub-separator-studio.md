@@ -339,8 +339,8 @@ export function ToolShell({
   children: ReactNode
 }) {
   return (
-    <div className="tool-surface min-h-[calc(100vh-57px)]">
-      <div className="border-b border-[var(--tool-line)] px-5 py-2 text-[11px] text-[var(--tool-faint)]">
+    <div className="tool-surface flex min-h-0 flex-1 flex-col">
+      <div className="shrink-0 border-b border-[var(--tool-line)] px-5 py-2 text-[11px] text-[var(--tool-faint)]">
         {breadcrumb}
       </div>
       {children}
@@ -375,9 +375,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[var(--tool-bg)] text-[var(--tool-ink)]">
+      <body className="flex min-h-screen flex-col bg-[var(--tool-bg)] text-[var(--tool-ink)]">
         <Header />
-        {children}
+        <div className="flex min-h-0 flex-1 flex-col">{children}</div>
       </body>
     </html>
   )
@@ -396,7 +396,7 @@ const CARDS = [
 
 export default function HomePage() {
   return (
-    <main className="tool-surface min-h-[calc(100vh-57px)] px-6 py-12 md:px-10">
+    <main className="tool-surface flex-1 px-6 py-12 md:px-10">
       <div className="mx-auto max-w-3xl">
         <h1 className="tool-heading">kissd design hub</h1>
         <p className="tool-body tool-muted mt-3 max-w-xl">
@@ -1745,14 +1745,21 @@ export default function SeparatorPage() {
 
   return (
     <ToolShell breadcrumb="Tools / Separator studio">
-      <div className="flex h-[calc(100vh-92px)] w-full overflow-hidden">
-        <aside className="flex h-full w-[300px] shrink-0 flex-col border-r border-[var(--tool-line)] bg-[var(--tool-panel)]">
+      <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden md:flex-row">
+        <aside className="flex w-full shrink-0 flex-col border-b border-[var(--tool-line)] bg-[var(--tool-panel)] md:h-full md:w-[300px] md:border-b-0 md:border-r">
           <Controls />
         </aside>
-        <div className="min-w-0 flex-1">
+        <div className="min-h-0 min-w-0 flex-1">
           <PreviewStage />
         </div>
       </div>
+
+      Note: the hub uses a flexbox fill layout (no `100vh` magic numbers). `app/layout.tsx`
+      makes `<body>` a `flex min-h-screen flex-col` with the header first and a
+      `flex min-h-0 flex-1 flex-col` wrapper around `{children}`; `ToolShell` is
+      `flex min-h-0 flex-1 flex-col`. On mobile the rail stacks above the preview
+      (`flex-col`), switching to a side rail at `md`. `PreviewStage` sizes itself via
+      a ResizeObserver, so it adapts to whatever height the flex layout gives it.
     </ToolShell>
   )
 }
