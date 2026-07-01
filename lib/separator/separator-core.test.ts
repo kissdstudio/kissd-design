@@ -116,8 +116,6 @@ describe('field mean (clipped) — true-color tolerance', () => {
       const mean = fieldMeanRGB255(hist, total, stats, {
         accent,
         ghostAmp: 0,
-        clamp: false,
-        targetLum: 0.62,
       })
       const target = hexToRgb255(PALETTE[key])
       for (let i = 0; i < 3; i++) expect(Math.abs(mean[i] - target[i])).toBeLessThanOrEqual(1)
@@ -129,8 +127,6 @@ describe('field mean (clipped) — true-color tolerance', () => {
     const mean = fieldMeanRGB255(hist, total, stats, {
       accent,
       ghostAmp: 0.42,
-      clamp: false,
-      targetLum: 0.62,
     })
     const target = hexToRgb255(PALETTE.grey)
     for (let i = 0; i < 3; i++) expect(Math.abs(mean[i] - target[i])).toBeLessThanOrEqual(2)
@@ -146,8 +142,6 @@ describe('treatPixel — matches the shader formula shape', () => {
     const out = treatPixel(midGray, stats, {
       accent,
       ghostAmp: 0.42,
-      clamp: false,
-      targetLum: 0.62,
     })
     for (let i = 0; i < 3; i++) expect(Math.abs(out[i] - accent[i])).toBeLessThan(1e-6)
   })

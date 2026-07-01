@@ -10,11 +10,9 @@ export interface RenderParams {
   lo: number
   hi: number
   gMean: number
-  ghostAmp: number
+  ghostAmp: number // auto-calibrated per color (see lib/separator/calibrate.ts)
   grain: number // sigma in 0..1 space (e.g. 7/255)
   seed: number
-  clamp: boolean
-  targetLum: number
 }
 
 type GL = WebGL2RenderingContext
@@ -59,7 +57,7 @@ export class SeparatorRenderer {
 
     for (const name of [
       'uImage', 'uImageSize', 'uCanvasSize', 'uAccent', 'uLo', 'uHi',
-      'uGMean', 'uGhostAmp', 'uGrain', 'uSeed', 'uClamp', 'uTargetLum', 'uAccentLum',
+      'uGMean', 'uGhostAmp', 'uGrain', 'uSeed',
     ]) {
       this.uloc[name] = gl.getUniformLocation(this.program, name)
     }
@@ -100,9 +98,6 @@ export class SeparatorRenderer {
       gl.uniform1i(this.uloc.uImage, 0)
     }
 
-    const accentLum =
-      0.299 * params.accent[0] + 0.587 * params.accent[1] + 0.114 * params.accent[2]
-
     gl.uniform2f(this.uloc.uImageSize, this.imageSize[0], this.imageSize[1])
     gl.uniform2f(this.uloc.uCanvasSize, width, height)
     gl.uniform3f(this.uloc.uAccent, params.accent[0], params.accent[1], params.accent[2])
@@ -112,9 +107,6 @@ export class SeparatorRenderer {
     gl.uniform1f(this.uloc.uGhostAmp, params.ghostAmp)
     gl.uniform1f(this.uloc.uGrain, params.grain)
     gl.uniform1f(this.uloc.uSeed, params.seed)
-    gl.uniform1f(this.uloc.uClamp, params.clamp ? 1 : 0)
-    gl.uniform1f(this.uloc.uTargetLum, params.targetLum)
-    gl.uniform1f(this.uloc.uAccentLum, accentLum)
 
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }

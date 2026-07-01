@@ -1,7 +1,8 @@
 import JSZip from 'jszip'
 import { renderToBlob } from '@/lib/separator/webgl/renderer'
 import { outputDims, type AspectRatio, type ResolutionTier } from '@/lib/separator/dimensions'
-import { hexToRgb01, PALETTE, PALETTE_ORDER, PALETTE_SLUG } from '@/lib/separator/palette'
+import { hexToRgb01, luminance01, PALETTE, PALETTE_ORDER, PALETTE_SLUG } from '@/lib/separator/palette'
+import { computeGhostAmp } from '@/lib/separator/calibrate'
 import { separatorFilename } from '@/lib/separator/download'
 import type { LoadedImage } from '@/lib/separator/image'
 import type { ImageStats } from '@/lib/separator/stats'
@@ -11,11 +12,9 @@ export interface BatchParams {
   stats: ImageStats
   aspect: AspectRatio
   resolution: ResolutionTier
-  ghostAmp: number
+  imageStrength: number
   grain255: number
   seed: number
-  clamp: boolean
-  targetLum: number
   exportFormat: 'png' | 'jpg'
 }
 
@@ -35,20 +34,19 @@ export async function renderBatchZip(
   const zip = new JSZip()
 
   for (const key of PALETTE_ORDER) {
+    const accent = hexToRgb01(PALETTE[key])
     const blob = await renderToBlob(
       p.image.bitmap,
       p.image.width,
       p.image.height,
       {
-        accent: hexToRgb01(PALETTE[key]),
+        accent,
         lo: p.stats.lo,
         hi: p.stats.hi,
         gMean: p.stats.gMean,
-        ghostAmp: p.ghostAmp,
+        ghostAmp: computeGhostAmp(luminance01(accent), p.imageStrength),
         grain: p.grain255 / 255,
         seed: p.seed,
-        clamp: p.clamp,
-        targetLum: p.targetLum,
       },
       w,
       h,

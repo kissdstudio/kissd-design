@@ -23,11 +23,9 @@ export function BatchPanel() {
         stats,
         aspect: store.aspect,
         resolution: store.resolution,
-        ghostAmp: store.ghostAmp,
+        imageStrength: store.imageStrength,
         grain255: store.grain255,
         seed: store.seed,
-        clamp: store.clamp,
-        targetLum: store.targetLum,
         exportFormat: store.exportFormat,
       })
       downloadBlob(blob, filename)

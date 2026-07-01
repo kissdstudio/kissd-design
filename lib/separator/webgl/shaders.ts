@@ -24,12 +24,9 @@ uniform vec3  uAccent;      // brand color, 0..1
 uniform float uLo;          // L 2nd percentile, 0..1
 uniform float uHi;          // L 98th percentile, 0..1
 uniform float uGMean;       // mean of normalized g over cover region
-uniform float uGhostAmp;    // ghost strength (0 = flat field)
+uniform float uGhostAmp;    // ghost strength (0 = flat field), auto-calibrated per color
 uniform float uGrain;       // grain sigma, 0..1 space
 uniform float uSeed;        // grain seed
-uniform float uClamp;       // 0/1 legibility clamp
-uniform float uTargetLum;   // target field luminance for clamp
-uniform float uAccentLum;   // luminance(accent), precomputed
 
 in vec2 vUV;
 out vec4 fragColor;
@@ -58,12 +55,8 @@ void main() {
   float g = clamp((L - uLo) / max(uHi - uLo, 1e-6), 0.0, 1.0);
   float dev = g - uGMean;
 
-  // ---- field = brand color, photo as deviation ----
+  // ---- field = brand color, photo as deviation (always true to the hex) ----
   vec3 outc = uAccent * (1.0 + dev * uGhostAmp);
-
-  // ---- optional legibility clamp (shifts off true brand value) ----
-  float factor = mix(1.0, uTargetLum / max(uAccentLum, 1e-6), uClamp);
-  outc *= factor;
 
   // ---- deterministic film grain (single-channel, zero-mean) ----
   float n = hash21(gl_FragCoord.xy + vec2(uSeed, uSeed * 1.37)) * 2.0 - 1.0;
@@ -84,7 +77,4 @@ export const UNIFORM_NAMES = [
   'uGhostAmp',
   'uGrain',
   'uSeed',
-  'uClamp',
-  'uTargetLum',
-  'uAccentLum',
 ] as const

@@ -24,6 +24,7 @@ import { downloadBlob, separatorFilename } from '@/lib/separator/download'
 import {
   selectAccentHex,
   selectColorSlug,
+  selectGhostAmp,
   selectHeadline,
   useSeparatorStore,
 } from '@/store/useSeparatorStore'
@@ -56,11 +57,9 @@ export function Controls() {
           lo: stats.lo,
           hi: stats.hi,
           gMean: stats.gMean,
-          ghostAmp: store.ghostAmp,
+          ghostAmp: selectGhostAmp(store),
           grain: store.grain255 / 255,
           seed: store.seed,
-          clamp: store.clamp,
-          targetLum: store.targetLum,
         },
         w,
         h,
@@ -171,13 +170,13 @@ export function Controls() {
         <Section title="Treatment">
           <div className="flex flex-col gap-4">
             <LabeledSlider
-              label="Ghost amount"
-              value={store.ghostAmp}
-              display={store.ghostAmp.toFixed(2)}
+              label="Image strength"
+              value={store.imageStrength}
+              display={`${Math.round(store.imageStrength * 100)}%`}
               min={0}
-              max={0.8}
+              max={1}
               step={0.01}
-              onChange={store.setGhostAmp}
+              onChange={store.setImageStrength}
             />
             <LabeledSlider
               label="Grain"
@@ -214,31 +213,13 @@ export function Controls() {
           </div>
         </Section>
 
-        <Section title="Legibility">
-          <div className="flex flex-col gap-4">
-            <Toggle
-              label="Headline overlay"
-              hint="sample black + white type"
-              checked={store.showHeadlines}
-              onChange={store.setShowHeadlines}
-            />
-            <Toggle
-              label="Legibility clamp"
-              hint="pins field luminance — shifts off true brand color"
-              checked={store.clamp}
-              onChange={store.setClamp}
-            />
-            <LabeledSlider
-              label="Target luminance"
-              value={store.targetLum}
-              display={store.targetLum.toFixed(2)}
-              min={0.3}
-              max={0.85}
-              step={0.01}
-              onChange={store.setTargetLum}
-              disabled={!store.clamp}
-            />
-          </div>
+        <Section title="Preview">
+          <Toggle
+            label="Headline overlay"
+            hint="sample black + white type"
+            checked={store.showHeadlines}
+            onChange={store.setShowHeadlines}
+          />
         </Section>
 
         <Section title="Batch">

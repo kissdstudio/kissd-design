@@ -10,11 +10,13 @@ import {
 } from '@/lib/separator/dimensions'
 import {
   hexToRgb01,
+  luminance01,
   PALETTE,
   recommendHeadline,
   type HeadlineColor,
   type PaletteKey,
 } from '@/lib/separator/palette'
+import { computeGhostAmp } from '@/lib/separator/calibrate'
 
 export type ColorSelection = PaletteKey | 'custom'
 
@@ -28,12 +30,10 @@ interface SeparatorState {
   customHex: string
 
   // ---- treatment params ----
-  ghostAmp: number
+  imageStrength: number // 0..1; per-color ghost is derived from this (see calibrate.ts)
   grain255: number // grain sigma in 0..255 units (UI-facing); /255 for the shader
   aspect: AspectRatio
   resolution: ResolutionTier
-  clamp: boolean
-  targetLum: number
   seed: number
 
   // ---- ui ----
@@ -45,12 +45,10 @@ interface SeparatorState {
   clearImage: () => void
   setColorKey: (k: ColorSelection) => void
   setCustomHex: (hex: string) => void
-  setGhostAmp: (v: number) => void
+  setImageStrength: (v: number) => void
   setGrain255: (v: number) => void
   setAspect: (a: AspectRatio) => void
   setResolution: (r: ResolutionTier) => void
-  setClamp: (v: boolean) => void
-  setTargetLum: (v: number) => void
   setShowHeadlines: (v: boolean) => void
   setExportFormat: (f: 'png' | 'jpg') => void
 
@@ -65,12 +63,10 @@ export const useSeparatorStore = create<SeparatorState>((set, get) => ({
   colorKey: 'magenta',
   customHex: '#FB6DFD',
 
-  ghostAmp: 0.42,
+  imageStrength: 0.6,
   grain255: 7,
   aspect: '16:9',
   resolution: '2k',
-  clamp: false,
-  targetLum: 0.62,
   seed: 7,
 
   showHeadlines: false,
@@ -84,15 +80,13 @@ export const useSeparatorStore = create<SeparatorState>((set, get) => ({
 
   setColorKey: (k) => set({ colorKey: k }),
   setCustomHex: (hex) => set({ customHex: hex }),
-  setGhostAmp: (v) => set({ ghostAmp: v }),
+  setImageStrength: (v) => set({ imageStrength: v }),
   setGrain255: (v) => set({ grain255: v }),
   setAspect: (a) => {
     set({ aspect: a })
     get().ensureStats(a)
   },
   setResolution: (r) => set({ resolution: r }),
-  setClamp: (v) => set({ clamp: v }),
-  setTargetLum: (v) => set({ targetLum: v }),
   setShowHeadlines: (v) => set({ showHeadlines: v }),
   setExportFormat: (f) => set({ exportFormat: f }),
 
@@ -119,6 +113,11 @@ export function selectAccentRgb01(s: SeparatorState): [number, number, number] {
 
 export function selectHeadline(s: SeparatorState): HeadlineColor {
   return recommendHeadline(selectAccentHex(s))
+}
+
+/** Per-color ghost amount derived from imageStrength + the accent's luminance. */
+export function selectGhostAmp(s: SeparatorState): number {
+  return computeGhostAmp(luminance01(selectAccentRgb01(s)), s.imageStrength)
 }
 
 export function selectColorSlug(s: SeparatorState): string {

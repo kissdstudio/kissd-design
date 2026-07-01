@@ -4,7 +4,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SeparatorRenderer } from '@/lib/separator/webgl/renderer'
 import { aspectFraction } from '@/lib/separator/dimensions'
 import { hexToRgb01 } from '@/lib/separator/palette'
-import { selectAccentHex, selectHeadline, useSeparatorStore } from '@/store/useSeparatorStore'
+import {
+  selectAccentHex,
+  selectGhostAmp,
+  selectHeadline,
+  useSeparatorStore,
+} from '@/store/useSeparatorStore'
 
 const PREVIEW_MAX_EDGE = 2048
 const SAMPLE_HEADLINE = ['TOP OF MIND,', 'BY INSTINCT']
@@ -12,10 +17,8 @@ const SAMPLE_HEADLINE = ['TOP OF MIND,', 'BY INSTINCT']
 export function PreviewStage() {
   const image = useSeparatorStore((s) => s.image)
   const aspect = useSeparatorStore((s) => s.aspect)
-  const ghostAmp = useSeparatorStore((s) => s.ghostAmp)
+  const ghostAmp = useSeparatorStore(selectGhostAmp)
   const grain255 = useSeparatorStore((s) => s.grain255)
-  const clamp = useSeparatorStore((s) => s.clamp)
-  const targetLum = useSeparatorStore((s) => s.targetLum)
   const seed = useSeparatorStore((s) => s.seed)
   const showHeadlines = useSeparatorStore((s) => s.showHeadlines)
   const ensureStats = useSeparatorStore((s) => s.ensureStats)
@@ -95,13 +98,11 @@ export function PreviewStage() {
         ghostAmp,
         grain: grain255 / 255,
         seed,
-        clamp,
-        targetLum,
       },
       bw,
       bh,
     )
-  }, [image, aspect, accentHex, ghostAmp, grain255, clamp, targetLum, seed, frame, ensureStats])
+  }, [image, aspect, accentHex, ghostAmp, grain255, seed, frame, ensureStats])
 
   const fontPx = Math.max(14, Math.round(frame.w * 0.052))
 

@@ -7,7 +7,8 @@ import { ToolShell } from '@/components/hub/ToolShell'
 import { useSeparatorStore } from '@/store/useSeparatorStore'
 import { renderToBlob } from '@/lib/separator/webgl/renderer'
 import { outputDims, type AspectRatio, type ResolutionTier } from '@/lib/separator/dimensions'
-import { hexToRgb01 } from '@/lib/separator/palette'
+import { hexToRgb01, luminance01 } from '@/lib/separator/palette'
+import { computeGhostAmp } from '@/lib/separator/calibrate'
 
 export default function SeparatorPage() {
   useEffect(() => {
@@ -48,11 +49,9 @@ export default function SeparatorPage() {
           lo: stats.lo,
           hi: stats.hi,
           gMean: stats.gMean,
-          ghostAmp: s.ghostAmp,
+          ghostAmp: computeGhostAmp(luminance01(hexToRgb01(hex)), s.imageStrength),
           grain: grain / 255,
           seed: s.seed,
-          clamp: s.clamp,
-          targetLum: s.targetLum,
         },
         ow,
         oh,
