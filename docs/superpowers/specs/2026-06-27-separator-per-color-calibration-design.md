@@ -34,32 +34,38 @@ consistently:
 
 ## The calibration
 
-Perceived ghost is held roughly constant by dividing by the color's luminance:
+Every color gets a solid **baseline** ghost so the image reads on every field; dark
+colors get an extra boost (limited headroom / weak channels hide the photo), capped
+so dark fields don't clip into mush. Bright, saturated colors like lime are NOT
+penalized — an earlier pure inverse-luminance curve (`K / luminance`) starved them
+(lime fell to ~0.15 and washed out), so this baseline-plus-dark-boost model replaced
+it:
 
 ```
-ghost(color) = clamp( imageStrength × K / max(colorLuminance, LUM_FLOOR), 0, GHOST_MAX )
+ghost(color) = clamp(
+  imageStrength × GHOST_BASE × (1 + GHOST_DARK_BOOST × max(0, (GHOST_PIVOT − colorLuminance) / GHOST_PIVOT)),
+  0, GHOST_MAX )
 ```
 
 - `colorLuminance = 0.299 r + 0.587 g + 0.114 b` (the same weight used everywhere).
-- Starting constants (tuned empirically in verification): `K ≈ 0.22`,
-  `LUM_FLOOR ≈ 0.14`, `GHOST_MAX ≈ 0.9`, default `imageStrength = 0.6`.
+- Constants (tuned empirically): `GHOST_BASE 0.55`, `GHOST_PIVOT 0.5`,
+  `GHOST_DARK_BOOST 1.6`, `GHOST_MAX 0.9`, default `imageStrength = 0.6`.
 - The legibility **clamp is retired**, so every field renders true to its hex.
 
 Approx. auto-ghost at default strength (0.6):
 
 | Color | Luminance | Ghost |
 |---|---|---|
-| Red `#FA4900` | 0.46 | ~0.29 |
-| Magenta | 0.66 | ~0.20 |
-| Grey | 0.69 | ~0.19 |
-| Lime | 0.86 | ~0.15 |
-| Off-white | 0.96 | ~0.14 |
-| Black | 0.10 | ~0.9 (capped) |
+| Black | 0.10 | ~0.75 |
+| Red `#FA4900` | 0.46 | ~0.37 |
+| Magenta | 0.66 | ~0.33 |
+| Grey | 0.69 | ~0.33 |
+| Lime | 0.86 | ~0.33 |
+| Off-white | 0.96 | ~0.33 |
 
-This gives red ~2× the ghost of the bright colors (more visible image, its own
-"setting" for free), keeps neutrals at their true distinct luminances, and keeps red
-exactly `#FA4900`. Black is inherently the most subtle (no luminance headroom) — an
-accepted physical limit.
+Mid/bright colors share a solid baseline so the image reads on all of them (lime
+included); red and black get more; every field still renders true to its hex. Black
+is the most subtle (limited headroom) — an accepted physical limit.
 
 ## Components
 
