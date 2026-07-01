@@ -92,6 +92,26 @@ is the most subtle (limited headroom) — an accepted physical limit.
   all derive `ghostAmp` from `imageStrength` via the store selector / calibrate helper;
   drop `clamp`/`targetLum` from their render calls.
 
+## Update — headroom-aware tone map (blow-out fix)
+
+On high-key photos, bright/saturated colors (lime especially) blew out: the old
+symmetric core `accent × (1 + dev × ghost)` pushes channels past their ceiling on
+bright pixels, and a maxed channel (lime green) clips to a flat neon wall. Replaced
+the core with a **headroom-aware** map (shader + `separator-core.ts`):
+
+```
+m = dev × ghost
+out_c = accent_c + m × (m > 0 ? (1 − accent_c) : accent_c)
+```
+
+Each channel modulates only into the room it has — bright pixels push toward white by
+`(1 − accent)`, dark pixels toward black by `accent`. No channel can exceed its
+ceiling, so **no color can blow out**; at `dev = 0` the output is exactly the brand
+hex. The field mean now drifts slightly toward mid on a ghost (intentional — it
+never clips) instead of holding exactly to the hex. Per-color ghost (`computeGhostAmp`)
+is unchanged and composes on top. Verified in-browser on medium-key and synthetic
+high-key images: lime stays true and reads clearly (no blow-out); red stays true.
+
 ## Testing & verification
 
 - Unit: `calibrate.test.ts` — inverse-luminance monotonicity, floor + cap behavior,

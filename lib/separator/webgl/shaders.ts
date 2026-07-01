@@ -55,8 +55,12 @@ void main() {
   float g = clamp((L - uLo) / max(uHi - uLo, 1e-6), 0.0, 1.0);
   float dev = g - uGMean;
 
-  // ---- field = brand color, photo as deviation (always true to the hex) ----
-  vec3 outc = uAccent * (1.0 + dev * uGhostAmp);
+  // ---- field = brand color; photo modulates each channel into its headroom ----
+  // bright pixels (m>0) push toward white by (1 - accent); dark pixels push toward
+  // black by (accent). No channel can exceed its ceiling, so no color blows out.
+  float m = dev * uGhostAmp;
+  vec3 room = m > 0.0 ? (vec3(1.0) - uAccent) : uAccent;
+  vec3 outc = uAccent + m * room;
 
   // ---- deterministic film grain (single-channel, zero-mean) ----
   float n = hash21(gl_FragCoord.xy + vec2(uSeed, uSeed * 1.37)) * 2.0 - 1.0;

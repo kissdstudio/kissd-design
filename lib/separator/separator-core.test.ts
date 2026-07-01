@@ -79,29 +79,12 @@ describe('calibration — the centering invariant', () => {
     expect(Math.abs(meanDev)).toBeLessThan(1e-9)
   })
 
-  it('PRE-CLIP field mean equals the brand color exactly, for every palette color', () => {
-    const stats = statsFromRGBA(grayBuffer(RAMP))
-    const { hist, total } = histFromValues(RAMP)
-    const span = Math.max(stats.hi - stats.lo, 1e-6)
+  it('at dev = 0 (flat field) the output is exactly the brand color, every palette color', () => {
+    const stats: ImageStats = { lo: 0, hi: 1, gMean: 0.5 }
     for (const key of PALETTE_ORDER) {
       const accent = hexToRgb01(PALETTE[key])
-      // pre-clip linear mean: accent_c * 255 * (1 + ghost * meanDev) == accent_c*255
-      let r = 0
-      let g = 0
-      let b = 0
-      for (let bin = 0; bin < 256; bin++) {
-        const c = hist[bin]
-        if (!c) continue
-        const gn = Math.min(1, Math.max(0, (bin / 255 - stats.lo) / span))
-        const dev = gn - stats.gMean
-        const m = 1 + dev * 0.42
-        r += accent[0] * m * c
-        g += accent[1] * m * c
-        b += accent[2] * m * c
-      }
-      const mean = [(r / total) * 255, (g / total) * 255, (b / total) * 255]
-      const target = hexToRgb255(PALETTE[key])
-      for (let i = 0; i < 3; i++) expect(Math.abs(mean[i] - target[i])).toBeLessThan(0.02)
+      const out = treatPixel([0.5, 0.5, 0.5], stats, { accent, ghostAmp: 0.9 })
+      for (let i = 0; i < 3; i++) expect(Math.abs(out[i] - accent[i])).toBeLessThan(1e-6)
     }
   })
 })
@@ -122,14 +105,26 @@ describe('field mean (clipped) — true-color tolerance', () => {
     }
   })
 
-  it('grey (fully interior color) stays within ±2 at the default ghost 0.42', () => {
-    const accent = hexToRgb01(PALETTE.grey)
-    const mean = fieldMeanRGB255(hist, total, stats, {
-      accent,
-      ghostAmp: 0.42,
-    })
-    const target = hexToRgb255(PALETTE.grey)
-    for (let i = 0; i < 3; i++) expect(Math.abs(mean[i] - target[i])).toBeLessThanOrEqual(2)
+  it('headroom map never blows out: every channel stays within [0,1] across the ramp, every color', () => {
+    const flat: ImageStats = { lo: 0, hi: 1, gMean: 0.5 }
+    for (const key of PALETTE_ORDER) {
+      const accent = hexToRgb01(PALETTE[key])
+      for (let L = 0; L <= 255; L += 15) {
+        const out = treatPixel([L / 255, L / 255, L / 255], flat, { accent, ghostAmp: 0.9 })
+        for (let i = 0; i < 3; i++) {
+          expect(out[i]).toBeGreaterThanOrEqual(0)
+          expect(out[i]).toBeLessThanOrEqual(1)
+        }
+      }
+    }
+  })
+
+  it('a maxed channel (lime green) never pushes past its ceiling on a bright pixel', () => {
+    const accent = hexToRgb01(PALETTE.lime) // green == 1.0, zero up-headroom
+    const brightPixel: ImageStats = { lo: 0, hi: 1, gMean: 0.2 } // L=1 -> dev>0
+    const out = treatPixel([1, 1, 1], brightPixel, { accent, ghostAmp: 0.9 })
+    expect(out[1]).toBeCloseTo(accent[1], 6)
+    for (let i = 0; i < 3; i++) expect(out[i]).toBeLessThanOrEqual(1)
   })
 })
 
