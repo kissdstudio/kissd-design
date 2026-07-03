@@ -177,25 +177,44 @@
   margin-top: auto;
   padding-right: 64px;
 }
+/* Compact icon-only affordance for small tiles — pills never go inside small
+   boxes (they end up sitting on the content). See semantic.layout.pillPlacement. */
 .guide-root .copy-token {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
   border: 1px solid rgba(247, 244, 235, 0.35);
   border-radius: 9999px;
   background: rgba(25, 25, 25, 0.35);
   color: var(--color-kissd-offwhite);
   cursor: pointer;
-  font: 400 10px/1 var(--kissd-font-stack);
-  letter-spacing: 0.10em;
-  padding: 8px 10px;
-  text-transform: uppercase;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.guide-root .copy-token:hover,
+.guide-root .copy-token:focus-visible {
+  border-color: rgba(247, 244, 235, 0.8);
 }
 .guide-root .copy-token.dark {
-  border-color: rgba(25, 25, 25, 0.28);
-  background: rgba(25, 25, 25, 0.10);
+  border-color: rgba(25, 25, 25, 0.35);
+  background: transparent;
   color: var(--color-kissd-black);
 }
+.guide-root .copy-token.dark:hover,
+.guide-root .copy-token.dark:focus-visible {
+  border-color: rgba(25, 25, 25, 0.8);
+}
+.guide-root .copy-token .ico-check { display: none; }
+.guide-root .copy-token.copied { border-color: var(--color-kissd-lime); color: var(--color-kissd-lime); }
+.guide-root .copy-token.copied.dark { color: var(--color-kissd-black); border-color: rgba(25, 25, 25, 0.8); }
+.guide-root .copy-token.copied .ico-main { display: none; }
+.guide-root .copy-token.copied .ico-check { display: block; }
+.guide-root .copy-token.copy-failed { border-color: var(--color-kissd-red); color: var(--color-kissd-red); }
 
 /* ── Accent logic cards ──────────────────────────────────── */
 .guide-root .accent-grid {
@@ -563,5 +582,24 @@
   right: 12px;
   bottom: auto;
   text-decoration: none;
-  display: inline-block;
+}
+
+.guide-root .logo-pack-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 1px solid rgba(247, 244, 235, 0.35);
+  border-radius: 9999px;
+  color: var(--color-kissd-offwhite);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.guide-root .logo-pack-btn:hover,
+.guide-root .logo-pack-btn:focus-visible {
+  border-color: var(--color-kissd-lime);
+  color: var(--color-kissd-lime);
 }

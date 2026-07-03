@@ -2,13 +2,14 @@
 /**
  * tokens → generated outputs
  *
- *   css/kissd.css        CSS variables + .type-* + .tool-* utility classes
- *   tailwind/preset.ts   Tailwind preset (colors, font stack, easing, tool tokens)
+ *   css/kissd.css                    CSS variables + .type-* + .tool-* utility classes
+ *   tailwind/preset.ts               Tailwind preset (colors, font stack, easing, tool tokens)
+ *   public/logo/kissd-logo-pack.zip  all logo colorway PNGs, zipped (deterministic)
  *
  * Run: node scripts/build.mjs
  * No dependencies. Keep it that way.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -311,4 +312,81 @@ export default preset;
 `;
 writeFileSync(join(root, "tailwind/preset.ts"), preset);
 
-console.log("✓ css/kissd.css, tailwind/preset.ts generated");
+// ── Logo pack zip ────────────────────────────────────────────────────
+// Deterministic STORE-method zip of the canon logo PNGs (sorted names, fixed
+// timestamp) so validate-generated can byte-compare it like any other output.
+
+const crcTable = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+const crc32 = (buf) => {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+};
+
+function makeStoreZip(entries) {
+  // Fixed DOS timestamp (2026-01-01 00:00) keeps the output byte-stable.
+  const dosDate = ((2026 - 1980) << 9) | (1 << 5) | 1;
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  for (const { name, data } of entries) {
+    const nameBuf = Buffer.from(name, "utf8");
+    const crc = crc32(data);
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4); // version needed
+    local.writeUInt16LE(0, 6); // flags
+    local.writeUInt16LE(0, 8); // method: STORE
+    local.writeUInt16LE(0, 10); // mod time
+    local.writeUInt16LE(dosDate, 12);
+    local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(data.length, 18);
+    local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(nameBuf.length, 26);
+    local.writeUInt16LE(0, 28); // extra len
+    parts.push(local, nameBuf, data);
+
+    const dir = Buffer.alloc(46);
+    dir.writeUInt32LE(0x02014b50, 0);
+    dir.writeUInt16LE(20, 4); // version made by
+    dir.writeUInt16LE(20, 6); // version needed
+    dir.writeUInt16LE(0, 8);
+    dir.writeUInt16LE(0, 10);
+    dir.writeUInt16LE(0, 12);
+    dir.writeUInt16LE(dosDate, 14);
+    dir.writeUInt32LE(crc, 16);
+    dir.writeUInt32LE(data.length, 20);
+    dir.writeUInt32LE(data.length, 24);
+    dir.writeUInt16LE(nameBuf.length, 28);
+    dir.writeUInt32LE(offset, 42);
+    central.push(Buffer.concat([dir, nameBuf]));
+    offset += local.length + nameBuf.length + data.length;
+  }
+  const centralBuf = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(centralBuf.length, 12);
+  end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...parts, centralBuf, end]);
+}
+
+const logoDir = join(root, "public/logo");
+const logoFiles = readdirSync(logoDir)
+  .filter((f) => f.endsWith(".png"))
+  .sort();
+const zip = makeStoreZip(
+  logoFiles.map((f) => ({ name: f, data: readFileSync(join(logoDir, f)) })),
+);
+writeFileSync(join(logoDir, "kissd-logo-pack.zip"), zip);
+
+console.log("✓ css/kissd.css, tailwind/preset.ts, public/logo/kissd-logo-pack.zip generated");

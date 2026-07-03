@@ -24,15 +24,26 @@ export function GuideClient() {
     const onClick = async (event: MouseEvent) => {
       const button = (event.target as HTMLElement).closest<HTMLElement>('[data-copy]')
       if (!button) return
+      const isIcon = button.querySelector('svg') !== null
       try {
         const old = button.textContent
         await navigator.clipboard.writeText(button.dataset.copy ?? '')
-        button.textContent = 'Copied'
-        window.setTimeout(() => {
-          button.textContent = old
-        }, 900)
+        if (isIcon) {
+          button.classList.add('copied')
+          window.setTimeout(() => button.classList.remove('copied'), 900)
+        } else {
+          button.textContent = 'Copied'
+          window.setTimeout(() => {
+            button.textContent = old
+          }, 900)
+        }
       } catch {
-        button.textContent = 'Copy failed'
+        if (isIcon) {
+          button.classList.add('copy-failed')
+          window.setTimeout(() => button.classList.remove('copy-failed'), 900)
+        } else {
+          button.textContent = 'Copy failed'
+        }
       }
     }
     document.addEventListener('click', onClick)

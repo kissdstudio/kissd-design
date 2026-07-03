@@ -56,7 +56,7 @@ export const GUIDE_HTML = String.raw`
     <img src="/logo/kissd-logo-red.png" alt="kissd wordmark in red on black — the primary colorway" />
     <span class="logo-hero-label"><strong>Primary — red on black.</strong> Red is the wordmark
     color: when KISSD itself is speaking, it speaks in red. The default when nothing else decides.</span>
-    <a class="copy-token" href="/logo/kissd-logo-red.png" download aria-label="Download the red logo PNG">Download</a>
+    <a class="copy-token" href="/logo/kissd-logo-red.png" download aria-label="Download the red logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
   </div>
 
   <h3 class="type-card-title sub">ON BLACK — ANY PALETTE COLOR</h3>
@@ -64,27 +64,27 @@ export const GUIDE_HTML = String.raw`
     <div class="logo-card on-black token-searchable" data-search="logo red primary wordmark">
       <img src="/logo/kissd-logo-red.png" alt="kissd wordmark in red" />
       <span class="logo-name">Red — Primary</span>
-      <a class="copy-token" href="/logo/kissd-logo-red.png" download aria-label="Download the red logo PNG">Download</a>
+      <a class="copy-token" href="/logo/kissd-logo-red.png" download aria-label="Download the red logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo off white offwhite system chrome wordmark">
       <img src="/logo/kissd-logo-offwhite.png" alt="kissd wordmark in off-white" />
       <span class="logo-name">Off White — System</span>
-      <a class="copy-token" href="/logo/kissd-logo-offwhite.png" download aria-label="Download the off-white logo PNG">Download</a>
+      <a class="copy-token" href="/logo/kissd-logo-offwhite.png" download aria-label="Download the off-white logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo magenta pink wordmark">
       <img src="/logo/kissd-logo-magenta.png" alt="kissd wordmark in magenta" />
       <span class="logo-name">Magenta</span>
-      <a class="copy-token" href="/logo/kissd-logo-magenta.png" download aria-label="Download the magenta logo PNG">Download</a>
+      <a class="copy-token" href="/logo/kissd-logo-magenta.png" download aria-label="Download the magenta logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo lime acid wordmark">
       <img src="/logo/kissd-logo-lime.png" alt="kissd wordmark in lime" />
       <span class="logo-name">Lime</span>
-      <a class="copy-token" href="/logo/kissd-logo-lime.png" download aria-label="Download the lime logo PNG">Download</a>
+      <a class="copy-token" href="/logo/kissd-logo-lime.png" download aria-label="Download the lime logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo grey gray wordmark">
       <img src="/logo/kissd-logo-grey.png" alt="kissd wordmark in grey" />
       <span class="logo-name">Grey</span>
-      <a class="copy-token" href="/logo/kissd-logo-grey.png" download aria-label="Download the grey logo PNG">Download</a>
+      <a class="copy-token" href="/logo/kissd-logo-grey.png" download aria-label="Download the grey logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
   </div>
   <p class="type-caption note">Off-white on black is the system variant — quiet chrome like tool
@@ -95,24 +95,29 @@ export const GUIDE_HTML = String.raw`
     <div class="logo-card on-field token-searchable" data-search="logo black on red field poster" style="background:#FA4900">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on red field" />
       <span class="logo-name">On Red</span>
-      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
     <div class="logo-card on-field token-searchable" data-search="logo black on magenta field poster" style="background:#FB6DFD">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on magenta field" />
       <span class="logo-name">On Magenta</span>
-      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
     <div class="logo-card on-field token-searchable" data-search="logo black on lime field poster" style="background:#E1FF1C">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on lime field" />
       <span class="logo-name">On Lime</span>
-      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
     <div class="logo-card on-field token-searchable" data-search="logo black on grey field poster" style="background:#B5ADA8">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on grey field" />
       <span class="logo-name">On Grey</span>
-      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG"><svg class="ico-main" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg></a>
     </div>
   </div>
+
+  <a class="logo-pack-btn" href="/logo/kissd-logo-pack.zip" download aria-label="Download the logo pack zip with all six colorways">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg>
+    Download the logo pack — six colorways (.zip)
+  </a>
 
   <h3 class="type-card-title sub">MINIMUM SIZE</h3>
   <div class="logo-min token-searchable" data-search="logo minimum size 160px 20mm hairline text wordmark fallback">
@@ -163,32 +168,32 @@ export const GUIDE_HTML = String.raw`
     <div class="swatch token-searchable" data-search="black #191919" style="background:#191919; border:1px solid rgba(181,173,168,.25)">
       <span class="swatch-name" style="color:#F7F4EB">Black</span>
       <span class="swatch-hex" style="color:#B5ADA8">#191919</span>
-      <button class="copy-token" type="button" data-copy="#191919" aria-label="Copy black hex">Copy</button>
+      <button class="copy-token" type="button" data-copy="#191919" aria-label="Copy black hex"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     </div>
     <div class="swatch token-searchable" data-search="red orange kissd #FA4900" style="background:#FA4900">
       <span class="swatch-name" style="color:#191919">Red KISSD <em>orange</em></span>
       <span class="swatch-hex" style="color:#191919">#FA4900</span>
-      <button class="copy-token dark" type="button" data-copy="#FA4900" aria-label="Copy red KISSD hex">Copy</button>
+      <button class="copy-token dark" type="button" data-copy="#FA4900" aria-label="Copy red KISSD hex"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     </div>
     <div class="swatch token-searchable" data-search="magenta pink #FB6DFD" style="background:#FB6DFD">
       <span class="swatch-name" style="color:#191919">Magenta <em>pink</em></span>
       <span class="swatch-hex" style="color:#191919">#FB6DFD</span>
-      <button class="copy-token dark" type="button" data-copy="#FB6DFD" aria-label="Copy magenta hex">Copy</button>
+      <button class="copy-token dark" type="button" data-copy="#FB6DFD" aria-label="Copy magenta hex"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     </div>
     <div class="swatch token-searchable" data-search="lime acid #E1FF1C" style="background:#E1FF1C">
       <span class="swatch-name" style="color:#191919">Lime <em>acid</em></span>
       <span class="swatch-hex" style="color:#191919">#E1FF1C</span>
-      <button class="copy-token dark" type="button" data-copy="#E1FF1C" aria-label="Copy lime hex">Copy</button>
+      <button class="copy-token dark" type="button" data-copy="#E1FF1C" aria-label="Copy lime hex"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     </div>
     <div class="swatch token-searchable" data-search="off white offwhite #F7F4EB" style="background:#F7F4EB">
       <span class="swatch-name" style="color:#191919">Off White</span>
       <span class="swatch-hex" style="color:#191919">#F7F4EB</span>
-      <button class="copy-token dark" type="button" data-copy="#F7F4EB" aria-label="Copy off white hex">Copy</button>
+      <button class="copy-token dark" type="button" data-copy="#F7F4EB" aria-label="Copy off white hex"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     </div>
     <div class="swatch token-searchable" data-search="grey gray #B5ADA8" style="background:#B5ADA8">
       <span class="swatch-name" style="color:#191919">Grey</span>
       <span class="swatch-hex" style="color:#191919">#B5ADA8</span>
-      <button class="copy-token dark" type="button" data-copy="#B5ADA8" aria-label="Copy grey hex">Copy</button>
+      <button class="copy-token dark" type="button" data-copy="#B5ADA8" aria-label="Copy grey hex"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     </div>
   </div>
 
@@ -529,7 +534,7 @@ export const GUIDE_HTML = String.raw`
       <li>Surface decides type: uppercase for display, sentence case for tools</li>
       <li>One accent color per section</li>
       <li>If a card says body, every visible text element must be body-safe</li>
-      <li>Pill controls live in corners, side rails, or action rows — never inline</li>
+      <li>Pill controls live in open space — action rows, side rails — never inline, never inside small tiles (use a compact icon there)</li>
       <li>"KISSD" in prose, "kissd" for wordmark/domain contexts</li>
       <li>Curly apostrophes: use THAT’S / U+2019, not ASCII or prime marks</li>
     </ul>

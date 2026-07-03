@@ -5,15 +5,15 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const generated = ["css/kissd.css", "tailwind/preset.ts"];
-const before = new Map(generated.map((file) => [file, readFileSync(join(root, file), "utf8")]));
+const generated = ["css/kissd.css", "tailwind/preset.ts", "public/logo/kissd-logo-pack.zip"];
+const before = new Map(generated.map((file) => [file, readFileSync(join(root, file))]));
 const result = spawnSync(process.execPath, [join(root, "scripts/build.mjs")], { cwd: root, stdio: "inherit" });
 if (result.status !== 0) process.exit(result.status ?? 1);
 
 const changed = [];
 for (const file of generated) {
-  const after = readFileSync(join(root, file), "utf8");
-  if (after !== before.get(file)) changed.push(file);
+  const after = readFileSync(join(root, file));
+  if (!after.equals(before.get(file))) changed.push(file);
 }
 
 if (changed.length) {

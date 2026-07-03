@@ -169,6 +169,6 @@
 
   "layout": {
     "bodyPairingExamples": "If a specimen/card is labeled body, every visible text element inside it must use the body-safe foreground/background pairing. Do not use pale decorative annotation text inside body-safe cards.",
-    "pillPlacement": "Pill-shaped buttons, chips, and metadata labels do not sit inline with headings, prose, or token text. Place them in card corners, side rails, or dedicated action/meta rows so the pill baseline does not fight adjacent typography."
+    "pillPlacement": "Pill-shaped buttons, chips, and metadata labels do not sit inline with headings, prose, or token text, and never sit inside small tiles or grid cells (swatches, logo cards) where they cover the content. Small containers get a compact icon-only affordance with an aria-label; the full pill action lives in open space — below the grid, in a side rail, or in a dedicated action/meta row."
   }
 }
