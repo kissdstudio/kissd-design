@@ -7,7 +7,7 @@ export function GuideClient() {
     const searchInput = document.querySelector<HTMLInputElement>('#token-search')
     const searchable = [
       ...document.querySelectorAll<HTMLElement>(
-        '.token-searchable, .specimen, .pattern-card, .token-table tr',
+        '.token-searchable, .specimen, .pattern-card, .token-table tr, .demo-card, .accent-card, .mode-card, .icon-cell',
       ),
     ]
 

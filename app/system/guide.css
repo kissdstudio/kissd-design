@@ -12,25 +12,25 @@
 .guide-root {
   --pad-x: 24px;
   --hairline: rgba(181, 173, 168, 0.15);
-  scroll-behavior: smooth;
 }
 @media (min-width: 768px) {
   .guide-root { --pad-x: 64px; }
 }
 
-/* The guide owns its own scroll region inside the hub's flex shell, so the
-   sticky hub header stays put and the long guide scrolls beneath it. Its
-   styling is scoped to this subtree so it never leaks into the rest of the app. */
+/* The hub shell (app/layout.tsx) owns the ONE scroll container; the guide is a
+   normal tall child inside it — that is what lets the sticky TOC engage. Never
+   give this element overflow: a non-scrolling overflow ancestor kills
+   position:sticky for everything inside it. */
 .guide-root {
-  flex: 1 1 0%;
-  min-height: 0;
-  overflow-y: auto;
   background: var(--color-kissd-black);
   color: var(--color-kissd-offwhite);
   font-family: var(--kissd-font-stack);
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Anchored sections land below the stuck TOC bar. */
+:where(.guide-root) section { scroll-margin-top: 72px; }
 
 :where(.guide-root) :focus-visible {
   outline: 2px solid var(--color-kissd-lime);
@@ -311,10 +311,21 @@
 
 /* ── Type specimens ──────────────────────────────────────── */
 .guide-root .specimen {
+  position: relative; /* hosts the copy-class-name icon chip */
   padding: 32px 0;
   border-bottom: 1px solid var(--hairline);
 }
-.guide-root .spec-meta { margin-bottom: 16px; opacity: 0.7; }
+.guide-root .specimen .copy-token { top: 32px; right: 0; bottom: auto; }
+.guide-root .spec-meta { margin-bottom: 16px; opacity: 0.7; padding-right: 44px; }
+.guide-root .token-table td.row-action {
+  width: 40px;
+  text-align: right;
+  position: relative;
+}
+.guide-root .token-table td.row-action .copy-token {
+  position: static;
+  display: inline-flex;
+}
 
 /* ── Token table ─────────────────────────────────────────── */
 .guide-root .token-table { border-collapse: collapse; width: 100%; max-width: 900px; }
@@ -393,10 +404,39 @@
 }
 
 /* ── Icons ───────────────────────────────────────────────── */
-.guide-root .icon-row { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+.guide-root .icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.guide-root .icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 16px 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+.guide-root .icon-cell .icon-name { color: var(--color-kissd-grey); }
 .guide-root .guide-icon { width: 96px; height: 96px; }
 .guide-root .guide-icon.spin { animation: spin 14s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Motion demos: easing plot + marquee */
+.guide-root .easing-plot { width: 120px; height: 88px; display: block; }
+.guide-root .demo-card { position: relative; }
+.guide-root .demo-card .copy-token { top: 12px; right: 12px; bottom: auto; }
+.guide-root .marquee-demo { overflow: hidden; width: 100%; }
+.guide-root .marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: guide-marquee 38s linear infinite;
+}
+@keyframes guide-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
 /* ── Patterns ────────────────────────────────────────────── */
 .guide-root .pattern-grid {

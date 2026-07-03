@@ -322,50 +322,70 @@ export const GUIDE_HTML = String.raw`
 
   <!-- Each specimen renders with the real .type-* class from kissd.css,
        so this page can never drift from the tokens. -->
-  <div class="specimen">
-    <div class="spec-meta type-caption">type-hero · 48/120px · 300 · lh 0.85 · ls 0.01em</div>
+  <div class="specimen token-searchable" data-search="helvetica neue light 300 display uppercase">
+    <div class="spec-meta type-caption">type-hero · 48/120px · 300 · lh 0.85 · ls 0.01em</div><button class="copy-token" type="button" data-copy="type-hero" aria-label="Copy type-hero class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-hero">DISPLAY HEADLINE</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-section-title · 30/60px · 300 · lh 1 · ls 0.015em</div>
+    <div class="spec-meta type-caption">type-section-title · 30/60px · 300 · lh 1 · ls 0.015em</div><button class="copy-token" type="button" data-copy="type-section-title" aria-label="Copy type-section-title class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-section-title">THE PROOF</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-card-title-lg · 30/48px · 300 · lh 0.95</div>
+    <div class="spec-meta type-caption">type-card-title-lg · 30/48px · 300 · lh 0.95</div><button class="copy-token" type="button" data-copy="type-card-title-lg" aria-label="Copy type-card-title-lg class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-card-title-lg">CIVIC HYBRID LAUNCH</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-card-title · 20/28px · 400 · lh 1.1</div>
+    <div class="spec-meta type-caption">type-card-title · 20/28px · 400 · lh 1.1</div><button class="copy-token" type="button" data-copy="type-card-title" aria-label="Copy type-card-title class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-card-title">CREATOR MARKETING</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-stat-display · 48/72px · 300 · lh 1</div>
+    <div class="spec-meta type-caption">type-stat-display · 48/72px · 300 · lh 1</div><button class="copy-token" type="button" data-copy="type-stat-display" aria-label="Copy type-stat-display class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-stat-display">179M+</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-eyebrow · 12px · 400 · ls 0.115em · red default</div>
+    <div class="spec-meta type-caption">type-eyebrow · 12px · 400 · ls 0.115em · red default</div><button class="copy-token" type="button" data-copy="type-eyebrow" aria-label="Copy type-eyebrow class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-eyebrow">Who We Are</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-lead · 18/23px · 300 · lh 1.55</div>
+    <div class="spec-meta type-caption">type-lead · 18/23px · 300 · lh 1.55</div><button class="copy-token" type="button" data-copy="type-lead" aria-label="Copy type-lead class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-lead" style="max-width:640px">kissd is a unique fusion of creativity and technology, combining creative brilliance with production expertise and the power of AI.</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-body · 16/17px · 300 · lh 1.6</div>
+    <div class="spec-meta type-caption">type-body · 16/17px · 300 · lh 1.6</div><button class="copy-token" type="button" data-copy="type-body" aria-label="Copy type-body class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-body" style="max-width:640px">We’re not for every brand. We’re for the ones that are tired of safe, slow, and forgettable. If that sounds like you, we should probably talk.</div>
   </div>
   <div class="specimen">
-    <div class="spec-meta type-caption">type-caption · 12/14px · 300 · ls 0.075em · grey</div>
+    <div class="spec-meta type-caption">type-caption · 12/14px · 300 · ls 0.075em · grey</div><button class="copy-token" type="button" data-copy="type-caption" aria-label="Copy type-caption class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
     <div class="type-caption">Made with noise in Los Angeles.</div>
   </div>
 
-  <h3 class="type-card-title sub">VARIANTS</h3>
+  <h3 class="type-card-title sub">VARIANTS — RENDERED, NOT LISTED</h3>
   <p class="type-body-sm note">
-    Hero steps down by surface: <code>-page</code> 96 · <code>-mid</code> 88 ·
-    <code>-about</code> 80→104 · <code>-detail</code> 72 · <code>-404</code> 200.
-    Eyebrows widen: <code>-loose</code> 0.2em · <code>-extra-loose</code> 0.28em.
-    Full list in <code>tokens/core.json → type.variants</code>.
+    Variants override the parent’s variables — use both classes together
+    (<code>class="type-hero type-hero-page"</code>). A few at true size; the full list
+    lives in <code>tokens/core.json → type.variants</code>.
   </p>
+
+  <div class="specimen token-searchable" data-search="variant hero page 96">
+    <div class="spec-meta type-caption">type-hero-page · of hero · md 96px</div><button class="copy-token" type="button" data-copy="type-hero-page" aria-label="Copy type-hero-page class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
+    <div class="type-hero type-hero-page">PAGE TITLE</div>
+  </div>
+  <div class="specimen token-searchable" data-search="variant hero detail 72">
+    <div class="spec-meta type-caption">type-hero-detail · of hero · md 72px</div><button class="copy-token" type="button" data-copy="type-hero-detail" aria-label="Copy type-hero-detail class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
+    <div class="type-hero type-hero-detail">DETAIL HERO</div>
+  </div>
+  <div class="specimen token-searchable" data-search="variant hero 404 200">
+    <div class="spec-meta type-caption">type-hero-404 · of hero · 120/200px · leading 1</div><button class="copy-token" type="button" data-copy="type-hero-404" aria-label="Copy type-hero-404 class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
+    <div class="type-hero type-hero-404">404</div>
+  </div>
+  <div class="specimen token-searchable" data-search="variant card title xl 60">
+    <div class="spec-meta type-caption">type-card-title-lg-xl · of card-title-lg · 36/60px</div><button class="copy-token" type="button" data-copy="type-card-title-lg-xl" aria-label="Copy type-card-title-lg-xl class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
+    <div class="type-card-title-lg type-card-title-lg-xl">FEATURED WORK</div>
+  </div>
+  <div class="specimen token-searchable" data-search="variant eyebrow extra loose tracking 0.28em">
+    <div class="spec-meta type-caption">type-eyebrow-extra-loose · of eyebrow · 11px · ls 0.28em</div><button class="copy-token" type="button" data-copy="type-eyebrow-extra-loose" aria-label="Copy type-eyebrow-extra-loose class name"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
+    <div class="type-eyebrow type-eyebrow-extra-loose">Section Marker</div>
+  </div>
 </section>
 
 <!-- ============================================================
@@ -379,17 +399,17 @@ export const GUIDE_HTML = String.raw`
   </div>
   <h2 class="type-section-title">ONE RHYTHM</h2>
   <table class="token-table type-body-sm">
-    <tr><td><code>pagePadX</code></td><td>24px → 64px</td><td>horizontal padding on every section (px-6 md:px-16)</td></tr>
-    <tr><td><code>sectionPadY</code></td><td>64px → 96px</td><td>standard section (py-16 md:py-24)</td></tr>
-    <tr><td><code>sectionFeaturePadY</code></td><td>96px → 128px</td><td>feature sections — About, CTA (py-24 md:py-32)</td></tr>
-    <tr><td><code>navOffsetTop</code></td><td>92px</td><td>every page root clears the fixed navbar (pt-[92px])</td></tr>
-    <tr><td><code>cardPad</code></td><td>24px → 32px</td><td>card interior (p-6 md:p-8)</td></tr>
-    <tr><td><code>gap.card</code></td><td>24px</td><td>card grids (gap-6); tight variant 16px</td></tr>
-    <tr><td><code>gap.columns</code></td><td>40px</td><td>two-column editorial layouts (gap-10)</td></tr>
-    <tr><td><code>stackGap</code></td><td>40px</td><td>minimum vertical gap between sibling content blocks in a section — text never touches the grid/media below it. Tighten to 12px only for heading → supporting-note pairs</td></tr>
-    <tr><td><code>eyebrowMarginBottom</code></td><td>16px</td><td>eyebrow → headline (mb-4)</td></tr>
-    <tr><td><code>radii.card</code></td><td>0.25rem</td><td>cards &amp; media (rounded-sm); pills are full</td></tr>
-    <tr><td><code>border.hairline</code></td><td>grey / 15</td><td>resting borders &amp; dividers</td></tr>
+    <tr><td><code>pagePadX</code></td><td>24px → 64px</td><td>horizontal padding on every section (px-6 md:px-16)</td><td class="row-action"><button class="copy-token" type="button" data-copy="spacing.pagePadX" aria-label="Copy spacing.pagePadX token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>sectionPadY</code></td><td>64px → 96px</td><td>standard section (py-16 md:py-24)</td><td class="row-action"><button class="copy-token" type="button" data-copy="spacing.sectionPadY" aria-label="Copy spacing.sectionPadY token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>sectionFeaturePadY</code></td><td>96px → 128px</td><td>feature sections — About, CTA (py-24 md:py-32)</td><td class="row-action"><button class="copy-token" type="button" data-copy="spacing.sectionFeaturePadY" aria-label="Copy spacing.sectionFeaturePadY token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>navOffsetTop</code></td><td>92px</td><td>every page root clears the fixed navbar (pt-[92px])</td><td class="row-action"><button class="copy-token" type="button" data-copy="spacing.navOffsetTop" aria-label="Copy spacing.navOffsetTop token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>cardPad</code></td><td>24px → 32px</td><td>card interior (p-6 md:p-8)</td><td class="row-action"><button class="copy-token" type="button" data-copy="spacing.cardPad" aria-label="Copy spacing.cardPad token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>gap.card</code></td><td>24px</td><td>card grids (gap-6); tight variant 16px</td><td class="row-action"><button class="copy-token" type="button" data-copy="gap.card" aria-label="Copy gap.card token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>gap.columns</code></td><td>40px</td><td>two-column editorial layouts (gap-10)</td><td class="row-action"><button class="copy-token" type="button" data-copy="gap.columns" aria-label="Copy gap.columns token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>stackGap</code></td><td>40px</td><td>minimum vertical gap between sibling content blocks in a section — text never touches the grid/media below it. Tighten to 12px only for heading → supporting-note pairs</td><td class="row-action"><button class="copy-token" type="button" data-copy="spacing.stackGap" aria-label="Copy spacing.stackGap token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>eyebrowMarginBottom</code></td><td>16px</td><td>eyebrow → headline (mb-4)</td><td class="row-action"><button class="copy-token" type="button" data-copy="spacing.eyebrowMarginBottom" aria-label="Copy spacing.eyebrowMarginBottom token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>radii.card</code></td><td>0.25rem</td><td>cards &amp; media (rounded-sm); pills are full</td><td class="row-action"><button class="copy-token" type="button" data-copy="radii.card" aria-label="Copy radii.card token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
+    <tr><td><code>border.hairline</code></td><td>grey / 15</td><td>resting borders &amp; dividers</td><td class="row-action"><button class="copy-token" type="button" data-copy="border.hairline" aria-label="Copy border.hairline token"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button></td></tr>
   </table>
 </section>
 
@@ -410,6 +430,22 @@ export const GUIDE_HTML = String.raw`
   </p>
 
   <div class="demo-grid">
+    <div class="demo-card token-searchable" data-search="easing curve cubic-bezier 0.22 1 0.36 1 fast out long settle">
+      <span class="demo-label type-caption">The curve · cubic-bezier(0.22, 1, 0.36, 1)</span>
+      <svg class="easing-plot" viewBox="0 0 120 88" aria-label="Easing curve plot" role="img">
+        <line x1="0" y1="84" x2="120" y2="84" stroke="rgba(181,173,168,0.25)" stroke-width="1" />
+        <line x1="0" y1="4" x2="120" y2="4" stroke="rgba(181,173,168,0.25)" stroke-width="1" stroke-dasharray="3 3" />
+        <path d="M0,84 C26.4,4 43.2,4 120,4" fill="none" stroke="#FA4900" stroke-width="2" />
+      </svg>
+      <button class="copy-token" type="button" data-copy="cubic-bezier(0.22, 1, 0.36, 1)" aria-label="Copy the easing curve value"><svg class="ico-main" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5h-6a1 1 0 0 0-1 1v6" /></svg><svg class="ico-check" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></button>
+    </div>
+    <div class="demo-card token-searchable" data-search="marquee linear 38s ticker">
+      <span class="demo-label type-caption">Marquee · linear · 38s loop</span>
+      <div class="marquee-demo" aria-hidden="true">
+        <div class="marquee-track type-eyebrow">ADVERTISING GOODBYE · TOP OF MIND, BY INSTINCT · ADVERTISING GOODBYE · TOP OF MIND, BY INSTINCT ·&nbsp;</div>
+      </div>
+    </div>
+
     <!-- Live demos: hover each card -->
     <div class="demo-card">
       <span class="demo-label type-caption">Underline hover</span>
@@ -448,15 +484,46 @@ export const GUIDE_HTML = String.raw`
     Inline with type, icons share the cap-height of adjacent all-caps text.
     The starburst spins (14s linear) when decorative.
   </p>
-  <div class="icon-row">
-    <!-- Starburst (lime) -->
-    <svg viewBox="194 284 224 224" fill="none" class="guide-icon spin"><g stroke="#E1FF1C" stroke-width="4"><line x1="306" y1="507.88" x2="306" y2="418.38"/><line x1="250.06" y1="492.89" x2="294.81" y2="415.38"/><line x1="209.11" y1="451.94" x2="286.62" y2="407.19"/><line x1="194.12" y1="396" x2="283.63" y2="396"/><line x1="209.11" y1="340.06" x2="286.62" y2="384.81"/><line x1="250.06" y1="299.11" x2="294.81" y2="376.62"/><line x1="306" y1="284.12" x2="306" y2="373.62"/><line x1="361.94" y1="299.11" x2="317.19" y2="376.62"/><line x1="402.89" y1="340.06" x2="325.38" y2="384.81"/><line x1="417.88" y1="396" x2="328.37" y2="396"/><line x1="402.89" y1="451.94" x2="325.38" y2="407.19"/><line x1="361.94" y1="492.89" x2="317.19" y2="415.38"/></g></svg>
-    <!-- Robot (magenta) -->
-    <svg viewBox="190 278 232 236" fill="none" class="guide-icon"><g stroke="#FB6DFD" stroke-width="4"><rect x="196.06" y="350.19" width="219.87" height="157.69" rx="19.11"/><rect x="242.77" y="434.05" width="126.47" height="39.29" rx="19.65"/><rect x="265.85" y="284.12" width="80.29" height="39.29" rx="19.65"/><rect x="328.31" y="379.81" width="53.06" height="29.71" rx="14.86"/><rect x="230.62" y="379.81" width="53.06" height="29.71" rx="14.86"/><line x1="273.01" y1="435.09" x2="273.01" y2="473.35"/><line x1="308.59" y1="435.09" x2="308.59" y2="473.35"/><line x1="344.16" y1="435.09" x2="344.16" y2="472.11"/><line x1="306" y1="323.42" x2="306" y2="350.28"/></g></svg>
-    <!-- Eye (red) -->
-    <svg viewBox="168 310 276 172" fill="none" class="guide-icon"><g stroke="#FA4900" stroke-width="4"><path d="M306,475.11c65.12,0,119.46-33.94,132.22-79.11-12.75-45.17-67.1-79.11-132.22-79.11s-119.46,33.94-132.22,79.11c12.75,45.17,67.1,79.11,132.22,79.11Z"/><circle cx="306" cy="396" r="58.11"/><circle cx="306" cy="396" r="25.61"/></g></svg>
+  <div class="icon-grid">
+    <div class="icon-cell token-searchable" data-search="icon starburst" style="color:#E1FF1C">
+      <svg class="guide-icon spin" viewBox="186 276 240 240" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="starburst icon" role="img"><g> <line x1="306" y1="507.88" x2="306" y2="418.38"/> </g> <g> <line x1="250.06" y1="492.89" x2="294.81" y2="415.38"/> </g> <g> <line x1="209.11" y1="451.94" x2="286.62" y2="407.19"/> </g> <g> <line x1="194.12" y1="396" x2="283.63" y2="396"/> </g> <g> <line x1="209.11" y1="340.06" x2="286.62" y2="384.81"/> </g> <g> <line x1="250.06" y1="299.11" x2="294.81" y2="376.62"/> </g> <g> <line x1="306" y1="284.12" x2="306" y2="373.62"/> </g> <g> <line x1="361.94" y1="299.11" x2="317.19" y2="376.62"/> </g> <g> <line x1="402.89" y1="340.06" x2="325.38" y2="384.81"/> </g> <g> <line x1="417.88" y1="396" x2="328.37" y2="396"/> </g> <g> <line x1="402.89" y1="451.94" x2="325.38" y2="407.19"/> </g> <g> <line x1="361.94" y1="492.89" x2="317.19" y2="415.38"/> </g></svg>
+      <span class="icon-name type-caption">starburst</span>
+    </div>
+    <div class="icon-cell token-searchable" data-search="icon lips-fangs" style="color:#F7F4EB">
+      <svg class="guide-icon" viewBox="175 318 261 172" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="lips-fangs icon" role="img"><path d="M306.35,424.13c-9.16.24-18.33-.09-27.44-1-21.13-2.11-41.97-7.32-61.52-15.63,21.12-20.81,51.12-33.91,80.85-36.53,4.5-.4,9.02-.4,13.52,0,29.73,2.62,59.73,15.72,80.85,36.53-19.55,8.32-40.39,13.53-61.52,15.63-9.11.91-18.28,1.24-27.44,1"/> <path d="M306,481.41c59.24.07,111.13-18.94,122.04-79.98,1.96-10.99-18.53-47.86-50.81-66.08-45.64-25.76-71.23,10.97-71.23,10.97,0,0-25.59-36.73-71.23-10.97-32.28,18.22-52.78,55.09-50.81,66.08,10.91,61.04,62.81,80.05,122.04,79.98"/> <polyline points="244.04 389.23 271.08 409.64 280.24 374.81"/> <polyline points="365.96 389.23 338.92 409.64 329.76 374.81"/></svg>
+      <span class="icon-name type-caption">lips-fangs</span>
+    </div>
+    <div class="icon-cell token-searchable" data-search="icon robot" style="color:#F7F4EB">
+      <svg class="guide-icon" viewBox="188 276 236 240" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="robot icon" role="img"><rect x="196.06" y="350.19" width="219.87" height="157.69" rx="19.11" ry="19.11"/> <rect x="242.77" y="434.05" width="126.47" height="39.29" rx="19.65" ry="19.65"/> <rect x="265.85" y="284.12" width="80.29" height="39.29" rx="19.65" ry="19.65"/> <rect x="328.31" y="379.81" width="53.06" height="29.71" rx="14.86" ry="14.86"/> <rect x="230.62" y="379.81" width="53.06" height="29.71" rx="14.86" ry="14.86"/> <line x1="273.01" y1="435.09" x2="273.01" y2="473.35"/> <line x1="308.59" y1="435.09" x2="308.59" y2="473.35"/> <line x1="344.16" y1="435.09" x2="344.16" y2="472.11"/> <line x1="306" y1="323.42" x2="306" y2="350.28"/></svg>
+      <span class="icon-name type-caption">robot</span>
+    </div>
+    <div class="icon-cell token-searchable" data-search="icon rock-hand" style="color:#F7F4EB">
+      <svg class="guide-icon" viewBox="182 276 246 240" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="rock-hand icon" role="img"><path d="M358.71,369.45v119.16c0,10.64-8.63,19.26-19.26,19.26h-129.63c-10.64,0-19.26-8.63-19.26-19.26v-119.16"/> <path d="M190.54,383.42v-78.28c0-11.61,9.41-21.02,21.02-21.02h0c11.61,0,21.02,9.41,21.02,21.02v78.28"/> <path d="M316.67,383.42v-78.28c0-11.61,9.41-21.02,21.02-21.02h0c11.61,0,21.02,9.41,21.02,21.02v78.28"/> <path d="M224.98,379.67h78.28v42.04h-78.28c-11.6,0-21.02-9.42-21.02-21.02h0c0-11.6,9.42-21.02,21.02-21.02Z" transform="translate(-147.09 654.3) rotate(-90)"/> <path d="M267.02,379.67h78.28v42.04h-78.28c-11.6,0-21.02-9.42-21.02-21.02h0c0-11.6,9.42-21.02,21.02-21.02Z" transform="translate(-105.05 696.34) rotate(-90)"/> <path d="M358.71,407.65l25.81-25.81c8.21-8.21,21.52-8.21,29.73,0h0c8.21,8.21,8.21,21.52,0,29.73l-55.35,55.35-.19-59.27Z"/></svg>
+      <span class="icon-name type-caption">rock-hand</span>
+    </div>
+    <div class="icon-cell token-searchable" data-search="icon eye" style="color:#F7F4EB">
+      <svg class="guide-icon" viewBox="165 308 281 175" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="eye icon" role="img"><path d="M306,475.11c65.12,0,119.46-33.94,132.22-79.11-12.75-45.17-67.1-79.11-132.22-79.11s-119.46,33.94-132.22,79.11c12.75,45.17,67.1,79.11,132.22,79.11Z"/> <circle cx="306" cy="396" r="58.11"/> <circle cx="306" cy="396" r="25.61"/></svg>
+      <span class="icon-name type-caption">eye</span>
+    </div>
+    <div class="icon-cell token-searchable" data-search="icon eggs" style="color:#F7F4EB">
+      <svg class="guide-icon" viewBox="196 308 219 176" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="eggs icon" role="img"><g> <ellipse cx="255.03" cy="396" rx="50.27" ry="79.84"/> <ellipse cx="281.5" cy="396" rx="23.8" ry="37.79"/> </g> <g> <ellipse cx="356.97" cy="396" rx="50.27" ry="79.84"/> <ellipse cx="383.45" cy="396" rx="23.8" ry="37.79"/> </g></svg>
+      <span class="icon-name type-caption">eggs</span>
+    </div>
+    <div class="icon-cell token-searchable" data-search="icon lips" style="color:#F7F4EB">
+      <svg class="guide-icon" viewBox="175 318 261 172" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="lips icon" role="img"><path d="M306,481.41c59.24.07,111.13-18.94,122.04-79.98,1.96-10.99-18.53-47.86-50.81-66.08-45.64-25.76-71.23,10.97-71.23,10.97,0,0-25.59-36.73-71.23-10.97-32.28,18.22-52.78,55.09-50.81,66.08,10.91,61.04,62.81,80.05,122.04,79.98"/> <g> <g> <path d="M283.67,389.84c6.28-3.05,13.96-4.98,22.33-5.35"/> <path d="M209.31,404.75h30.25c9.19,0,18.25-2.12,26.48-6.19l17.63-8.72"/> </g> <g> <path d="M328.33,389.84c-6.28-3.05-13.96-4.98-22.33-5.35"/> <path d="M402.69,404.75h-30.25c-9.19,0-18.25-2.12-26.48-6.19l-17.63-8.72"/> </g> </g> <g> <g> <path d="M328.33,419.67c-6.28,3.05-13.96,4.98-22.33,5.35"/> <path d="M402.69,404.75h-30.25c-9.19,0-18.25,2.12-26.48,6.19l-17.63,8.72"/> </g> <g> <path d="M283.67,419.67c6.28,3.05,13.96,4.98,22.33,5.35"/> <path d="M209.31,404.75h30.25c9.19,0,18.25,2.12,26.48,6.19l17.63,8.72"/> </g> </g></svg>
+      <span class="icon-name type-caption">lips</span>
+    </div>
+    <div class="icon-cell token-searchable" data-search="icon frog" style="color:#F7F4EB">
+      <svg class="guide-icon" viewBox="209 304 191 183" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" aria-label="frog icon" role="img"><path d="M270.67,402.97c26.87,1.88,51.02,27.88,54.66,58.83h11.33c6.88,0,12.46,6.47,12.46,14.46h0v3.09"/> <circle cx="316.3" cy="336.54" r="10.32"/> <path d="M217.27,413.23c0-41.61,33.73-75.35,75.35-75.35h0c0-13.97,10.67-25.29,23.82-25.29s23.82,11.32,23.82,25.29c0,.03,0,.07,0,.1l36.05,6.99c14.43,2.8,19.74,20.68,9.18,30.9l-38.23,36.98,23.07,50.5h14.09c4.16,0,7.54,3.58,7.54,8.01v8.01h-59.86l18.96.05c-35.13-.01-80.88-.02-107.59-.03-15.39,0-27.53-14.04-26.08-30.31l-.12-35.83Z"/></svg>
+      <span class="icon-name type-caption">frog</span>
+    </div>
   </div>
-  <p class="type-body-sm note">Full SVG set lives in <code>kissd-website src/components/ui/BrandIcon.tsx</code>. Sizes in the hero pair: starburst 80, robot 90.</p>
+  <a class="logo-pack-btn" href="/icons/kissd-icon-pack.zip" download aria-label="Download the icon pack zip with all eight marks">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.5 6.5 8 10l3.5-3.5M3 13.5h10" /></svg>
+    Download the icon pack — eight marks (.zip)
+  </a>
+  <p class="type-body-sm note">Canon SVGs live in <code>public/icons/</code> (paths in <code>tokens → icons.assets</code>):
+  tight viewBoxes, <code>stroke: currentColor</code> at width 2 — the thin cut for large sizes; use a heavier stroke below ~48px.</p>
 </section>
 
 <!-- ============================================================
@@ -543,7 +610,7 @@ export const GUIDE_HTML = String.raw`
 
 <footer class="guide-footer">
   <span class="type-caption">KISSD Design · generated from <a href="https://github.com/kissdstudio/kissd-design">kissdstudio/kissd-design</a></span>
-  <span class="type-caption">Edit docs/index.html → push → auto-deploys</span>
+  <span class="type-caption">Guide source: <code>app/system/guide-markup.ts</code> · tokens: <code>tokens/*.json</code> → npm run build</span>
 </footer>
 
 
