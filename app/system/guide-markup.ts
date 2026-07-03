@@ -56,7 +56,7 @@ export const GUIDE_HTML = String.raw`
     <img src="/logo/kissd-logo-red.png" alt="kissd wordmark in red on black — the primary colorway" />
     <span class="logo-hero-label"><strong>Primary — red on black.</strong> Red is the wordmark
     color: when KISSD itself is speaking, it speaks in red. The default when nothing else decides.</span>
-    <button class="copy-token" type="button" data-copy="/logo/kissd-logo-red.png" aria-label="Copy red logo asset path">Copy</button>
+    <a class="copy-token" href="/logo/kissd-logo-red.png" download aria-label="Download the red logo PNG">Download</a>
   </div>
 
   <h3 class="type-card-title sub">ON BLACK — ANY PALETTE COLOR</h3>
@@ -64,27 +64,27 @@ export const GUIDE_HTML = String.raw`
     <div class="logo-card on-black token-searchable" data-search="logo red primary wordmark">
       <img src="/logo/kissd-logo-red.png" alt="kissd wordmark in red" />
       <span class="logo-name">Red — Primary</span>
-      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-red.png" aria-label="Copy red logo path">Copy</button>
+      <a class="copy-token" href="/logo/kissd-logo-red.png" download aria-label="Download the red logo PNG">Download</a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo off white offwhite system chrome wordmark">
       <img src="/logo/kissd-logo-offwhite.png" alt="kissd wordmark in off-white" />
       <span class="logo-name">Off White — System</span>
-      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-offwhite.png" aria-label="Copy off-white logo path">Copy</button>
+      <a class="copy-token" href="/logo/kissd-logo-offwhite.png" download aria-label="Download the off-white logo PNG">Download</a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo magenta pink wordmark">
       <img src="/logo/kissd-logo-magenta.png" alt="kissd wordmark in magenta" />
       <span class="logo-name">Magenta</span>
-      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-magenta.png" aria-label="Copy magenta logo path">Copy</button>
+      <a class="copy-token" href="/logo/kissd-logo-magenta.png" download aria-label="Download the magenta logo PNG">Download</a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo lime acid wordmark">
       <img src="/logo/kissd-logo-lime.png" alt="kissd wordmark in lime" />
       <span class="logo-name">Lime</span>
-      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-lime.png" aria-label="Copy lime logo path">Copy</button>
+      <a class="copy-token" href="/logo/kissd-logo-lime.png" download aria-label="Download the lime logo PNG">Download</a>
     </div>
     <div class="logo-card on-black token-searchable" data-search="logo grey gray wordmark">
       <img src="/logo/kissd-logo-grey.png" alt="kissd wordmark in grey" />
       <span class="logo-name">Grey</span>
-      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-grey.png" aria-label="Copy grey logo path">Copy</button>
+      <a class="copy-token" href="/logo/kissd-logo-grey.png" download aria-label="Download the grey logo PNG">Download</a>
     </div>
   </div>
   <p class="type-caption note">Off-white on black is the system variant — quiet chrome like tool
@@ -95,22 +95,22 @@ export const GUIDE_HTML = String.raw`
     <div class="logo-card on-field token-searchable" data-search="logo black on red field poster" style="background:#FA4900">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on red field" />
       <span class="logo-name">On Red</span>
-      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
     </div>
     <div class="logo-card on-field token-searchable" data-search="logo black on magenta field poster" style="background:#FB6DFD">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on magenta field" />
       <span class="logo-name">On Magenta</span>
-      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
     </div>
     <div class="logo-card on-field token-searchable" data-search="logo black on lime field poster" style="background:#E1FF1C">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on lime field" />
       <span class="logo-name">On Lime</span>
-      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
     </div>
     <div class="logo-card on-field token-searchable" data-search="logo black on grey field poster" style="background:#B5ADA8">
       <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on grey field" />
       <span class="logo-name">On Grey</span>
-      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+      <a class="copy-token dark" href="/logo/kissd-logo-black.png" download aria-label="Download the black logo PNG">Download</a>
     </div>
   </div>
 
