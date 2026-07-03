@@ -4,7 +4,10 @@
    (generated — never edit that one here).
    ============================================================ */
 
-.guide-root * { box-sizing: border-box; margin: 0; padding: 0; }
+/* :where() keeps these scoped to the guide subtree WITHOUT raising their
+   specificity — the reset must stay weaker than single-class rules like the
+   generated .tool-* styles, exactly as the original unscoped reset was. */
+:where(.guide-root) * { box-sizing: border-box; margin: 0; padding: 0; }
 
 .guide-root {
   --pad-x: 24px;
@@ -29,12 +32,12 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.guide-root :focus-visible {
+:where(.guide-root) :focus-visible {
   outline: 2px solid var(--color-kissd-lime);
   outline-offset: 4px;
 }
 
-.guide-root [hidden] { display: none !important; }
+:where(.guide-root) [hidden] { display: none !important; }
 
 .guide-root .note,
 .guide-root .token-table,
@@ -46,7 +49,7 @@
   font-weight: 400;
 }
 
-.guide-root code {
+:where(.guide-root) code {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.9em;
   color: var(--color-kissd-lime);
@@ -55,9 +58,9 @@
   border-radius: 3px;
 }
 
-.guide-root a { color: inherit; }
+:where(.guide-root) a { color: inherit; }
 
-.guide-root section, .guide-root .masthead {
+:where(.guide-root) section, :where(.guide-root) .masthead {
   padding: 96px var(--pad-x);
   border-bottom: 1px solid var(--hairline);
   max-width: 1400px;
@@ -69,10 +72,10 @@
    margins collapse, so blocks with larger explicit margins keep
    them. Exceptions: specimens stay flush (they're a bordered
    list) and a heading's supporting note hugs its heading. */
-.guide-root section > * + * { margin-top: 40px; }
-.guide-root section > .specimen + .specimen { margin-top: 0; }
-.guide-root section > h3.sub + .note { margin-top: 12px; }
-.guide-root section > .section-context + .note { margin-top: 12px; }
+:where(.guide-root) section > * + * { margin-top: 40px; }
+:where(.guide-root) section > .specimen + .specimen { margin-top: 0; }
+:where(.guide-root) section > h3.sub + .note { margin-top: 12px; }
+:where(.guide-root) section > .section-context + .note { margin-top: 12px; }
 
 /* ── Eyebrow row ─────────────────────────────────────────── */
 .guide-root .eyebrow-row {

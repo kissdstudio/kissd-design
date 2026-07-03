@@ -530,7 +530,7 @@ export const GUIDE_HTML = String.raw`
     </ul>
     <ul class="type-body rules-list never">
       <li>New colors or gradients</li>
-      <li>Forbidden pairings (see 01)</li>
+      <li>Forbidden pairings (see 02 Color)</li>
       <li>Pale decorative labels inside body-safe cards</li>
       <li>Inline pill buttons or tags in heading/prose text</li>
       <li>AI-SaaS gradient sludge</li>
