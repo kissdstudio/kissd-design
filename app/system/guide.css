@@ -109,7 +109,7 @@
 .guide-root .sticky-toc {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: var(--kissd-z-sticky);
 }
 .guide-root .toc a {
   text-decoration: none;
@@ -149,9 +149,9 @@
 .guide-root .section-context {
   display: block;
   margin-top: -4px;
-  max-width: 640px;
+  max-width: var(--kissd-measure-prose);
 }
-.guide-root .note { max-width: 640px; margin-bottom: 24px; }
+.guide-root .note { max-width: var(--kissd-measure-prose); margin-bottom: 24px; }
 
 /* ── Color swatches ──────────────────────────────────────── */
 .guide-root .swatch-grid {

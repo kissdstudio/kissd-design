@@ -312,7 +312,7 @@ export const GUIDE_HTML = String.raw`
     <span class="type-eyebrow dim">03</span>
   </div>
   <h2 class="type-section-title">HELVETICA NEUE.<br />LIGHT DISPLAY. CLEAR HIERARCHY.</h2>
-  <p class="type-intro" style="max-width:680px">
+  <p class="type-intro" style="max-width:var(--kissd-measure-intro)">
     Surface decides type. Brand/display surfaces can use uppercase Light (300) at scale.
     Tool surfaces, docs, dashboards, and agent-generated workspaces default to sentence case,
     clearer Regular (400) UI text, and the generated <code>.tool-*</code> classes.
@@ -403,7 +403,7 @@ export const GUIDE_HTML = String.raw`
     <span class="type-eyebrow dim">05</span>
   </div>
   <h2 class="type-section-title">ONE CURVE,<br />FOUR SPEEDS</h2>
-  <p class="type-intro" style="max-width:680px">
+  <p class="type-intro" style="max-width:var(--kissd-measure-intro)">
     Everything eases with <code>cubic-bezier(0.22, 1, 0.36, 1)</code> — fast out,
     long settle. Marquees and spins are linear. Durations: micro 0.3s (hovers) ·
     base 0.5s (most transitions) · slow 0.7s (large media) · reveal 0.9s (headlines).
@@ -442,7 +442,7 @@ export const GUIDE_HTML = String.raw`
     <span class="type-eyebrow dim">06</span>
   </div>
   <h2 class="type-section-title">LINE-ART FAMILY</h2>
-  <p class="type-intro" style="max-width:680px">
+  <p class="type-intro" style="max-width:var(--kissd-measure-intro)">
     Eight custom marks: starburst, lips/fangs, robot, rock-hand, eye, eggs, lips, frog.
     Thicker stroke at small sizes, thinner at large (brand book rule).
     Inline with type, icons share the cap-height of adjacent all-caps text.

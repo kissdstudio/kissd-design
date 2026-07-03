@@ -4,9 +4,9 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 
 ## Read order
 
-1. `tokens/core.json` — brand/display colors, type scale, spacing, radii, motion, icons. Type values are canon for kissd-website-style brand surfaces.
+1. `tokens/core.json` — brand/display colors, type scale, spacing, radii, motion, icons, breakpoints, z-index, measure, grid. Type values are canon for kissd-website-style brand surfaces.
 2. `tokens/semantic.json` — color roles, **approved/forbidden pairings** (machine-checkable: never emit a forbidden foreground/background pair), copy rules.
-3. `tokens/modes/poster.json` or `tokens/modes/tool.json` — pick the temperature for the surface you’re building. Marketing/campaign/deck cover → poster. Dashboard/internal/docs/operator UI → tool. Website-like brand pages → core defaults.
+3. `tokens/modes/poster.json` or `tokens/modes/tool.json` — pick the temperature for the surface you’re building. Marketing/campaign/deck cover → poster (generated `.poster-*` classes: display/body leading + full-bleed field classes). Dashboard/internal/docs/operator UI → tool (generated `.tool-*` classes). Website-like brand pages → core defaults.
 4. `patterns/*.md` — before inventing a UI pattern, check whether one exists. Each pattern describes anatomy, tokens, states, accessibility, and canonical code references.
 
 ## Hard rules
@@ -27,8 +27,10 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 
 Prefer the generated artifacts over hand-rolling values:
 
-- CSS variables + `.type-*` + `.tool-*` classes: `css/kissd.css`
-- Tailwind: `tailwind/preset.ts`, or use the `kissd-*` / `kissd-tool-*` token names the preset defines
+- CSS variables + `.type-*` + `.tool-*` + `.poster-*` classes: `css/kissd.css`
+- Layer/measure scales: `var(--kissd-z-*)` and `var(--kissd-measure-*)` — never ad hoc z-index or content-width numbers
+- Tailwind: CSS-first (`@kissd/design/css`) preferred; config-based setups import `@kissd/design/tailwind` (plain-JS `preset.mjs`)
+- Brand assets: logo PNGs in `public/logo/` (paths in `tokens → wordmark.logo.assets`), icon SVGs in `public/icons/` (paths in `tokens → icons.assets`) — never redraw either
 - Package exports: `@kissd/design/css`, `@kissd/design/tailwind`, `@kissd/design/tokens/core`, `@kissd/design/tokens/semantic`
 
 If you must inline a value (e.g. in a non-Tailwind context), copy it from `tokens/` and cite the token name in a comment.

@@ -175,6 +175,20 @@
   --tool-card-padding: 24px;
   --tool-gap-tight: 16px;
   --tool-gap-card: 24px;
+
+  --poster-display-leading: 0.7;
+  --poster-display-weight: 300;
+  --poster-body-leading: 1.0;
+  --poster-body-weight: 400;
+
+  --kissd-z-base: 0;
+  --kissd-z-raised: 10;
+  --kissd-z-sticky: 20;
+  --kissd-z-chrome: 50;
+  --kissd-z-overlay: 100;
+  --kissd-measure-prose: 640px;
+  --kissd-measure-intro: 680px;
+  --kissd-measure-section: 1400px;
 }
 
 .type-hero {
@@ -576,4 +590,42 @@ select.tool-input {
   font-size: 12px;
   margin-right: 10px;
   padding: 6px 11px;
+}
+
+.poster-display {
+  font-family: var(--kissd-font-stack);
+  font-weight: var(--poster-display-weight);
+  line-height: var(--poster-display-leading);
+  text-transform: uppercase;
+}
+
+.poster-body {
+  font-family: var(--kissd-font-stack);
+  font-weight: var(--poster-body-weight);
+  line-height: var(--poster-body-leading);
+}
+
+.poster-field-red {
+  background: #FA4900;
+  color: #191919;
+}
+
+.poster-field-magenta {
+  background: #FB6DFD;
+  color: #191919;
+}
+
+.poster-field-lime {
+  background: #E1FF1C;
+  color: #191919;
+}
+
+.poster-field-grey {
+  background: #B5ADA8;
+  color: #191919;
+}
+
+.poster-field-black {
+  background: #191919;
+  color: #F7F4EB;
 }

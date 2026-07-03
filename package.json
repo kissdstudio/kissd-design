@@ -9,13 +9,16 @@
     "README.md",
     "css/",
     "patterns/",
+    "public/logo/",
+    "public/icons/",
     "scripts/",
     "tailwind/",
     "tokens/"
   ],
   "exports": {
     "./css": "./css/kissd.css",
-    "./tailwind": "./tailwind/preset.ts",
+    "./tailwind": "./tailwind/preset.mjs",
+    "./tailwind/preset.ts": "./tailwind/preset.ts",
     "./tokens/core": "./tokens/core.json",
     "./tokens/semantic": "./tokens/semantic.json",
     "./tokens/modes/poster": "./tokens/modes/poster.json",
@@ -35,7 +38,8 @@
     "validate:contrast": "node scripts/validate-contrast.mjs",
     "validate:docs": "node scripts/validate-docs.mjs",
     "validate:generated": "node scripts/validate-generated.mjs",
-    "validate": "npm run build:tokens && npm run validate:tokens && npm run validate:contrast && npm run validate:docs && npm run validate:generated"
+    "validate:website": "node scripts/validate-website-sync.mjs",
+    "validate": "npm run build:tokens && npm run validate:tokens && npm run validate:contrast && npm run validate:docs && npm run validate:generated && npm run validate:website"
   },
   "engines": {
     "node": ">=20"

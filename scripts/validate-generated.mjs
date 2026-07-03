@@ -5,7 +5,13 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const generated = ["css/kissd.css", "tailwind/preset.ts", "public/logo/kissd-logo-pack.zip"];
+const generated = [
+  "css/kissd.css",
+  "tailwind/preset.ts",
+  "tailwind/preset.mjs",
+  "public/logo/kissd-logo-pack.zip",
+  "public/icons/kissd-icon-pack.zip",
+];
 const before = new Map(generated.map((file) => [file, readFileSync(join(root, file))]));
 const result = spawnSync(process.execPath, [join(root, "scripts/build.mjs")], { cwd: root, stdio: "inherit" });
 if (result.status !== 0) process.exit(result.status ?? 1);

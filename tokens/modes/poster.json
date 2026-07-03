@@ -19,5 +19,12 @@
       "value": 400,
       "comment": "Body-size text on solid color fields uses Regular — Light (300) strokes disappear against saturated color. Display-size type may stay Light when contrast allows."
     }
-  }
+  },
+  "cssVariables": {
+    "display-leading": "0.7",
+    "display-weight": "300",
+    "body-leading": "1.0",
+    "body-weight": "400"
+  },
+  "generated": "build.mjs emits --poster-* variables plus .poster-display, .poster-body, and .poster-field-{color} classes (full-bleed fields with the pairing-law text color baked in)."
 }

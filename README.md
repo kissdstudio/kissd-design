@@ -17,8 +17,11 @@
 
 ```
 tokens/                  the canon (core.json, semantic.json, modes/)
-css/kissd.css            GENERATED — CSS variables + .type-* + .tool-* classes
-tailwind/preset.ts       GENERATED — Tailwind preset
+css/kissd.css            GENERATED — CSS variables + .type-* + .tool-* + .poster-* classes
+tailwind/preset.ts       GENERATED — Tailwind preset (TypeScript flavor)
+tailwind/preset.mjs      GENERATED — Tailwind preset (plain JS — the zero-config import)
+public/logo/             canon logo PNGs + GENERATED kissd-logo-pack.zip
+public/icons/            canon icon SVGs + GENERATED kissd-icon-pack.zip
 app/                     Next.js hub (design system guide + tools)
 app/system/guide-markup.ts  guide copy/HTML source
 patterns/                self-contained recurring pattern specs
@@ -31,17 +34,18 @@ package.json             private @kissd/design export contract
 ## Workflow
 
 1. Edit `tokens/*.json` (or `app/system/guide-markup.ts` for guide copy).
-2. `npm run build` — regenerates CSS/preset and builds the Next.js hub.
-3. `npm run validate` — checks tokens, contrast, docs affordances, and generated output drift.
+2. `npm run build` — regenerates CSS/presets/asset packs and builds the Next.js hub.
+3. `npm run validate` — checks tokens, contrast, docs affordances, generated output drift, and (when the sibling repo is present) kissd-website sync.
 4. Commit + push. Vercel redeploys the Next.js hub automatically.
 
-Never edit `css/kissd.css` or `tailwind/preset.ts` by hand — they are build output.
+Never edit `css/kissd.css`, `tailwind/preset.{ts,mjs}`, or the asset pack zips by hand — they are build output.
 
 ## Consumers
 
-- **kissd-website** — reference implementation for brand/display web surfaces
+- **kissd-website** — the reference implementation these tokens were originally *extracted from*. It does not import this package; `npm run validate:website` drift-checks it (brand hexes, font, pattern citations) when both repos are on the same machine. If they disagree, that’s a bug in one of them — Dylan decides which.
 - **Internal tools / dashboards** — use generated `.tool-*` classes from `css/kissd.css`
-- **Tailwind projects** — import `@kissd/design/tailwind`
+- **Poster/campaign surfaces** — use generated `.poster-*` classes (display/body leading + full-bleed field classes with pairing-law text colors)
+- **Tailwind projects** — CSS-first (import `@kissd/design/css`) is the preferred, zero-config path. Config-based setups can import `@kissd/design/tailwind` (resolves the plain-JS `preset.mjs`; the `.ts` flavor is at `@kissd/design/tailwind/preset.ts` for TS-aware loaders).
 - **The design guide** — human-browsable, served from the Next.js hub at `/system`
 - **Agents** — see [AGENTS.md](AGENTS.md)
 - **`/brand-check`** — validates work against `tokens/semantic.json`

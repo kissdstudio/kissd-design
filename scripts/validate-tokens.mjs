@@ -79,6 +79,37 @@ for (const name of requiredToolVars) {
   if (!tool.cssVariables?.[name]) fail(`tokens/modes/tool.json missing cssVariables.${name}`);
 }
 
+const requiredPosterVars = ["display-leading", "display-weight", "body-leading", "body-weight"];
+for (const name of requiredPosterVars) {
+  if (!poster.cssVariables?.[name]) fail(`tokens/modes/poster.json missing cssVariables.${name}`);
+}
+
+// KISSD has no error color ("use copy, not color") — no token or generated
+// identifier may introduce error/alert/success semantics as a color.
+const statusColorPattern = /\b(error|danger|alert|success|warning)\b/i;
+function scanKeys(value, path) {
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => scanKeys(item, `${path}[${index}]`));
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      if (statusColorPattern.test(key)) {
+        fail(`${path}.${key}: status-color token names are forbidden — KISSD has no error color; use copy, not color`);
+      }
+      scanKeys(item, `${path}.${key}`);
+    }
+  }
+}
+scanKeys({ core, poster, tool }, "tokens");
+try {
+  const generatedCss = readFileSync(join(root, "css/kissd.css"), "utf8");
+  const badVar = generatedCss.match(/--[a-z-]*(error|danger|alert|success|warning)[a-z-]*/i);
+  if (badVar) fail(`css/kissd.css defines '${badVar[0]}' — status-color variables are forbidden (KISSD has no error color)`);
+} catch {
+  // generated css absent (fresh clone before build) — validate-generated covers staleness
+}
+
 if (!semantic.copy?.headingRules?.toolSystem) fail("semantic.copy.headingRules.toolSystem is required");
 if (!semantic.copy?.companyName?.includes("kissd")) fail("semantic.copy.companyName must mention lowercase kissd wordmark/domain usage");
 if (!semantic.copy?.quotes?.includes("U+2019")) fail("semantic.copy.quotes must specify curly apostrophe U+2019");
