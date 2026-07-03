@@ -25,23 +25,137 @@ export const GUIDE_HTML = String.raw`
 </header>
 
 <nav class="toc sticky-toc type-nav-link" aria-label="Design guide sections">
-  <a href="#color">01 Color</a>
-  <a href="#type">02 Typography</a>
-  <a href="#spacing">03 Spacing</a>
-  <a href="#motion">04 Motion</a>
-  <a href="#icons">05 Icons</a>
-  <a href="#patterns">06 Patterns</a>
-  <a href="#rules">07 Rules</a>
+  <a href="#logo">01 Logo</a>
+  <a href="#color">02 Color</a>
+  <a href="#type">03 Typography</a>
+  <a href="#spacing">04 Spacing</a>
+  <a href="#motion">05 Motion</a>
+  <a href="#icons">06 Icons</a>
+  <a href="#patterns">07 Patterns</a>
+  <a href="#rules">08 Rules</a>
 </nav>
 
 <!-- ============================================================
      01 COLOR
      ============================================================ -->
+<section id="logo">
+  <div class="eyebrow-row">
+    <span class="type-eyebrow">Logo</span>
+    <span class="rule"></span>
+    <span class="type-eyebrow dim">01</span>
+  </div>
+  <h2 class="type-section-title">THE WORDMARK<br />SPEAKS IN RED</h2>
+  <p class="type-body-sm note">
+    One drawn wordmark: lowercase <strong>kissd</strong>, hairline strokes, never title case.
+    It follows the same pairing law as everything else — <strong>any palette color on black,
+    black on color fields, never color-on-color</strong>. Vector master: kissd_logo.ai;
+    the canon rasters below are 1000×538 with transparency.
+  </p>
+
+  <div class="logo-hero token-searchable" data-search="logo wordmark primary red on black default">
+    <img src="/logo/kissd-logo-red.png" alt="kissd wordmark in red on black — the primary colorway" />
+    <span class="logo-hero-label"><strong>Primary — red on black.</strong> Red is the wordmark
+    color: when KISSD itself is speaking, it speaks in red. The default when nothing else decides.</span>
+    <button class="copy-token" type="button" data-copy="/logo/kissd-logo-red.png" aria-label="Copy red logo asset path">Copy</button>
+  </div>
+
+  <h3 class="type-card-title sub">ON BLACK — ANY PALETTE COLOR</h3>
+  <div class="logo-grid">
+    <div class="logo-card on-black token-searchable" data-search="logo red primary wordmark">
+      <img src="/logo/kissd-logo-red.png" alt="kissd wordmark in red" />
+      <span class="logo-name">Red — Primary</span>
+      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-red.png" aria-label="Copy red logo path">Copy</button>
+    </div>
+    <div class="logo-card on-black token-searchable" data-search="logo off white offwhite system chrome wordmark">
+      <img src="/logo/kissd-logo-offwhite.png" alt="kissd wordmark in off-white" />
+      <span class="logo-name">Off White — System</span>
+      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-offwhite.png" aria-label="Copy off-white logo path">Copy</button>
+    </div>
+    <div class="logo-card on-black token-searchable" data-search="logo magenta pink wordmark">
+      <img src="/logo/kissd-logo-magenta.png" alt="kissd wordmark in magenta" />
+      <span class="logo-name">Magenta</span>
+      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-magenta.png" aria-label="Copy magenta logo path">Copy</button>
+    </div>
+    <div class="logo-card on-black token-searchable" data-search="logo lime acid wordmark">
+      <img src="/logo/kissd-logo-lime.png" alt="kissd wordmark in lime" />
+      <span class="logo-name">Lime</span>
+      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-lime.png" aria-label="Copy lime logo path">Copy</button>
+    </div>
+    <div class="logo-card on-black token-searchable" data-search="logo grey gray wordmark">
+      <img src="/logo/kissd-logo-grey.png" alt="kissd wordmark in grey" />
+      <span class="logo-name">Grey</span>
+      <button class="copy-token" type="button" data-copy="/logo/kissd-logo-grey.png" aria-label="Copy grey logo path">Copy</button>
+    </div>
+  </div>
+  <p class="type-caption note">Off-white on black is the system variant — quiet chrome like tool
+  surfaces, headers, and footers. Magenta, lime, and grey are expressive: campaign, poster, social.</p>
+
+  <h3 class="type-card-title sub">ON COLOR FIELDS — BLACK ONLY</h3>
+  <div class="logo-grid">
+    <div class="logo-card on-field token-searchable" data-search="logo black on red field poster" style="background:#FA4900">
+      <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on red field" />
+      <span class="logo-name">On Red</span>
+      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+    </div>
+    <div class="logo-card on-field token-searchable" data-search="logo black on magenta field poster" style="background:#FB6DFD">
+      <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on magenta field" />
+      <span class="logo-name">On Magenta</span>
+      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+    </div>
+    <div class="logo-card on-field token-searchable" data-search="logo black on lime field poster" style="background:#E1FF1C">
+      <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on lime field" />
+      <span class="logo-name">On Lime</span>
+      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+    </div>
+    <div class="logo-card on-field token-searchable" data-search="logo black on grey field poster" style="background:#B5ADA8">
+      <img src="/logo/kissd-logo-black.png" alt="black kissd wordmark on grey field" />
+      <span class="logo-name">On Grey</span>
+      <button class="copy-token dark" type="button" data-copy="/logo/kissd-logo-black.png" aria-label="Copy black logo path">Copy</button>
+    </div>
+  </div>
+
+  <h3 class="type-card-title sub">MINIMUM SIZE</h3>
+  <div class="logo-min token-searchable" data-search="logo minimum size 160px 20mm hairline text wordmark fallback">
+    <div class="logo-min-demo">
+      <img src="/logo/kissd-logo-offwhite.png" alt="kissd wordmark rendered at the 160px digital minimum" />
+      <span class="type-caption" style="color:#B5ADA8">160px — the digital floor</span>
+    </div>
+    <div class="logo-min-copy">
+      <p class="type-body-sm">
+        The hairline stroke is 0.66% of the logo’s width. Below ~155px it renders under one
+        screen pixel and the mark breaks apart, so the floor is <strong>160px wide on
+        screen</strong> and <strong>20mm in print</strong> (hairline ≈ 0.38pt).
+      </p>
+      <p class="type-body-sm">
+        Smaller than that — favicons, badges, dense chrome — switch to the text wordmark:
+        <span class="logo-text-fallback">kissd</span>
+      </p>
+    </div>
+  </div>
+
+  <h3 class="type-card-title sub">USE / AVOID</h3>
+  <div class="rules-grid">
+    <ul class="type-body rules-list">
+      <li>Red on black when nothing else decides</li>
+      <li>Off-white on black for quiet chrome</li>
+      <li>Black wordmark on red, magenta, lime, or grey fields</li>
+      <li>Lowercase kissd, always — the mark and the text fallback</li>
+      <li>Below 160px / 20mm: switch to the text wordmark</li>
+    </ul>
+    <ul class="type-body rules-list never">
+      <li>Color-on-color — no lime logo on magenta, ever</li>
+      <li>Redrawing, stretching, or restyling the mark</li>
+      <li>Recoloring outside the six-color palette</li>
+      <li>The drawn mark below minimum size</li>
+    </ul>
+  </div>
+</section>
+
 <section id="color">
   <div class="eyebrow-row">
     <span class="type-eyebrow">Color</span>
     <span class="rule"></span>
-    <span class="type-eyebrow dim">01</span>
+    <span class="type-eyebrow dim">02</span>
   </div>
   <h2 class="type-section-title">SIX COLORS.<br />THAT’S THE WHOLE PALETTE.</h2>
 
@@ -200,7 +314,7 @@ export const GUIDE_HTML = String.raw`
   <div class="eyebrow-row">
     <span class="type-eyebrow">Typography</span>
     <span class="rule"></span>
-    <span class="type-eyebrow dim">02</span>
+    <span class="type-eyebrow dim">03</span>
   </div>
   <h2 class="type-section-title">HELVETICA NEUE.<br />LIGHT DISPLAY. CLEAR HIERARCHY.</h2>
   <p class="type-intro" style="max-width:680px">
@@ -266,7 +380,7 @@ export const GUIDE_HTML = String.raw`
   <div class="eyebrow-row">
     <span class="type-eyebrow">Spacing &amp; Layout</span>
     <span class="rule"></span>
-    <span class="type-eyebrow dim">03</span>
+    <span class="type-eyebrow dim">04</span>
   </div>
   <h2 class="type-section-title">ONE RHYTHM</h2>
   <table class="token-table type-body-sm">
@@ -291,7 +405,7 @@ export const GUIDE_HTML = String.raw`
   <div class="eyebrow-row">
     <span class="type-eyebrow">Motion</span>
     <span class="rule"></span>
-    <span class="type-eyebrow dim">04</span>
+    <span class="type-eyebrow dim">05</span>
   </div>
   <h2 class="type-section-title">ONE CURVE,<br />FOUR SPEEDS</h2>
   <p class="type-intro" style="max-width:680px">
@@ -330,7 +444,7 @@ export const GUIDE_HTML = String.raw`
   <div class="eyebrow-row">
     <span class="type-eyebrow">Icons</span>
     <span class="rule"></span>
-    <span class="type-eyebrow dim">05</span>
+    <span class="type-eyebrow dim">06</span>
   </div>
   <h2 class="type-section-title">LINE-ART FAMILY</h2>
   <p class="type-intro" style="max-width:680px">
@@ -357,7 +471,7 @@ export const GUIDE_HTML = String.raw`
   <div class="eyebrow-row">
     <span class="type-eyebrow">Patterns</span>
     <span class="rule"></span>
-    <span class="type-eyebrow dim">06</span>
+    <span class="type-eyebrow dim">07</span>
   </div>
   <h2 class="type-section-title">USE THESE<br />PATTERNS FIRST</h2>
   <div class="pattern-grid">
@@ -380,7 +494,7 @@ export const GUIDE_HTML = String.raw`
   <div class="eyebrow-row">
     <span class="type-eyebrow">Rules &amp; Modes</span>
     <span class="rule"></span>
-    <span class="type-eyebrow dim">07</span>
+    <span class="type-eyebrow dim">08</span>
   </div>
   <h2 class="type-section-title">TWO TEMPERATURES</h2>
   <div class="mode-grid">

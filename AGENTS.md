@@ -21,6 +21,7 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 - One accent color per section/surface, chosen by meaning, not vibes (`tokens/semantic.json → accentLogic`): **interactive/live → lime** · **people/creators/creative-manifesto → magenta** · **everything else → red** (the default). Lime is earned by interactivity — never passive decoration. Max two accents per composition.
 - Typographer’s quotes in all rendered copy. Word apostrophes use `’` / `U+2019`, not straight ASCII `'` or prime `′` marks. kissd-website auto-converts via `smartQuotes`, but human-facing docs/tokens should use the correct mark directly.
 - "KISSD" uppercase in prose; lowercase "kissd" for wordmark/domain contexts unless a verified drawn-logo asset says otherwise.
+- The drawn logo (`tokens/core.json → wordmark.logo`, assets in `public/logo/`): **red on black is primary**; off-white on black for quiet chrome; on color fields the logo is **black only**; never color-on-color. Minimum width **160px digital / 20mm print** — below that, use the text wordmark (lowercase kissd) instead. Never redraw, restyle, or recolor the mark outside the palette.
 
 ## Building UI
 

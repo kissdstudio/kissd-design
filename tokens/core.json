@@ -135,6 +135,38 @@
 
   "wordmark": {
     "company": "KISSD (uppercase) in writing",
-    "logo": "kissd lowercase wordmark; any palette color on black, black on palette-color backgrounds"
+    "logo": {
+      "note": "The drawn kissd wordmark — lowercase, hairline. Vector master: kissd_logo.ai (kissd-redesign/assets/logos). Canon raster assets below, 1000×538 with transparency, served by the hub at these paths.",
+      "assets": {
+        "black": "/logo/kissd-logo-black.png",
+        "red": "/logo/kissd-logo-red.png",
+        "magenta": "/logo/kissd-logo-magenta.png",
+        "lime": "/logo/kissd-logo-lime.png",
+        "offwhite": "/logo/kissd-logo-offwhite.png",
+        "grey": "/logo/kissd-logo-grey.png"
+      },
+      "aspect": [1000, 538],
+      "colorways": {
+        "primary": {
+          "logo": "red",
+          "background": "black",
+          "why": "Red is the wordmark color — when KISSD itself is speaking, it speaks in red (see semantic accentLogic). Default when nothing else decides."
+        },
+        "system": {
+          "logo": "offwhite",
+          "background": "black",
+          "useFor": "quiet chrome: tool surfaces, site headers/footers, legal"
+        },
+        "onBlack": "any palette color, as display/expression (campaign, poster, social)",
+        "onColorFields": "black logo only, on red/magenta/lime/grey fields (poster/campaign)",
+        "forbidden": "color-on-color — the logo follows the approved pairing rules in semantic.pairings"
+      },
+      "minSize": {
+        "digitalWidthPx": 160,
+        "printWidthMm": 20,
+        "why": "The hairline stroke is 0.66% of logo width (measured: ~6.5px at 980px ink width). Below ~155px it renders under 1 screen pixel on 1× displays and the mark breaks; 20mm keeps it at ~0.38pt in print.",
+        "belowMinimum": "Use the text wordmark instead — lowercase kissd, Helvetica Neue — as the hub header does."
+      }
+    }
   }
 }
