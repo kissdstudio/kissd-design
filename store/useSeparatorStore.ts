@@ -12,11 +12,11 @@ import {
   hexToRgb01,
   luminance01,
   PALETTE,
-  recommendHeadline,
   type HeadlineColor,
   type PaletteKey,
 } from '@/lib/separator/palette'
 import { computeGhostAmp } from '@/lib/separator/calibrate'
+import { evaluateHeadline, type HeadlinePairing } from '@/lib/separator/pairing'
 
 export type ColorSelection = PaletteKey | 'custom'
 
@@ -111,8 +111,13 @@ export function selectAccentRgb01(s: SeparatorState): [number, number, number] {
   return hexToRgb01(selectAccentHex(s))
 }
 
+/** Canon-aware pairing verdict for the current field (see lib/separator/pairing.ts). */
+export function selectHeadlinePairing(s: SeparatorState): HeadlinePairing {
+  return evaluateHeadline(selectAccentHex(s))
+}
+
 export function selectHeadline(s: SeparatorState): HeadlineColor {
-  return recommendHeadline(selectAccentHex(s))
+  return selectHeadlinePairing(s).headline
 }
 
 /** Per-color ghost amount derived from imageStrength + the accent's luminance. */

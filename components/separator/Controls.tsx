@@ -25,14 +25,15 @@ import {
   selectAccentHex,
   selectColorSlug,
   selectGhostAmp,
-  selectHeadline,
+  selectHeadlinePairing,
   useSeparatorStore,
 } from '@/store/useSeparatorStore'
 
 export function Controls() {
   const store = useSeparatorStore()
   const accentHex = useSeparatorStore(selectAccentHex)
-  const headline = useSeparatorStore(selectHeadline)
+  const pairing = selectHeadlinePairing(store)
+  const headline = pairing.headline
   const { w: outW, h: outH } = outputDims(store.aspect, store.resolution)
   const [hexDraft, setHexDraft] = useState(store.customHex)
   const [busy, setBusy] = useState(false)
@@ -155,15 +156,26 @@ export function Controls() {
             />
           </div>
 
-          <div className="mt-3 flex items-center justify-between rounded bg-[var(--tool-panel-2)] px-3 py-2">
-            <span className="text-[11px] text-[var(--tool-muted)]">Recommended headline</span>
-            <span className="flex items-center gap-2">
-              <span
-                className="inline-block h-3 w-3 rounded-full ring-1 ring-[var(--tool-line-strong)]"
-                style={{ backgroundColor: headline === 'white' ? '#F7F4EB' : '#191919' }}
-              />
-              <span className="text-xs text-[var(--tool-ink)]">{headline}</span>
-            </span>
+          <div className="mt-3 rounded bg-[var(--tool-panel-2)] px-3 py-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] text-[var(--tool-muted)]">Recommended headline</span>
+              <span className="flex items-center gap-2">
+                <span
+                  className="inline-block h-3 w-3 rounded-full ring-1 ring-[var(--tool-line-strong)]"
+                  style={{ backgroundColor: headline === 'white' ? '#F7F4EB' : '#191919' }}
+                />
+                <span className="text-xs text-[var(--tool-ink)]">{headline}</span>
+              </span>
+            </div>
+            <p className="mt-1 text-[10px] leading-relaxed text-[var(--tool-faint)]">
+              {pairing.brandMatch
+                ? pairing.approved
+                  ? `${headline === 'white' ? 'off-white' : 'black'} on ${pairing.brandMatch} — approved pairing`
+                  : `✕ ${pairing.note ?? 'no approved display pairing'}`
+                : 'off-palette custom — the pairing law does not apply'}
+              {` · contrast ${pairing.contrast.toFixed(1)}:1`}
+              {pairing.approved && pairing.note ? ` · ${pairing.note}` : ''}
+            </p>
           </div>
         </Section>
 
