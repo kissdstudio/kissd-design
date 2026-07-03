@@ -576,14 +576,6 @@
   letter-spacing: 0.01em;
   color: var(--color-kissd-offwhite);
 }
-.guide-root .logo-hero .copy-token,
-.guide-root .logo-card .copy-token {
-  top: 12px;
-  right: 12px;
-  bottom: auto;
-  text-decoration: none;
-}
-
 .guide-root .logo-pack-btn {
   display: inline-flex;
   align-items: center;
