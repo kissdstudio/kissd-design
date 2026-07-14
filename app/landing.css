@@ -1,0 +1,186 @@
+/* ============================================================
+   landing.css — the hub's poster front door (app/page.tsx).
+   Scoped under .landing-root so nothing leaks into tool pages.
+   Element-level rules use :where() to stay low-specificity.
+   Brand values come from css/kissd.css (generated).
+   ============================================================ */
+
+.landing-root {
+  --lp-pad-x: 24px;
+  background: var(--color-kissd-black);
+  color: var(--color-kissd-offwhite);
+  font-family: var(--kissd-font-stack);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  /* Fill the viewport when content is short, but never let the flex parent
+     shrink us below our content — that would spill unscrollably (min-height on a
+     flex item overrides the content-based auto-minimum, so shrink must be off). */
+  min-height: 100%;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) {
+  .landing-root { --lp-pad-x: 64px; }
+}
+:where(.landing-root) * { box-sizing: border-box; }
+
+/* Staggered entrance — respects reduced-motion. */
+@keyframes lp-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.landing-root .lp-reveal {
+  opacity: 0;
+  animation: lp-fade-up 0.9s var(--kissd-ease) forwards;
+  animation-delay: var(--lp-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-root .lp-reveal { opacity: 1; animation: none; }
+  .landing-root .lp-starburst { animation: none; }
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.landing-root .lp-hero {
+  position: relative;
+  max-width: var(--kissd-measure-section);
+  margin: 0 auto;
+  padding: clamp(56px, 12vh, 128px) var(--lp-pad-x) clamp(40px, 7vh, 72px);
+}
+.landing-root .lp-eyebrow {
+  color: var(--color-kissd-red);
+  margin-bottom: 20px;
+}
+.landing-root .lp-title {
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.88;
+  font-size: clamp(2.75rem, 9vw, 7.5rem);
+  max-width: 15ch;
+}
+.landing-root .lp-sub {
+  margin-top: 28px;
+  max-width: var(--kissd-measure-prose);
+  color: var(--color-kissd-grey);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+}
+.landing-root .lp-starburst {
+  position: absolute;
+  top: clamp(40px, 9vh, 96px);
+  right: var(--lp-pad-x);
+  width: clamp(64px, 12vw, 128px);
+  height: clamp(64px, 12vw, 128px);
+  color: var(--color-kissd-lime);
+  animation: lp-spin 14s linear infinite;
+}
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+
+/* ── Palette band ─────────────────────────────────────────── */
+.landing-root .lp-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  max-width: var(--kissd-measure-section);
+  margin: 0 auto;
+  padding: 0 var(--lp-pad-x);
+}
+.landing-root .lp-swatch {
+  position: relative;
+  min-height: 132px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 4px;
+  transform: translateY(0);
+  transition: transform 0.3s var(--kissd-ease);
+}
+.landing-root .lp-swatch:hover { transform: translateY(-6px); }
+.landing-root .lp-swatch .lp-swatch-name {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.landing-root .lp-swatch .lp-swatch-hex {
+  font-size: 11px;
+  opacity: 0.7;
+  transition: opacity 0.3s var(--kissd-ease);
+}
+.landing-root .lp-swatch:hover .lp-swatch-hex { opacity: 1; }
+
+/* ── Entry cards ──────────────────────────────────────────── */
+.landing-root .lp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  max-width: var(--kissd-measure-section);
+  margin: 0 auto;
+  padding: clamp(40px, 7vh, 72px) var(--lp-pad-x) clamp(56px, 12vh, 112px);
+}
+.landing-root .lp-card {
+  --lp-accent: var(--color-kissd-red);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  min-height: 208px;
+  border: 1px solid rgba(181, 173, 168, 0.2);
+  border-radius: 6px;
+  background: rgba(247, 244, 235, 0.02);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: transform 0.4s var(--kissd-ease), border-color 0.4s var(--kissd-ease),
+    background-color 0.4s var(--kissd-ease);
+}
+.landing-root .lp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--lp-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--kissd-ease);
+}
+.landing-root .lp-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--lp-accent);
+  background: rgba(247, 244, 235, 0.04);
+}
+.landing-root .lp-card:hover::before { transform: scaleX(1); }
+.landing-root .lp-card-icon {
+  width: 52px;
+  height: 52px;
+  color: var(--lp-accent);
+  transition: transform 0.4s var(--kissd-ease);
+}
+.landing-root .lp-card:hover .lp-card-icon { transform: rotate(-6deg) scale(1.06); }
+.landing-root .lp-card-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.landing-root .lp-card-body {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-kissd-grey);
+}
+.landing-root .lp-card-cta {
+  margin-top: auto;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lp-accent);
+}
+
+/* ── Narrow screens ───────────────────────────────────────── */
+@media (max-width: 560px) {
+  .landing-root .lp-palette { grid-template-columns: repeat(3, 1fr); }
+  .landing-root .lp-swatch { min-height: 104px; }
+  .landing-root .lp-starburst { top: auto; bottom: calc(100% - 44px); }
+}
