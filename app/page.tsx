@@ -116,11 +116,11 @@ export default function HomePage() {
             style={{ ['--lp-accent' as string]: t.accent }}
           >
             {t.icon}
-            <div className="flex flex-col gap-2">
-              <h2 className="lp-card-title">{t.title}</h2>
-              <p className="lp-card-body">{t.body}</p>
+            <div className="lp-card-text">
+              <h2 className="type-card-title">{t.title}</h2>
+              <p className="type-body lp-card-body">{t.body}</p>
             </div>
-            <span className="lp-card-cta">{t.cta} →</span>
+            <span className="type-eyebrow lp-card-cta">{t.cta} →</span>
           </Link>
         ))}
       </div>

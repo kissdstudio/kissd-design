@@ -158,23 +158,16 @@
   transition: transform 0.4s var(--kissd-ease);
 }
 .landing-root .lp-card:hover .lp-card-icon { transform: rotate(-6deg) scale(1.06); }
-.landing-root .lp-card-title {
-  font-size: 1.5rem;
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 1;
+/* Type follows the canon scale (.type-card-title / .type-body / .type-eyebrow);
+   landing.css only adds layout + brand color, never re-declares size/leading. */
+.landing-root .lp-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-.landing-root .lp-card-body {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--color-kissd-grey);
-}
+.landing-root .lp-card-body { color: var(--color-kissd-grey); }
 .landing-root .lp-card-cta {
   margin-top: auto;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--lp-accent);
 }
 
