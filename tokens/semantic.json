@@ -152,7 +152,8 @@
   "modes": {
     "web": "Default website/display mode. Full token set, alpha scale allowed, type follows tokens/core.json.",
     "poster": "Campaign/deck/social surfaces. Solid colors only (no alpha tints). Display leading may tighten to 0.7-0.75 per the brand book. See modes/poster.json.",
-    "tool": "Dashboards and internal apps. Calmer: derived warm-dark panels, sentence-case headings, one accent max, no marquee/dithering. See modes/tool.json."
+    "tool": "Dashboards and internal apps. Calmer: derived warm-dark panels, sentence-case headings, one accent max, no marquee/dithering. See modes/tool.json.",
+    "contrast": "Opt-in high-contrast THEME for web and tool surfaces (data-theme=\"contrast\"): text ≥7:1, control borders ≥3:1, red lifted to #FC9266, black labels on accent fills. Added beside the brand, never replacing it; poster mode and the logo are untouched. See modes/contrast.json."
   },
 
   "copy": {

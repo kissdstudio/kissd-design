@@ -31,6 +31,7 @@ A KISSD tool needs inputs, selects, textareas, file uploads, chips, or action bu
 
 - Every input has a visible label.
 - Focus state uses orange border + soft ring.
+- The default primary button label (off-white on red, 3.2:1) is below 4.5:1. Where legibility matters, set `data-theme="contrast"`: the label turns black on a lifted orange (7.9:1) and control borders reach 3:1.
 - Disabled controls keep text legible and cursor explicit.
 
 ## Don’t

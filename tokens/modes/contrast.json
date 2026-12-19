@@ -1,0 +1,30 @@
+{
+  "$meta": {
+    "name": "high-contrast theme",
+    "use": "Accessibility theme for web and tool surfaces — wherever legibility outranks exact brand hue. Opt in with data-theme=\"contrast\" on <html> or any ancestor.",
+    "inherits": "core.json and modes/tool.json; only the values below change",
+    "note": "An ADDED theme, never a re-tint of the brand. The six brand hexes in core.json stay canon; poster mode and the logo are untouched. Proposed with the KISSD design system artifact (December 2026)."
+  },
+  "rules": {
+    "text": "Every text colour reads at least 7:1 (WCAG AAA) on black and on every tool ground (bg, bg-deep, panel, panel-2).",
+    "boundaries": "Control and card borders reach at least 3:1 on every tool ground.",
+    "accentLabel": "Labels on the accent fill are black (tool on-accent), never off-white.",
+    "offwhiteOnRed": "Never set off-white on the lifted red, even for display (2.0:1).",
+    "hairline": "Brand-surface hairlines become solid #6d6c6a (3.0–3.7:1) instead of grey at 15%."
+  },
+  "color": {
+    "red": {
+      "hex": "#FC9266",
+      "comment": "Red KISSD lifted 40% toward white: 7.2–8.7:1 on black and every tool ground; black on it is 7.9:1. Also drives the orange alias and every type style coloured red (eyebrow)."
+    }
+  },
+  "toolCssVariables": {
+    "faint": "#B5ADA8",
+    "line": "#6d6c6a",
+    "line-strong": "#B5ADA8",
+    "accent": "#FC9266",
+    "accent-hover": "#fda47f",
+    "accent-soft": "rgba(252, 146, 102, 0.16)",
+    "on-accent": "#191919"
+  }
+}

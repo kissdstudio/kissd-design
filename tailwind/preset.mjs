@@ -25,6 +25,7 @@ const preset = {
         "kissd-tool-accent": "#FA4900",
         "kissd-tool-accent-hover": "#ff5b18",
         "kissd-tool-accent-soft": "rgba(250, 73, 0, 0.16)",
+        "kissd-tool-on-accent": "#F7F4EB",
         "kissd-tool-line": "rgba(247, 244, 235, 0.10)",
         "kissd-tool-line-strong": "rgba(247, 244, 235, 0.20)",
       },

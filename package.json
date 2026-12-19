@@ -23,6 +23,7 @@
     "./tokens/semantic": "./tokens/semantic.json",
     "./tokens/modes/poster": "./tokens/modes/poster.json",
     "./tokens/modes/tool": "./tokens/modes/tool.json",
+    "./tokens/modes/contrast": "./tokens/modes/contrast.json",
     "./patterns": "./patterns/README.md"
   },
   "scripts": {
