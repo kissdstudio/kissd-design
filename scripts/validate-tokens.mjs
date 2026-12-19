@@ -9,6 +9,7 @@ const core = readJson("tokens/core.json");
 const semantic = readJson("tokens/semantic.json");
 const poster = readJson("tokens/modes/poster.json");
 const tool = readJson("tokens/modes/tool.json");
+const contrastMode = readJson("tokens/modes/contrast.json");
 const errors = [];
 
 const fail = (msg) => errors.push(msg);
@@ -69,7 +70,7 @@ function scanStringValues(value, path) {
     for (const [key, item] of Object.entries(value)) scanStringValues(item, `${path}.${key}`);
   }
 }
-scanStringValues({ core, semantic, poster, tool }, "tokens");
+scanStringValues({ core, semantic, poster, tool, contrastMode }, "tokens");
 
 const requiredToolVars = [
   "bg", "bg-deep", "panel", "panel-2", "ink", "muted", "line", "line-strong", "accent",
@@ -101,7 +102,13 @@ function scanKeys(value, path) {
     }
   }
 }
-scanKeys({ core, poster, tool }, "tokens");
+scanKeys({ core, poster, tool, contrastMode }, "tokens");
+for (const name of Object.keys(contrastMode.toolCssVariables || {})) {
+  if (!tool.cssVariables?.[name]) fail(`tokens/modes/contrast.json overrides tool variable '${name}' that tool.json does not define`);
+}
+for (const name of Object.keys(contrastMode.color || {})) {
+  if (!core.color?.[name]) fail(`tokens/modes/contrast.json overrides unknown brand colour '${name}'`);
+}
 try {
   const generatedCss = readFileSync(join(root, "css/kissd.css"), "utf8");
   const badVar = generatedCss.match(/--[a-z-]*(error|danger|alert|success|warning)[a-z-]*/i);

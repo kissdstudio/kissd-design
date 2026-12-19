@@ -16,7 +16,7 @@
 ## Layout
 
 ```
-tokens/                  the canon (core.json, semantic.json, modes/)
+tokens/                  the canon (core.json, semantic.json, modes/ — poster, tool, contrast)
 css/kissd.css            GENERATED — CSS variables + .type-* + .tool-* + .poster-* classes
 tailwind/preset.ts       GENERATED — Tailwind preset (TypeScript flavor)
 tailwind/preset.mjs      GENERATED — Tailwind preset (plain JS — the zero-config import)
@@ -44,6 +44,7 @@ Never edit `css/kissd.css`, `tailwind/preset.{ts,mjs}`, or the asset pack zips b
 
 - **kissd-website** — the reference implementation these tokens were originally *extracted from*. It does not import this package; `npm run validate:website` drift-checks it (brand hexes, font, pattern citations) when both repos are on the same machine. If they disagree, that’s a bug in one of them — Dylan decides which.
 - **Internal tools / dashboards** — use generated `.tool-*` classes from `css/kissd.css`
+- **Accessibility** — opt in to the high-contrast theme with `data-theme="contrast"` on `<html>` (or any ancestor): text ≥7:1, control borders ≥3:1, black labels on accent fills. Values in `tokens/modes/contrast.json`; generated into the same `css/kissd.css`.
 - **Poster/campaign surfaces** — use generated `.poster-*` classes (display/body leading + full-bleed field classes with pairing-law text colors)
 - **Tailwind projects** — CSS-first (import `@kissd/design/css`) is the preferred, zero-config path. Config-based setups can import `@kissd/design/tailwind` (resolves the plain-JS `preset.mjs`; the `.ts` flavor is at `@kissd/design/tailwind/preset.ts` for TS-aware loaders).
 - **The design guide** — human-browsable, served from the Next.js hub at `/system`

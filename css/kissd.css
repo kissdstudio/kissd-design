@@ -149,6 +149,7 @@
   --tool-accent: #FA4900;
   --tool-accent-hover: #ff5b18;
   --tool-accent-soft: rgba(250, 73, 0, 0.16);
+  --tool-on-accent: #F7F4EB;
   --tool-radius-card: 14px;
   --tool-radius-control: 10px;
   --tool-radius-pill: 9999px;
@@ -189,6 +190,19 @@
   --kissd-measure-prose: 640px;
   --kissd-measure-intro: 680px;
   --kissd-measure-section: 1400px;
+}
+
+[data-theme="contrast"] {
+  --color-kissd-red: #FC9266;
+  --color-kissd-orange: #FC9266;
+  --type-eyebrow-color: #FC9266;
+  --tool-faint: #B5ADA8;
+  --tool-line: #6d6c6a;
+  --tool-line-strong: #B5ADA8;
+  --tool-accent: #FC9266;
+  --tool-accent-hover: #fda47f;
+  --tool-accent-soft: rgba(252, 146, 102, 0.16);
+  --tool-on-accent: #191919;
 }
 
 .type-hero {
@@ -509,7 +523,7 @@
   background: var(--tool-accent);
   border: 0;
   border-radius: var(--tool-radius-control);
-  color: var(--tool-paper);
+  color: var(--tool-on-accent);
   cursor: pointer;
   display: inline-flex;
   font-size: 14px;
@@ -537,10 +551,10 @@
   padding: 0 13px;
 }
 .tool-button-secondary:hover,
-.tool-chip:hover { border-color: rgba(250, 73, 0, 0.55); }
+.tool-chip:hover { border-color: color-mix(in srgb, var(--tool-accent) 55%, transparent); }
 .tool-chip-active,
 .tool-chip[aria-pressed="true"] {
-  background: rgba(250, 73, 0, 0.12);
+  background: color-mix(in srgb, var(--tool-accent) 12%, transparent);
   border-color: var(--tool-accent);
   color: var(--tool-paper);
 }
@@ -576,7 +590,7 @@ select.tool-input {
   padding-right: 32px;
 }
 .tool-input:focus {
-  border-color: rgba(250, 73, 0, 0.55);
+  border-color: color-mix(in srgb, var(--tool-accent) 55%, transparent);
   box-shadow: 0 0 0 3px var(--tool-accent-soft);
   outline: none;
 }

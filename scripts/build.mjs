@@ -19,6 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const core = JSON.parse(readFileSync(join(root, "tokens/core.json"), "utf8"));
 const tool = JSON.parse(readFileSync(join(root, "tokens/modes/tool.json"), "utf8"));
 const poster = JSON.parse(readFileSync(join(root, "tokens/modes/poster.json"), "utf8"));
+const contrastMode = JSON.parse(readFileSync(join(root, "tokens/modes/contrast.json"), "utf8"));
 
 const colorVar = (name) => `--color-kissd-${name}`;
 const hexOf = (name) => core.color[name].hex;
@@ -74,6 +75,22 @@ for (const [name, value] of Object.entries(core.zIndex || {})) {
 for (const [name, value] of Object.entries(core.measure || {})) {
   if (name === "comment") continue;
   css += `  --kissd-measure-${name}: ${value}px;\n`;
+}
+css += `}\n\n`;
+
+// High-contrast theme: an opt-in override block (data-theme="contrast").
+// Re-emits each overridden brand colour (and its aliases), every type colour
+// that uses it, and the tool variables the theme changes.
+css += `[data-theme="contrast"] {\n`;
+for (const [name, c] of Object.entries(contrastMode.color || {})) {
+  css += `  ${colorVar(name)}: ${c.hex};\n`;
+  for (const alias of core.color[name].aliases || []) css += `  ${colorVar(alias)}: ${c.hex};\n`;
+  for (const [styleName, s] of Object.entries(styles)) {
+    if (s.color === name) css += `  --type-${styleName}-color: ${c.hex};\n`;
+  }
+}
+for (const [name, value] of Object.entries(contrastMode.toolCssVariables || {})) {
+  css += `  --tool-${name}: ${value};\n`;
 }
 css += `}\n\n`;
 
@@ -193,7 +210,7 @@ css += `\n.tool-surface {
   background: var(--tool-accent);
   border: 0;
   border-radius: var(--tool-radius-control);
-  color: var(--tool-paper);
+  color: var(--tool-on-accent);
   cursor: pointer;
   display: inline-flex;
   font-size: 14px;
@@ -221,10 +238,10 @@ css += `\n.tool-surface {
   padding: 0 13px;
 }
 .tool-button-secondary:hover,
-.tool-chip:hover { border-color: rgba(250, 73, 0, 0.55); }
+.tool-chip:hover { border-color: color-mix(in srgb, var(--tool-accent) 55%, transparent); }
 .tool-chip-active,
 .tool-chip[aria-pressed="true"] {
-  background: rgba(250, 73, 0, 0.12);
+  background: color-mix(in srgb, var(--tool-accent) 12%, transparent);
   border-color: var(--tool-accent);
   color: var(--tool-paper);
 }
@@ -260,7 +277,7 @@ select.tool-input {
   padding-right: 32px;
 }
 .tool-input:focus {
-  border-color: rgba(250, 73, 0, 0.55);
+  border-color: color-mix(in srgb, var(--tool-accent) 55%, transparent);
   box-shadow: 0 0 0 3px var(--tool-accent-soft);
   outline: none;
 }
@@ -313,7 +330,7 @@ const tailwindColors = allColorEntries
   .map(([name, c]) => `        "kissd-${name}": "${c.hex}",`)
   .join("\n");
 
-const toolColorKeys = ["bg", "bg-deep", "panel", "panel-2", "ink", "paper", "muted", "faint", "accent", "accent-hover", "accent-soft", "line", "line-strong"];
+const toolColorKeys = ["bg", "bg-deep", "panel", "panel-2", "ink", "paper", "muted", "faint", "accent", "accent-hover", "accent-soft", "on-accent", "line", "line-strong"];
 const tailwindToolColors = toolColorKeys
   .filter((name) => tool.cssVariables?.[name])
   .map((name) => `        "kissd-tool-${name}": "${tool.cssVariables[name]}",`)

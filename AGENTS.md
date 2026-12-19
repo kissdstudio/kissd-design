@@ -6,7 +6,7 @@ You are working on a KISSD project. This repo is the design source of truth. **D
 
 1. `tokens/core.json` — brand/display colors, type scale, spacing, radii, motion, icons, breakpoints, z-index, measure, grid. Type values are canon for kissd-website-style brand surfaces.
 2. `tokens/semantic.json` — color roles, **approved/forbidden pairings** (machine-checkable: never emit a forbidden foreground/background pair), copy rules.
-3. `tokens/modes/poster.json` or `tokens/modes/tool.json` — pick the temperature for the surface you’re building. Marketing/campaign/deck cover → poster (generated `.poster-*` classes: display/body leading + full-bleed field classes). Dashboard/internal/docs/operator UI → tool (generated `.tool-*` classes). Website-like brand pages → core defaults.
+3. `tokens/modes/poster.json` or `tokens/modes/tool.json` — pick the temperature for the surface you’re building. Marketing/campaign/deck cover → poster (generated `.poster-*` classes: display/body leading + full-bleed field classes). Dashboard/internal/docs/operator UI → tool (generated `.tool-*` classes). Website-like brand pages → core defaults. Need AAA legibility on web or tool surfaces? Add the opt-in high-contrast theme, `data-theme="contrast"` (`tokens/modes/contrast.json`): it lifts red to `#FC9266`, sets black labels on accent fills and solid control borders. It is a theme, not a re-tint — never bake its values into brand surfaces, posters or the logo.
 4. `patterns/*.md` — before inventing a UI pattern, check whether one exists. Each pattern describes anatomy, tokens, states, accessibility, and canonical code references.
 
 ## Hard rules

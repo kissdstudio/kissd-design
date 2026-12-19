@@ -26,6 +26,7 @@
     "accent": "#FA4900",
     "accent-hover": "#ff5b18",
     "accent-soft": "rgba(250, 73, 0, 0.16)",
+    "on-accent": "#F7F4EB",
     "radius-card": "14px",
     "radius-control": "10px",
     "radius-pill": "9999px",
