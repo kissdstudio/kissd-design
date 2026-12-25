@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { contrastRatio } from "./contrast.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(join(root, "app/system/guide-markup.ts"), "utf8");
@@ -47,17 +48,6 @@ for (const match of textOnlyHtml.matchAll(/>([^<>]+)</g)) {
   }
 }
 
-const rgb = (hex) => [0, 2, 4].map((i) => parseInt(hex.replace("#", "").slice(i, i + 2), 16) / 255);
-const lin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-const luminance = (hex) => {
-  const [r, g, b] = rgb(hex).map(lin);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const contrast = (fg, bg) => {
-  const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
-  return (hi + 0.05) / (lo + 0.05);
-};
-
 const bodyPairCards = [...html.matchAll(/<div class="pair" style="([^"]*)">[\s\S]*?<small>(?:muted )?body<\/small><\/div>/g)];
 for (const [, style] of bodyPairCards) {
   const bg = style.match(/background:\s*(#[0-9A-Fa-f]{6})/)?.[1];
@@ -66,7 +56,7 @@ for (const [, style] of bodyPairCards) {
     errors.push(`BODY pairing card must declare both background and foreground color on the card: ${style}`);
     continue;
   }
-  const ratio = contrast(fg, bg);
+  const ratio = contrastRatio(fg, bg);
   if (ratio < 4.5) errors.push(`BODY pairing card ${fg} on ${bg} is ${ratio.toFixed(2)}:1, below 4.5:1`);
 }
 const pairSmallRule = css.match(/\.pair small\s*\{([^}]*)\}/)?.[1] || "";
