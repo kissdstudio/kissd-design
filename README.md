@@ -25,6 +25,7 @@ public/icons/            canon icon SVGs + GENERATED kissd-icon-pack.zip
 app/                     Next.js hub (design system guide + tools)
 app/system/guide-markup.ts  guide copy/HTML source
 patterns/                self-contained recurring pattern specs
+app/api/mcp/, lib/mcp/   MCP server for AI agents (see below)
 docs/superpowers/        internal agent specs (not shipped in package)
 scripts/                 build + validation scripts
 AGENTS.md                how agents consume this repo
@@ -39,6 +40,17 @@ package.json             private @kissd/design export contract
 4. Commit + push. Vercel redeploys the Next.js hub automatically.
 
 Never edit `css/kissd.css`, `tailwind/preset.{ts,mjs}`, or the asset pack zips by hand — they are build output.
+
+## MCP server
+
+AI agents can look the system up at `https://design.kissd.com/api/mcp` (streamable HTTP, read-only, no sign-in): brand rules, tokens, patterns, the stylesheet, logo and icon files, and contrast checks.
+
+- **Claude Code:** `claude mcp add --transport http kissd-design https://design.kissd.com/api/mcp`
+- **Codex:** `codex mcp add kissd-design --url https://design.kissd.com/api/mcp`
+- **Cursor:** add `{ "mcpServers": { "kissd-design": { "url": "https://design.kissd.com/api/mcp" } } }` to `~/.cursor/mcp.json`
+- **Claude (web and desktop):** in the connector settings, add a custom connector with that URL
+
+Answers come straight from `tokens/`, `css/`, `tailwind/`, `patterns/` and two sections of `AGENTS.md` (“Hard rules” and “Building UI”), so changing those files changes the answers on the next deploy. The code is in `lib/mcp/`. If it starts reading another file, add that file to `outputFileTracingIncludes` in `next.config.ts`.
 
 ## Consumers
 

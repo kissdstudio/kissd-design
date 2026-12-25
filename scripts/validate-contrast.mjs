@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { contrastRatio } from "./contrast.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const core = JSON.parse(readFileSync(join(root, "tokens/core.json"), "utf8"));
@@ -9,21 +10,7 @@ const semantic = JSON.parse(readFileSync(join(root, "tokens/semantic.json"), "ut
 const errors = [];
 const warnings = [];
 
-const rgb = (hex) => {
-  const clean = hex.replace("#", "");
-  return [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16) / 255);
-};
-const lin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-const luminance = (hex) => {
-  const [r, g, b] = rgb(hex).map(lin);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const contrast = (fg, bg) => {
-  const a = luminance(core.color[fg].hex);
-  const b = luminance(core.color[bg].hex);
-  const [hi, lo] = a > b ? [a, b] : [b, a];
-  return (hi + 0.05) / (lo + 0.05);
-};
+const contrast = (fg, bg) => contrastRatio(core.color[fg].hex, core.color[bg].hex);
 
 function checkPairs(name, pairs, threshold) {
   for (const [fg, bg] of pairs || []) {
